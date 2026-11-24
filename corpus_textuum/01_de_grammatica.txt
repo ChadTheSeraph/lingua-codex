@@ -1,0 +1,5 @@
+De Grammatica Linguae Codicis
+Lingua Codex est lingua Latina ad cursus operum agentium describendos.
+Casus nominativus agentem indicat, accusativus rem actam aut datum demonstrat, dativus recipientem significat, ablativus cum praepositione per instrumentum ostendit, et genetivus dominium aut memoriam definit.
+Quia exitus verborum structuram portant, ordo verborum liber manet.
+Catena accusativa exitum unius versus ad versum sequentem sine nominibus variabilium transfert.

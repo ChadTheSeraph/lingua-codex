@@ -1,0 +1,53 @@
+In principio, Magister Exploratori, per Memoriam suam, libros mittat.
+NOTE: In the beginning, the supervisor dispatches the folder of text files (libros) to the researcher, using the supervisor's memory. Subjunctive means a delegated request.
+
+Explorator, per Codicem, libros legit.
+NOTE: The researcher scans and reads each text file in the folder, using the code tool (Codicem is coined from codex for the code tool). Indicative means a completed action to be logged.
+
+Explorator, per Synthesin, libros in summam redigit.
+NOTE: The researcher summarizes each text file into a collection of summaries (summam), using the summarizer tool.
+
+Si res non succedat, Explorator iterum conetur, bis ad summum.
+NOTE: If scanning or summarizing a file fails, the researcher should try again, at most twice.
+
+Si bis non successerit, Explorator errorem Magistro nuntiet.
+NOTE: If both attempts fail, the researcher should report the error to the supervisor.
+
+Hoc facto, Explorator summam Magistro tradit.
+NOTE: This having been done, the researcher hands the file summaries over to the supervisor.
+
+Magister Probatori, per Probationem, summam mittat.
+NOTE: The supervisor dispatches the chained summaries to the tester (Probator) to check for errors or duplicates, using the verification tool (Probationem is the testing tool).
+
+Probator, per Probationem, summam iudicat.
+NOTE: The tester evaluates the summaries to detect formatting errors or duplicate entries, using the verification tool.
+
+Probator, per Synthesin, summam dividit.
+NOTE: The tester separates and removes duplicate or erroneous summaries from the valid collection, using the synthesis tool.
+
+Si probatio cadat, Probator errorem Magistro nuntiet.
+NOTE: If the error and duplicate check fails, the tester should report the error to the supervisor.
+
+Et vidit Probator quod esset bonum.
+NOTE: And the tester saw that the deduplicated summaries were good (Vulgate verification formula).
+
+Probator summam Magistro reddit.
+NOTE: The tester returns the verified, deduplicated summaries to the supervisor.
+
+Hoc facto, Magister Scribae, per Interfaciem, summam mittat.
+NOTE: This having been done, the supervisor dispatches the verified summaries to the writer (Scriba), using the interface tool (Interfaciem is coined from inter + facies).
+
+Scriba, per Codicem, summam in librum congregat.
+NOTE: The writer compiles all verified summaries into a single markdown report file (librum), using the code tool (Codicem is coined from codex).
+
+Scriba, per Codicem, librum scribit.
+NOTE: The writer writes the compiled markdown report to disk, using the code tool (Codicem is coined from codex).
+
+Si res non succedat, Scriba errorem Magistro nuntiet.
+NOTE: If writing the markdown report fails, the writer should report the error to the supervisor.
+
+Scriba librum Magistro tradit.
+NOTE: The writer hands the compiled markdown report over to the supervisor.
+
+Magister opus probat, Amen.
+NOTE: The supervisor approves the completed program and report, and closes the workflow with Amen.

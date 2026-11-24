@@ -1,0 +1,2 @@
+Line 4: verb 'scribit' is indicative, expected imperative 'scribe'.
+Line 7: verb 'colligit' is indicative, expected subjunctive 'colligat'.

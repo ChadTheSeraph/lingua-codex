@@ -1,0 +1,50 @@
+In principio, Magister Exploratori, per Memoriam suam, libros textuum mittat.
+NOTE: In the beginning, the supervisor dispatches the folder of text files (genitive schema qualifier: libros textuum) to the researcher, using the supervisor's memory.
+
+Explorator, per Codicem, libros textuum legit.
+NOTE: The researcher reads the text files from disk, using the code tool (Codicem is coined from codex).
+
+Explorator, per Synthesin, singulos libros textuum in summas redigit.
+NOTE: The researcher maps element-wise (singulos) over each text file to produce a collection of summaries (summas), using the summarizer tool.
+
+Si res non succedat, Explorator iterum conetur, bis ad summum.
+NOTE: If reading or summarizing fails, the researcher should try again, at most twice.
+
+Si bis non successerit, Explorator errorem Magistro nuntiet.
+NOTE: If both attempts fail, the researcher should report the error to the supervisor.
+
+Hoc facto, Explorator summas Magistro tradit.
+NOTE: This having been done, the researcher hands the per-file summaries over to the supervisor.
+
+Magister Probatori, per Probationem, summas mittat.
+NOTE: The supervisor dispatches the summaries to the tester, using the verification tool.
+
+Probator, per Probationem, summas ab erroribus et duplicatis purgat.
+NOTE: The tester filters the summaries by removing errors and duplicates (ablative of separation: ab erroribus et duplicatis), using the verification tool.
+
+Si probatio cadat, Probator errorem Magistro nuntiet.
+NOTE: If the predicate filter fails, the tester should report the error to the supervisor.
+
+Et vidit Probator quod esset bonum.
+NOTE: And the tester saw that the filtered summaries were good (Vulgate verification formula).
+
+Probator summas Magistro reddit.
+NOTE: The tester returns the clean summaries to the supervisor.
+
+Hoc facto, Magister Scribae, per Interfaciem, summas mittat.
+NOTE: This having been done, the supervisor dispatches the clean summaries to the writer, using the interface tool (Interfaciem is coined from inter + facies).
+
+Scriba, per Codicem, summas in librum relationis congregat.
+NOTE: The writer compiles the summaries into a single report file (genitive schema qualifier: librum relationis), using the code tool (Codicem is coined from codex).
+
+Scriba, per Codicem, librum relationis scribit.
+NOTE: The writer writes the compiled report file to disk, using the code tool (Codicem is coined from codex).
+
+Si res non succedat, Scriba errorem Magistro nuntiet.
+NOTE: If writing the report fails, the writer should report the error to the supervisor.
+
+Scriba librum relationis Magistro tradit.
+NOTE: The writer hands the compiled report over to the supervisor.
+
+Magister opus probat, Amen.
+NOTE: The supervisor approves the completed program and closes the workflow block with Amen.

@@ -1,0 +1,7 @@
+# Optional production dependencies for live Google Cloud Storage sync
+# and native YAML / JSON Schema libraries.
+# The local CLI (`sync_docs.py`) also runs with Python 3.13 stdlib for
+# validation, diffing, and --dry-run planning.
+google-cloud-storage>=2.18.0
+PyYAML>=6.0.2
+jsonschema>=4.23.0

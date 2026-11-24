@@ -1,0 +1,101 @@
+name: Automated Markdown Documentation Sync (GCS)
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - "schemas/**"
+      - "sync_config.json"
+      - "sync_docs.py"
+      - "docs_sync/**"
+      - "README.md"
+      - "LINGUA_CODEX_SYNOPSIS.md"
+      - "AGENTS.md"
+  push:
+    branches: [main]
+    tags:
+      - "v*"
+    paths:
+      - "docs/**"
+      - "schemas/**"
+      - "sync_config.json"
+      - "README.md"
+      - "LINGUA_CODEX_SYNOPSIS.md"
+      - "AGENTS.md"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Run in dry-run mode without uploading to GCS"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  validate-and-sync:
+    runs-on: ubuntu-latest
+    env:
+      DOCS_SYNC_GCS_BUCKET: ${{ vars.DOCS_SYNC_GCS_BUCKET || 'lingua-codex-docs' }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install GCS sync dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-sync.txt
+
+      - name: Validate strict Markdown language specifications
+        run: python sync_docs.py validate --json
+
+      - name: Run unit test suite
+        run: python -m unittest discover -s tests -v
+
+      - name: Dry-run GCS sync plan (Pull Request or manual dry-run)
+        if: github.event_name == 'pull_request' || inputs.dry_run == 'true'
+        run: |
+          python sync_docs.py sync \
+            --dry-run \
+            --bucket "${DOCS_SYNC_GCS_BUCKET}" \
+            --prefix "docs/lingua-codex/prod" \
+            --json
+
+      - name: Authenticate to Google Cloud via Workload Identity Federation
+        if: github.event_name != 'pull_request' && inputs.dry_run != 'true'
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ secrets.GCP_DOCS_SYNC_SERVICE_ACCOUNT }}
+
+      - name: Sync Markdown docs to GCS production prefix (main)
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && inputs.dry_run != 'true'
+        run: |
+          python sync_docs.py sync \
+            --backend sdk \
+            --bucket "${DOCS_SYNC_GCS_BUCKET}" \
+            --prefix "docs/lingua-codex/prod" \
+            --force \
+            --json
+
+      - name: Publish immutable versioned snapshot to GCS (release tag)
+        if: startsWith(github.ref, 'refs/tags/v') && inputs.dry_run != 'true'
+        run: |
+          python sync_docs.py sync \
+            --backend sdk \
+            --bucket "${DOCS_SYNC_GCS_BUCKET}" \
+            --prefix "docs/lingua-codex/releases/${GITHUB_REF_NAME}" \
+            --force \
+            --json

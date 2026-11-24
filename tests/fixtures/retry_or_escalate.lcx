@@ -1,0 +1,8 @@
+Explorator, per Interrete, datum quaerit.
+NOTE: The researcher fetches a data point, using the web tool.
+
+Si res non succedat, tunc Explorator iterum conetur, sin autem errorem Magistro nuntiet.
+NOTE: If the fetch fails, then the researcher retries, or else reports the error to the supervisor.
+
+Explorator datum Magistro tradit.
+NOTE: The researcher hands the data point to the supervisor.

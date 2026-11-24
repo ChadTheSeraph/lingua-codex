@@ -1,0 +1,5 @@
+In principio, Dic "Salve, Munde!".
+NOTE: In the beginning (program entry point), print the Latin greeting "Salve, Munde!" (Hello, World!).
+
+Magister verbum probat, Amen.
+NOTE: The supervisor approves the output string and closes the program block with Amen.

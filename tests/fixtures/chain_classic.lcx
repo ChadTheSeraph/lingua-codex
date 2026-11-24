@@ -1,0 +1,41 @@
+Magister Exploratori, per Memoriam suam, fontes colligat.
+NOTE: The supervisor asks the researcher to gather the grammar and workspace sources, using the supervisor's memory. Subjunctive means a delegated request.
+
+Explorator, per Codicem, fontes in lexicon redigat.
+NOTE: The researcher should condense the sources into a Python lexicon module, using the code tool (Codicem is coined from codex for the code-writing tool).
+
+Si res non succedat, Explorator iterum conetur, bis ad summum.
+NOTE: If the task fails, the researcher should try again, at most twice.
+
+Si bis non successerit, Explorator errorem Magistro nuntiet.
+NOTE: If both attempts fail, the researcher should report the error to the supervisor.
+
+Explorator lexicon Magistro tradit.
+NOTE: The researcher hands the completed lexicon over to the supervisor.
+
+Magister Fabro, per Pythonem, lexicon in machinam convertat.
+NOTE: The supervisor asks the builder (Faber) to convert the chained lexicon into a parser, linter, and compiler engine (machinam), using Python (Pythonem is coined for the Python runtime tool).
+
+Si machina deficiat, Faber errorem Magistro nuntiet.
+NOTE: If the engine build fails, the builder should report the error to the supervisor.
+
+Faber machinam Magistro reddit.
+NOTE: The builder returns the completed engine and CLI to the supervisor.
+
+Magister Scribae, per Interfaciem, machinam in tabulam vestiat.
+NOTE: The supervisor asks the writer to wrap the engine into an interactive visual studio playground (tabulam) and documentation, using the interface tool (Interfaciem is coined from inter + facies for the UI tool).
+
+Scriba tabulam Magistro tradit.
+NOTE: The writer hands the interactive studio and documentation to the supervisor.
+
+Magister Probatori, per Probationem, tabulam verificet.
+NOTE: The supervisor asks the tester (Probator) to verify the full system, using the test runner tool (Probationem is used for the testing tool; verificet is coined from verus + facere in the subjunctive).
+
+Si probatio cadat, Probator errorem Magistro nuntiet.
+NOTE: If any test fails, the tester should report the error to the supervisor.
+
+Probator probationem Magistro reddit.
+NOTE: The tester returns the verification report to the supervisor.
+
+Magister opus probat.
+NOTE: The supervisor approves the completed program. Indicative means complete, so log it.
