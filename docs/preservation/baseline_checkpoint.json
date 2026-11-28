@@ -1,0 +1,326 @@
+{
+  "schema_version": "1.0.0",
+  "created_at_utc": "2026-11-28T14:09:26Z",
+  "repo_root": "C:\\Users\\thech\\OneDrive\\Desktop\\latin",
+  "git": {
+    "branch": "directive/preservation-infrastructure",
+    "commit": "38eda0642347de300392d157ca45eeb2f370f824",
+    "status_short": [
+      " M README.md",
+      " M lingua_codex/flector.py",
+      " M lingua_codex/lexicon.py",
+      "?? .agents/skills/deepen-architecture/",
+      "?? .agents/skills/grill-me/",
+      "?? .agents/skills/tdd-implement/",
+      "?? .agents/skills/to-spec/",
+      "?? .agents/skills/to-tickets/",
+      "?? .agents/skills/two-axis-review/",
+      "?? .agents/skills/workflow-handoff/",
+      "?? Lingua_Codex_Full_Script.docx",
+      "?? cantus_operis.lcx",
+      "?? cantus_studio.html",
+      "?? cantus_suite/",
+      "?? docs/MATT_POCOCK_WORKFLOWS.md",
+      "?? docs/TOP_20_REPOS.md",
+      "?? examples/cubus-metatronis-sacer.lcx",
+      "?? examples/cursus-pocock.lcx",
+      "?? examples/flos-vitae-aureus.lcx",
+      "?? examples/geometria-sacra.lcx",
+      "?? examples/mandala-torus-cosmicus.lcx",
+      "?? examples/recensio-codicis.lcx",
+      "?? exports/",
+      "?? geometria_sacra.html",
+      "?? geometria_sacra.py",
+      "?? geometria_sacra.svg",
+      "?? lingua-codex/",
+      "?? lingua_codex_guard.py",
+      "?? sentinel_overlay.html",
+      "?? sentinel_samples/",
+      "?? sentinel_test_plan.md",
+      "?? tests/test_geometria_sacra.py",
+      "?? tests/test_preservation_harness.py"
+    ]
+  },
+  "watched_tiers": [
+    "LANGUAGE_ADJACENT",
+    "PROTECTED_LANGUAGE_CORE"
+  ],
+  "file_count": 55,
+  "files": {
+    ".agents/rules/lingua-codex-style.md": {
+      "tier": "PROTECTED_LANGUAGE_CORE",
+      "sha256": "2498c2e855db05afd9a003fdd0a8d43ce537ef4669549b52dcfbd51aa4e21155",
+      "size_bytes": 508
+    },
+    ".agents/skills/lingua-codex/examples/conditional-retry.md": {
+      "tier": "PROTECTED_LANGUAGE_CORE",
+      "sha256": "022bbfb56dd542d70a04817a88e33c86d79e79f64899350319ac6899e3c22d38",
+      "size_bytes": 371
+    },
+    ".agents/skills/lingua-codex/examples/delegation.md": {
+      "tier": "PROTECTED_LANGUAGE_CORE",
+      "sha256": "29c08f99915ac33b3c8410a0e118b2df1a341947cc3a3cab0d73fc7c48b6bc93",
+      "size_bytes": 376
+    },
+    ".agents/skills/lingua-codex/examples/research-chain.md": {
+      "tier": "PROTECTED_LANGUAGE_CORE",
+      "sha256": "191860509ea7d56276c0babfb16ba46165df0ed3de7c439d0ccfb4e60e5919a7",
+      "size_bytes": 336
+    },
+    ".agents/skills/lingua-codex/SKILL.md": {
+      "tier": "PROTECTED_LANGUAGE_CORE",
+      "sha256": "bda8b3324035744bffbc5092982e77131ba8ce3aa0cff37b0218bc06f670ea89",
+      "size_bytes": 1809
+    },
+    "AGENTS.md": {
+      "tier": "PROTECTED_LANGUAGE_CORE",
+      "sha256": "b535b7f0e09223f0bcd8dfa6785447da33194c05f22b0ab45384a27b56d2b972",
+      "size_bytes": 1056
+    },
+    "corpus_textuum/01_de_grammatica.txt": {
+      "tier": "PROTECTED_LANGUAGE_CORE",
+      "sha256": "dd7e7d346218c37e99854861f65adc9e0fac986922d95328bc64c2da925803a9",
+      "size_bytes": 475
+    },
+    "corpus_textuum/02_de_modis_verborum.txt": {
+      "tier": "PROTECTED_LANGUAGE_CORE",
+      "sha256": "c42928fe5d6bd443fce7d8282dfeb9d947d29341e2af0cd51eedfb0a020a9d25",
+      "size_bytes": 426
+    },
+    "corpus_textuum/03_de_modis_verborum_duplicatum.txt": {
+      "tier": "PROTECTED_LANGUAGE_CORE",
+      "sha256": "c42928fe5d6bd443fce7d8282dfeb9d947d29341e2af0cd51eedfb0a020a9d25",
+      "size_bytes": 426
+    },
+    "corpus_textuum/04_de_vulgata.txt": {
+      "tier": "PROTECTED_LANGUAGE_CORE",
+      "sha256": "9357135924dd96518b9385a826926099e05c9fe28f7a0381599f4e580125f4e7",
+      "size_bytes": 458
+    },
+    "corpus_textuum/05_liber_vacuus_error.txt": {
+      "tier": "PROTECTED_LANGUAGE_CORE",
+      "sha256": "e4ec81a22a47de11097f4abc869fe4322ec4705999a09cc0fc94e201046c64bb",
+      "size_bytes": 39
+    },
+    "corpus_textuum/06_de_quattuor_instrumentis.txt": {
+      "tier": "PROTECTED_LANGUAGE_CORE",
+      "sha256": "5817731675b0a31fc55c2a90715c423f7876ac607fbbab846869b0f23645ecfb",
+      "size_bytes": 448
+    },
+    "cursus-operis.lcx": {
+      "tier": "PROTECTED_LANGUAGE_CORE",
+      "sha256": "d68e08b33bf52871f2da4c27255422995fc5d474aafa1438ea921a715c6ab9f6",
+      "size_bytes": 3110
+    },
+    "docs/specs/LCX-SPEC-001-core-grammar.md": {
+      "tier": "PROTECTED_LANGUAGE_CORE",
+      "sha256": "ca3e774b2e877725963909915249bf085ea4edbeda3c824ad8bcdc9a0d2517db",
+      "size_bytes": 3146
+    },
+    "examples/01_variables/variables.expected.txt": {
+      "tier": "PROTECTED_LANGUAGE_CORE",
+      "sha256": "8d8f5d6da19dbd2189f9f31259296001630631e70fcc87bbf614997b92e5354b",
+      "size_bytes": 1440
+    },
+    "examples/01_variables/variables.lcx": {
+      "tier": "PROTECTED_LANGUAGE_CORE",
+      "sha256": "c5ead1ffd1138c36a545fbb27e900c53a3df0dd153c8523bc89480e28ea35909",
+      "size_bytes": 678
+    },
+    "examples/02_conditionals/conditionals.expected.txt": {
+      "tier": "PROTECTED_LANGUAGE_CORE",
+      "sha256": "a0f937e238d06976a76017f68f911127c358ee698048c40e7f51c1d959aaa4d2",
+      "size_bytes": 1452
+    },
+    "examples/02_conditionals/conditionals.lcx": {
+      "tier": "PROTECTED_LANGUAGE_CORE",
+      "sha256": "25f74f4950167db095c3dfa8151dd73c1f611298cdee9fcfd32a347d2b8e1795",
+      "size_bytes": 429
+    },
+    "examples/03_loops/loops.expected.txt": {
+      "tier": "PROTECTED_LANGUAGE_CORE",
+      "sha256": "ad10730787cb1011b882d6c555e6f247e5036557f6d5f2e345d91b9612d74419",
+      "size_bytes": 1074
+    },
+    "examples/03_loops/loops.lcx": {
+      "tier": "PROTECTED_LANGUAGE_CORE",
+      "sha256": "8eda0bce1359e2275bfbf64b95f590582f15b64d7a0089dd2f8ba3fe73287fba",
+      "size_bytes": 395
+    },
+    "examples/04_functions/functions.expected.txt": {
+      "tier": "PROTECTED_LANGUAGE_CORE",
+      "sha256": "eaab4073f37774b34f279437fdbe608adbe1eb39021ba2e7d35f06355b6eb808",
+      "size_bytes": 1079
+    },
+    "examples/04_functions/functions.lcx": {
+      "tier": "PROTECTED_LANGUAGE_CORE",
+      "sha256": "69e810b73ca456269de49c3209616927cf326a0c40ac147736d3550569c60dd9",
+      "size_bytes": 433
+    },
+    "examples/05_subagents/subagents.expected.txt": {
+      "tier": "PROTECTED_LANGUAGE_CORE",
+      "sha256": "d283c485747008b1271d564901ab5eeb2887cceb08746c12ece325519abe676a",
+      "size_bytes": 3401
+    },
+    "examples/05_subagents/subagents.lcx": {
+      "tier": "PROTECTED_LANGUAGE_CORE",
+      "sha256": "b459a3c95b149b26460b11f091eb7f3690b7718afe9219c5bad426d20eca833a",
+      "size_bytes": 1125
+    },
+    "examples/06_file_io/file_io.expected.txt": {
+      "tier": "PROTECTED_LANGUAGE_CORE",
+      "sha256": "b7682160ce481d7d2f563839f84911a2e64aab0d719b1d35b18d92b83c1be31d",
+      "size_bytes": 1596
+    },
+    "examples/06_file_io/file_io.lcx": {
+      "tier": "PROTECTED_LANGUAGE_CORE",
+      "sha256": "04b0b5fe7249a5836c20351fc45148f7cd54ea0399256d88f1110cab354cde21",
+      "size_bytes": 590
+    },
+    "examples/07_broken_lintor/unclosed_block.expected.txt": {
+      "tier": "PROTECTED_LANGUAGE_CORE",
+      "sha256": "a10c64cb609351af0fb8a9ba449040839eec79c3aee310017cb33cf758fae934",
+      "size_bytes": 148
+    },
+    "examples/07_broken_lintor/unclosed_block.lcx": {
+      "tier": "PROTECTED_LANGUAGE_CORE",
+      "sha256": "0d54a6746a126104f772e98b9d9bbc7edf19ceaef53147cb77a1d30d8fa37f96",
+      "size_bytes": 120
+    },
+    "examples/07_broken_lintor/wrong_case.expected.txt": {
+      "tier": "PROTECTED_LANGUAGE_CORE",
+      "sha256": "e04d9c3db12cde26402f63b6d862ba40a13c675bd368a0772ae945e1e2a25ab9",
+      "size_bytes": 219
+    },
+    "examples/07_broken_lintor/wrong_case.lcx": {
+      "tier": "PROTECTED_LANGUAGE_CORE",
+      "sha256": "e5f41185f1f31936894cbb6d01838e89da71bc3067d10b2f39b37977981af80a",
+      "size_bytes": 416
+    },
+    "examples/07_broken_lintor/wrong_mood.expected.txt": {
+      "tier": "PROTECTED_LANGUAGE_CORE",
+      "sha256": "43949c65937f68863a2539253770e69d6b5c6566a3899d575d611b77272d27f5",
+      "size_bytes": 140
+    },
+    "examples/07_broken_lintor/wrong_mood.lcx": {
+      "tier": "PROTECTED_LANGUAGE_CORE",
+      "sha256": "439a8f86351285f2514690ea5d15953bb26bcde5958e95567cfbfacf918cb934",
+      "size_bytes": 411
+    },
+    "examples/cubus-metatronis-sacer.lcx": {
+      "tier": "PROTECTED_LANGUAGE_CORE",
+      "sha256": "28071ca41d1f5bc00855bc9a1fd90307b8c733c3c22b7a12c6f3c7c8dab280fc",
+      "size_bytes": 3036
+    },
+    "examples/cursus-pocock.lcx": {
+      "tier": "PROTECTED_LANGUAGE_CORE",
+      "sha256": "5481950f1e6b7ed85ccc002bea145d80f2cfc131662ef4dd70dc01a242e92a82",
+      "size_bytes": 3047
+    },
+    "examples/flos-vitae-aureus.lcx": {
+      "tier": "PROTECTED_LANGUAGE_CORE",
+      "sha256": "111e179eacafd36aa25fc30a256a31963cdce27d6b7beb6618407f83168c516f",
+      "size_bytes": 2905
+    },
+    "examples/geometria-sacra.lcx": {
+      "tier": "PROTECTED_LANGUAGE_CORE",
+      "sha256": "6aa3db56c5ab077a41bf5e7388bd24316148429895dbe49dab7ca2e51e4c750d",
+      "size_bytes": 3527
+    },
+    "examples/hello-world.lcx": {
+      "tier": "PROTECTED_LANGUAGE_CORE",
+      "sha256": "7716bd51838cc8a6647adfd3e8e780fe06cc46d7d4e6d1af8e674e8973922d17",
+      "size_bytes": 258
+    },
+    "examples/mandala-torus-cosmicus.lcx": {
+      "tier": "PROTECTED_LANGUAGE_CORE",
+      "sha256": "6633dd19eef372a036017f0a08859dfa93a80385e5b358d26b7e0672a19db186",
+      "size_bytes": 3268
+    },
+    "examples/recensio-codicis.lcx": {
+      "tier": "PROTECTED_LANGUAGE_CORE",
+      "sha256": "4dfc9b80ed8bfaf8d26996a0e196629854a6100233a12f5e61f9553431812624",
+      "size_bytes": 1398
+    },
+    "examples/roman-fizzbuzz.lcx": {
+      "tier": "PROTECTED_LANGUAGE_CORE",
+      "sha256": "351fc4dfa79dd0f38390273b18fb127306dfe6dd57023819d7af70b4d95781bc",
+      "size_bytes": 628
+    },
+    "examples/summa-librorum-v2.lcx": {
+      "tier": "PROTECTED_LANGUAGE_CORE",
+      "sha256": "754844b2583d0fa0a01ed20a399960c64c8a097e75ed7e3e62fa8390338e0883",
+      "size_bytes": 2788
+    },
+    "examples/summa-librorum.lcx": {
+      "tier": "PROTECTED_LANGUAGE_CORE",
+      "sha256": "64c4b5418872a79ed9a8c1130787b1c1074eb0cb40f03c73150a83ada8d7ec4c",
+      "size_bytes": 3025
+    },
+    "lcx.py": {
+      "tier": "LANGUAGE_ADJACENT",
+      "sha256": "7a1d97da8777ebffdaa83aa9f5ac6fd9ec4f189554fed34263f403985ee5b7c1",
+      "size_bytes": 28887
+    },
+    "lingua_codex/__init__.py": {
+      "tier": "PROTECTED_LANGUAGE_CORE",
+      "sha256": "88c704f0e31fb88c2d6cbe0756be937359c871e8a62f857c942c0410bf77da24",
+      "size_bytes": 2591
+    },
+    "lingua_codex/engine.py": {
+      "tier": "PROTECTED_LANGUAGE_CORE",
+      "sha256": "a73d6009a64eed650bc49ca2503b5c490fa7e5699e12d9c2984111123df37cb8",
+      "size_bytes": 49613
+    },
+    "lingua_codex/flector.py": {
+      "tier": "PROTECTED_LANGUAGE_CORE",
+      "sha256": "7a6bf1a15d7c607efc3ec45380903d8c6e75b292f172293b3d57e6691d6f9b6a",
+      "size_bytes": 71642
+    },
+    "lingua_codex/interpres.py": {
+      "tier": "LANGUAGE_ADJACENT",
+      "sha256": "761ef09db75862738e1088c556b93ca204148ede9d5e6410abecfd4109539962",
+      "size_bytes": 30122
+    },
+    "lingua_codex/lexicon.py": {
+      "tier": "PROTECTED_LANGUAGE_CORE",
+      "sha256": "65b34b051cf484de6d421f6926a17c5a3ce3ad0e5d951f56ab17ef91b3c37bfa",
+      "size_bytes": 169539
+    },
+    "lingua_codex/lintor.py": {
+      "tier": "PROTECTED_LANGUAGE_CORE",
+      "sha256": "5a6d9b191b3ed597171201094863e62c622a2755582ec3f62ecddfa4404d88b0",
+      "size_bytes": 41443
+    },
+    "lingua_codex/probator_runner.py": {
+      "tier": "LANGUAGE_ADJACENT",
+      "sha256": "2c56e78b578fe51a6d4f4e07e604eb0fd9c205e4644cb1c0b90836299e989506",
+      "size_bytes": 7178
+    },
+    "lingua_codex/runtime_bindings.py": {
+      "tier": "LANGUAGE_ADJACENT",
+      "sha256": "21a9c02507cfa51181ddfb8ac77f65ecc3477b855af4953dbf8ae5113d0bf509",
+      "size_bytes": 14867
+    },
+    "lingua_codex/vulgate.py": {
+      "tier": "LANGUAGE_ADJACENT",
+      "sha256": "d34879922bf1a7909776e85672c08ad83d0850f3511c93b58e71a81f47dde413",
+      "size_bytes": 35318
+    },
+    "schemas/language_spec.schema.json": {
+      "tier": "PROTECTED_LANGUAGE_CORE",
+      "sha256": "456c783b17063a74c235b25db5b90d129acb7340726789fbc6308f775b24bd2f",
+      "size_bytes": 3473
+    },
+    "tests/fixtures/chain_classic.lcx": {
+      "tier": "PROTECTED_LANGUAGE_CORE",
+      "sha256": "87d83c4dd378587edb979fe44ab61e0a05fd87367a4ade193c7bbfda74b5a7c3",
+      "size_bytes": 2341
+    },
+    "tests/fixtures/retry_or_escalate.lcx": {
+      "tier": "PROTECTED_LANGUAGE_CORE",
+      "sha256": "1ac6c67ab1ed08da8695a8e5b0c68d707323d7aac4d1a8178035f2e8ff9f8a71",
+      "size_bytes": 391
+    }
+  }
+}
