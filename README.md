@@ -147,3 +147,12 @@ python lcx.py vulgate
 # Run the automated unit test suite
 python -m unittest discover -s tests -v
 ```
+
+---
+
+## 🧭 Engineering Workflows & Ecosystem References
+
+* **Matt Pocock (`/grill-me`) Engineering Pipeline** ([`docs/MATT_POCOCK_WORKFLOWS.md`](docs/MATT_POCOCK_WORKFLOWS.md)): Explains the design-tree interrogation, vertical slicing, TDD, two-axis review, architectural deepening, and handoff methodology integrated into this repo.
+  * **Antigravity Workspace Skills** (`.agents/skills/`): [`grill-me`](.agents/skills/grill-me/SKILL.md), [`to-spec`](.agents/skills/to-spec/SKILL.md), [`to-tickets`](.agents/skills/to-tickets/SKILL.md), [`tdd-implement`](.agents/skills/tdd-implement/SKILL.md), [`two-axis-review`](.agents/skills/two-axis-review/SKILL.md), [`deepen-architecture`](.agents/skills/deepen-architecture/SKILL.md), and [`workflow-handoff`](.agents/skills/workflow-handoff/SKILL.md).
+  * **Lingua Codex Pipeline** ([`examples/cursus-pocock.lcx`](examples/cursus-pocock.lcx)): Executable `.lcx` workflow encoding the full `/grill-me` $\rightarrow$ `/to-spec` $\rightarrow$ `/to-tickets` $\rightarrow$ `/tdd-implement` $\rightarrow$ `/two-axis-review` $\rightarrow$ `/workflow-handoff` loop.
+* **Top 20 GitHub Repositories Roadmap** ([`docs/TOP_20_REPOS.md`](docs/TOP_20_REPOS.md)): Curated guide to 20 open-source repositories across Classical Latin NLP, corpora/treebanks, DSL parsing/LSP/constrained decoding, and agentic/MCP tooling.
