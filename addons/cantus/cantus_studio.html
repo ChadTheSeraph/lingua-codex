@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="codex-dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cantus Codex — Officina Musicae Latinae</title>
+  <link rel="stylesheet" href="cantus_suite/styles.css" />
+</head>
+<body>
+  <!-- TOP STUDIO HEADER & MASTER TRANSPORT -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-emblem" aria-hidden="true">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 18V5l12-2v13"></path>
+          <circle cx="6" cy="18" r="3"></circle>
+          <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">Cantus Codex Studio</div>
+        <div class="brand-sub">Officina Musicae Latinae · Style Fusion DAW</div>
+      </div>
+    </div>
+
+    <div class="transport-group">
+      <button id="btnPlayPause" class="btn-primary" title="Play / Pause (Space)">
+        <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"></polygon></svg>
+        <span>Play</span>
+      </button>
+      <button id="btnStop" title="Stop &amp; Rewind">
+        <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="1.5"></rect></svg>
+        <span>Stop</span>
+      </button>
+      <button id="btnLoopMode" title="Toggle Song / Section Loop">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="17 1 21 5 17 9"></polyline>
+          <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+          <polyline points="7 23 3 19 7 15"></polyline>
+          <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+        </svg>
+        <span>Song</span>
+      </button>
+      <div id="transportReadout" class="readout-box">01:1:01</div>
+    </div>
+
+    <div class="control-group">
+      <div class="field-pill">
+        <label for="bpmInput">BPM</label>
+        <input id="bpmSlider" type="range" min="60" max="180" value="116" style="width:68px" />
+        <input id="bpmInput" type="number" min="60" max="180" value="116" />
+      </div>
+
+      <div class="field-pill">
+        <label for="keySelect">Key</label>
+        <select id="keySelect"></select>
+        <select id="scaleSelect"></select>
+      </div>
+
+      <div class="field-pill">
+        <label for="masterVolSlider">Master</label>
+        <input id="masterVolSlider" type="range" min="0" max="1" step="0.01" value="0.88" style="width:64px" />
+      </div>
+    </div>
+
+    <canvas id="masterVisualizer" width="144" height="36" title="Master Audio Spectrum"></canvas>
+
+    <div class="utility-group">
+      <span id="aiKeyStatusPill" class="badge" title="Gemini AI Studio key status">AI: Offline Ready</span>
+      <button id="btnThemeToggle" title="Toggle Obsidian / Parchment Theme">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
+        </svg>
+        <span>Theme</span>
+      </button>
+
+      <div class="dropdown">
+        <button id="btnExportToggle" class="btn-emerald">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Export</span>
+        </button>
+        <div id="exportMenu" class="dropdown-menu">
+          <button id="btnExportWav" class="dropdown-item">Export Mastered Audio (.WAV)</button>
+          <button id="btnExportMidi" class="dropdown-item">Export Multi-Track (.MID)</button>
+          <button id="btnExportMd" class="dropdown-item">Export Lyric Sheet (.MD)</button>
+          <button id="btnExportLcx" class="dropdown-item">Export Lingua Codex (.LCX)</button>
+          <button id="btnSaveJson" class="dropdown-item">Save Project (.JSON)</button>
+          <button id="btnLoadJson" class="dropdown-item">Load Project (.JSON)</button>
+        </div>
+      </div>
+      <input id="loadJsonInput" type="file" accept=".json" hidden />
+    </div>
+  </header>
+
+  <!-- 3-COLUMN WORKSPACE -->
+  <main class="workspace">
+    <!-- LEFT RAIL: FONS CARMINIS -->
+    <section class="column-panel">
+      <div class="panel-header">
+        <div>
+          <div class="panel-title">Fons Carminis</div>
+          <div class="panel-subtitle">Message, Media &amp; Vocal Direction</div>
+        </div>
+        <span class="badge badge-gold">Source</span>
+      </div>
+
+      <div class="panel-scroll">
+        <div class="section-card">
+          <div class="section-label">
+            <span>Song Message / Meaning</span>
+            <span>Simple Prompt</span>
+          </div>
+          <textarea id="meaningPrompt" placeholder="Describe the message, story, or mood in plain English..."></textarea>
+
+          <div class="section-label"><span>Mood &amp; Theme Chips</span></div>
+          <div id="moodChips" class="chip-grid"></div>
+
+          <div class="section-label"><span>Imagery Symbols</span></div>
+          <div id="emojiChips" class="chip-grid"></div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-label">
+            <span>Media Inspiration</span>
+            <span>Image · Audio · Text</span>
+          </div>
+          <div id="mediaDropzone" class="media-dropzone">
+            <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <div class="media-drop-title">Drop Image, Audio, or Text</div>
+            <div class="media-drop-sub">PNG, JPG, MP3, WAV, or .TXT / .MD</div>
+          </div>
+          <input id="mediaFileInput" type="file" accept="image/*,audio/*,.txt,.md" multiple hidden />
+          <div id="mediaAnalysisList"></div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-label"><span>Latin Register &amp; Vocalist</span></div>
+          <div class="form-grid-2">
+            <div class="form-field">
+              <label for="registerSelect">Latin Register</label>
+              <select id="registerSelect">
+                <option value="classical">Classical Roman</option>
+                <option value="medieval">Medieval / Carmina</option>
+                <option value="liturgical">Liturgical / Chant</option>
+                <option value="neolatin">Modern Neo-Latin</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="structureSelect">Song Structure</label>
+              <select id="structureSelect">
+                <option value="full">Full Song (7 Sections)</option>
+                <option value="anthem">Anthem (4 Sections)</option>
+                <option value="hymn">Sacred Hymn (4 Sections)</option>
+                <option value="loop">4-Bar Chorus Loop</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-field">
+              <label for="voiceTypeSelect">Lead Voice Register</label>
+              <select id="voiceTypeSelect">
+                <option value="tenor">Tenor Heroic</option>
+                <option value="baritone">Baritone Epic</option>
+                <option value="soprano">Soprano Celestial</option>
+                <option value="alto">Alto Warm</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="pronunciationSelect">Pronunciation</label>
+              <select id="pronunciationSelect">
+                <option value="classical">Classical (Hard C)</option>
+                <option value="ecclesiastical">Ecclesiastical</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="chkLiveSpeech" />
+            <span>Speak Latin phrases alongside synth during live playback</span>
+          </label>
+        </div>
+
+        <div class="compose-actions">
+          <button id="btnComposeAll" class="btn-primary btn-cta">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span>Componere Carmen (Compose Song)</span>
+          </button>
+          <div class="compose-sub-actions">
+            <button id="btnRegenMusic">Regenerate Music</button>
+            <button id="btnRegenLyrics">Regenerate Lyrics</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CENTER STAGE: 4-TAB PRODUCTION STUDIO -->
+    <section class="column-panel">
+      <div class="studio-tabs">
+        <button id="tabBtnFusion" class="studio-tab active">Style Fusion</button>
+        <button id="tabBtnSeq" class="studio-tab">Arrangement &amp; Sequencer</button>
+        <button id="tabBtnMixer" class="studio-tab">Console Mixer &amp; FX</button>
+        <button id="tabBtnAi" class="studio-tab">Gemini &amp; Lyria 3.5 AI</button>
+      </div>
+
+      <!-- TAB 1: STYLE FUSION -->
+      <div id="tabFusion" class="tab-pane active">
+        <div class="fusion-banner">
+          <div style="flex:1; min-width:0;">
+            <div class="fusion-banner-top">
+              <div>
+                <div id="fusionNameEn" class="fusion-name-en">Symphonic Epic × Gregorian Chant</div>
+                <div id="fusionNameLa" class="fusion-name-la">Orchestra Epica cum Cantus</div>
+              </div>
+              <span class="badge badge-gold">Up to 4 Styles Fused</span>
+            </div>
+            <div id="fusionRatioBar" class="fusion-ratio-bar"></div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-label"><span>Curated Cross-Genre Presets</span><span>1-Click Fusion</span></div>
+          <div id="presetRow" class="preset-row"></div>
+        </div>
+
+        <div class="fusion-workspace-grid">
+          <div class="section-card">
+            <div class="section-label">
+              <span>12 Musical Styles &amp; Blend Weights</span>
+              <span>Click card header to toggle</span>
+            </div>
+            <div id="genreGrid" class="genre-grid"></div>
+          </div>
+
+          <div class="morph-pad-box">
+            <div class="section-label" style="width:100%;">
+              <span>XY Morph Pad</span>
+              <button id="btnResetMorph" style="padding:2px 8px; font-size:10px;">Center</button>
+            </div>
+            <canvas id="fusionPad" width="208" height="208"></canvas>
+            <div class="panel-subtitle" style="text-align:center;">
+              Drag puck to morph active genre ratios in real time
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-label">
+            <span>Per-Pillar Instrument Style Routing</span>
+            <span>Override individual stems by genre</span>
+          </div>
+          <div class="routing-grid">
+            <div class="routing-item">
+              <label for="routeDrums">Drums / Timpani</label>
+              <select id="routeDrums"></select>
+            </div>
+            <div class="routing-item">
+              <label for="routeBass">Bassline</label>
+              <select id="routeBass"></select>
+            </div>
+            <div class="routing-item">
+              <label for="routeChords">Strings / Chords</label>
+              <select id="routeChords"></select>
+            </div>
+            <div class="routing-item">
+              <label for="routeLead">Brass / Lead</label>
+              <select id="routeLead"></select>
+            </div>
+            <div class="routing-item">
+              <label for="routeAtmosphere">Atmosphere / FX</label>
+              <select id="routeAtmosphere"></select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: ARRANGEMENT & SEQUENCER -->
+      <div id="tabSeq" class="tab-pane">
+        <div class="section-card">
+          <div class="section-label">
+            <span>Song Arrangement Timeline</span>
+            <span>Click section to jump or set loop target</span>
+          </div>
+          <div id="arrangementBar" class="arrangement-bar"></div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-label">
+            <span>16-Step Percussion &amp; Timpani Sequencer</span>
+            <span>Click pads to toggle hits</span>
+          </div>
+          <div id="sequencerGrid" class="sequencer-grid"></div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-label">
+            <span>4-Bar Chord Progression &amp; Vocal/Lead Piano-Roll</span>
+            <span>Gold = Latin Vocal · Cyan = Lead Instrument</span>
+          </div>
+          <div id="chordRibbon" class="chord-ribbon"></div>
+          <canvas id="melodyCanvas" width="640" height="118"></canvas>
+        </div>
+      </div>
+
+      <!-- TAB 3: PRO CONSOLE MIXER & MASTERING FX -->
+      <div id="tabMixer" class="tab-pane">
+        <div class="section-card">
+          <div class="section-label">
+            <span>8-Channel Studio Console</span>
+            <span>Tall Faders · Mute / Solo · Pan / Reverb / Timbre</span>
+          </div>
+          <div id="mixerRack" class="mixer-rack"></div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-label">
+            <span>Mastering Bus &amp; Cathedral FX Rack</span>
+            <span>3-Band EQ + Limiter Active</span>
+          </div>
+          <div class="fx-grid">
+            <div class="fx-control">
+              <label><span>Cathedral Reverb</span><span id="fxReverbVal">58%</span></label>
+              <input id="fxReverb" type="range" min="0" max="1" step="0.01" value="0.58" />
+            </div>
+            <div class="fx-control">
+              <label><span>Tempo Delay</span><span id="fxDelayVal">28%</span></label>
+              <input id="fxDelay" type="range" min="0" max="1" step="0.01" value="0.28" />
+            </div>
+            <div class="fx-control">
+              <label><span>Master Filter</span><span id="fxCutoffVal">8200 Hz</span></label>
+              <input id="fxCutoff" type="range" min="800" max="14000" step="50" value="8200" />
+            </div>
+            <div class="fx-control">
+              <label><span>Analog Warmth</span><span id="fxWarmthVal">30%</span></label>
+              <input id="fxWarmth" type="range" min="0" max="1" step="0.01" value="0.3" />
+            </div>
+            <div class="fx-control">
+              <label><span>Choir Blend</span><span id="fxChoirVal">80%</span></label>
+              <input id="fxChoir" type="range" min="0" max="1" step="0.01" value="0.8" />
+            </div>
+            <div class="fx-control">
+              <label><span>Vocal Presence</span><span id="fxVocalPresenceVal">85%</span></label>
+              <input id="fxVocalPresence" type="range" min="0" max="1" step="0.01" value="0.85" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: GEMINI & LYRIA 3.5 AI STUDIO -->
+      <div id="tabAi" class="tab-pane">
+        <div class="section-card">
+          <div class="section-label">
+            <span>Gemini Interactions API &amp; Lyria 3.5 Studio</span>
+            <span id="aiStatusText" class="badge badge-cyan">Ready</span>
+          </div>
+          <div class="ai-key-row">
+            <input id="geminiKeyInput" type="password" placeholder="Optional Gemini API Key (browser DAW works 100% offline without a key)" />
+            <button id="btnClearKey">Clear</button>
+          </div>
+          <label class="checkbox-row">
+            <input id="saveKeyCheckbox" type="checkbox" checked />
+            <span>Remember API key locally in this browser (localStorage)</span>
+          </label>
+
+          <div class="form-grid-2" style="grid-template-columns: repeat(3, 1fr);">
+            <div class="form-field">
+              <label for="aiLyricModel">AI Lyricist Model</label>
+              <select id="aiLyricModel">
+                <option value="gemini-4-hydrogen">gemini-4-hydrogen (Fast)</option>
+                <option value="gemini-4-neon">gemini-4-neon (Frontier)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="aiMusicModel">Music Model</label>
+              <select id="aiMusicModel">
+                <option value="lyria-3.5">lyria-3.5 (Full Song)</option>
+                <option value="lyria-3-clip-preview">lyria-3-clip-preview (30s Clip)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="aiTtsVoice">Latin Vocal TTS Voice</label>
+              <select id="aiTtsVoice">
+                <option value="Kore">Kore</option>
+                <option value="Puck">Puck</option>
+                <option value="Aoede">Aoede</option>
+                <option value="Charon">Charon</option>
+                <option value="Fenrir">Fenrir</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="ai-actions-grid">
+            <button id="btnAiLyrics" class="btn-cyan">Generate AI Latin Lyrics</button>
+            <button id="btnAiLyria" class="btn-primary">Render Track (Lyria 3.5)</button>
+            <button id="btnAiTts" class="btn-purple">Generate Latin Vocal TTS</button>
+          </div>
+        </div>
+
+        <div id="lyriaPlayerWrap" class="ai-player-box" style="display:none;">
+          <div class="section-label"><span>Lyria 3.5 Generated Audio</span></div>
+          <audio id="lyriaAudioPlayer" controls></audio>
+          <div>
+            <button id="btnDownloadLyria" class="btn-emerald">Download Lyria Audio</button>
+          </div>
+        </div>
+
+        <div id="ttsPlayerWrap" class="ai-player-box" style="display:none;">
+          <div class="section-label"><span>Gemini 3.8 TTS Latin Vocal Audio</span></div>
+          <audio id="ttsAudioPlayer" controls></audio>
+          <div style="display:flex; gap:6px;">
+            <button id="btnDownloadTts" class="btn-emerald">Download Vocal WAV</button>
+            <button id="btnLoadTtsMixer" class="btn-cyan">Layer Vocal into DAW Mixer</button>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-label">
+            <span>Auto-Generated Lyria 3.5 Prompt Blueprint</span>
+            <button id="btnCopyLyriaPrompt" style="padding:2px 8px; font-size:10px;">Copy Prompt</button>
+          </div>
+          <textarea id="lyriaPromptPreview" readonly></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT RAIL: CODEX CARMINIS -->
+    <section class="column-panel">
+      <div class="panel-header">
+        <div>
+          <div id="songTitleDisplay" class="panel-title">Aurora Tempestas</div>
+          <div class="panel-subtitle">Codex Carminis · Synced Latin Lyrics</div>
+        </div>
+        <span id="vocalPackBadge" class="badge badge-gold">Vocal Sync</span>
+      </div>
+
+      <div class="lyric-toggles">
+        <button id="toggleMeaning" class="btn-active">English Meaning</button>
+        <button id="togglePron" class="btn-active">Pronunciation</button>
+        <button id="toggleChords" class="btn-active">Chords</button>
+        <button id="toggleLcx">.LCX Pipeline</button>
+      </div>
+
+      <div id="lyricsContainer" class="panel-scroll"></div>
+      <div id="lcxPreviewContainer" class="panel-scroll" style="display:none;">
+        <div class="section-label"><span>Lingua Codex (.lcx) Workflow Representation</span></div>
+        <pre id="lcxPreviewCode" class="lcx-preview"></pre>
+      </div>
+
+      <div id="lexiconInspector" class="lexicon-inspector">
+        <div class="lexicon-word-head">
+          <span id="lexWordTitle">Click any Latin word</span>
+          <span id="lexWordPron" class="lyric-pron">Hard C = /k/</span>
+        </div>
+        <div id="lexWordMeaning" style="font-size:11px; color:var(--text-main);">
+          Inspect English meaning, grammar case/mood, and Classical pronunciation.
+        </div>
+        <div id="lexWordGram" style="font-size:10px; color:var(--text-muted);">
+          Lexicon Inspector ready
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toastContainer"></div>
+
+  <script src="cantus_suite/js/genres.js"></script>
+  <script src="cantus_suite/js/latin_lyricist.js"></script>
+  <script src="cantus_suite/js/exporters.js"></script>
+  <script src="cantus_suite/js/audio_engine.js"></script>
+  <script src="cantus_suite/js/gemini_bridge.js"></script>
+  <script src="cantus_suite/js/vocal_pack.js"></script>
+  <script src="cantus_suite/js/app.js"></script>
+</body>
+</html>

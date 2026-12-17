@@ -1,0 +1,3 @@
+Line 1: subject 'Exploratorem' is accusative, expected nominative 'Explorator'.
+Line 4: object 'fons' is nominative, expected accusative 'fontem'.
+Line 7: recipient 'Magister' is nominative, expected dative 'Magistro'.

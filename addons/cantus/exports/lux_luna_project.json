@@ -1,0 +1,3313 @@
+{
+  "prompt": "A classical nocturnal cathedral symphony of marble, moonlight, timeless wisdom, and deep earth-shaking resonance beneath eternal Latin song",
+  "selectedMoods": [
+    "sacred",
+    "stoic",
+    "nocturne",
+    "triumph"
+  ],
+  "selectedEmojis": [
+    "🕯️",
+    "🏛️",
+    "🌙",
+    "✨"
+  ],
+  "register": "classical",
+  "structure": "full",
+  "pronunciationMode": "classical",
+  "voiceType": "baritone",
+  "genreWeights": {
+    "baroque": 35,
+    "epic": 30,
+    "gregorian": 20,
+    "trap": 15
+  },
+  "routing": {
+    "drums": "epic",
+    "bass": "trap",
+    "chords": "epic",
+    "lead": "baroque",
+    "atmosphere": "blended"
+  },
+  "key": "D",
+  "scale": "harmonic_minor",
+  "bpmOverride": 104,
+  "song": {
+    "title": "Lux Luna",
+    "subtitle": "A classical nocturnal cathedral symphony of marble, moonlight, timeless ",
+    "primaryTheme": "stoic",
+    "secondaryTheme": "sacred",
+    "concepts": [
+      {
+        "la": "lux",
+        "gen": "lucis",
+        "pos": "n. 3rd",
+        "en": "light",
+        "theme": "dawn"
+      },
+      {
+        "la": "luna",
+        "gen": "lunae",
+        "pos": "n. 1st",
+        "en": "moon",
+        "theme": "nocturne"
+      },
+      {
+        "la": "terra",
+        "gen": "terrae",
+        "pos": "n. 1st",
+        "en": "earth / land",
+        "theme": "nature"
+      },
+      {
+        "la": "marmor",
+        "gen": "marmoris",
+        "pos": "n. 3rd",
+        "en": "marble",
+        "theme": "stoic"
+      },
+      {
+        "la": "tempus",
+        "gen": "temporis",
+        "pos": "n. 3rd",
+        "en": "time",
+        "theme": "stoic"
+      },
+      {
+        "la": "carmen",
+        "gen": "carminis",
+        "pos": "n. 3rd",
+        "en": "song / poem",
+        "theme": "celebration"
+      },
+      {
+        "la": "sapientia",
+        "gen": "sapientiae",
+        "pos": "n. 1st",
+        "en": "wisdom",
+        "theme": "stoic"
+      },
+      {
+        "la": "rex",
+        "gen": "regis",
+        "pos": "n. 3rd",
+        "en": "king",
+        "theme": "triumph"
+      },
+      {
+        "la": "candelabrum",
+        "en": "candelabrum",
+        "theme": "sacred"
+      },
+      {
+        "la": "templum",
+        "en": "templum",
+        "theme": "sacred"
+      },
+      {
+        "la": "prex",
+        "en": "prex",
+        "theme": "sacred"
+      },
+      {
+        "la": "Roma",
+        "en": "Roma",
+        "theme": "stoic"
+      },
+      {
+        "la": "columna",
+        "en": "columna",
+        "theme": "stoic"
+      },
+      {
+        "la": "fatum",
+        "en": "fate / spoken destiny",
+        "theme": "stoic"
+      },
+      {
+        "la": "nox",
+        "en": "night",
+        "theme": "nocturne"
+      },
+      {
+        "la": "umbra",
+        "en": "shadow",
+        "theme": "nocturne"
+      },
+      {
+        "la": "aurora",
+        "en": "dawn",
+        "theme": "dawn"
+      },
+      {
+        "la": "splendor",
+        "en": "splendor",
+        "theme": "dawn"
+      }
+    ],
+    "register": "classical",
+    "structure": "full",
+    "pronunciationMode": "classical",
+    "totalBars": 52,
+    "sections": [
+      {
+        "id": "intro",
+        "name": "Intro",
+        "latinName": "Introitus",
+        "bars": 4,
+        "startBar": 1,
+        "intensity": 0.45,
+        "focusPrompt": "",
+        "lines": [
+          {
+            "la": "Sic veritas in mente sapientis.",
+            "en": "So stands truth in the mind of the wise.",
+            "pron": "Sik weritas in mente sapientis.",
+            "speechPhonetic": "Sik weritas in mente sapientis.",
+            "vowels": [
+              "i",
+              "e",
+              "i",
+              "a",
+              "i",
+              "e",
+              "e",
+              "a",
+              "i",
+              "e",
+              "i"
+            ],
+            "syllables": [
+              {
+                "text": "sik",
+                "onset": "s",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "k",
+                "stressed": true
+              },
+              {
+                "text": "we",
+                "onset": "w",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "ri",
+                "onset": "r",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "tas",
+                "onset": "t",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "s",
+                "stressed": false
+              },
+              {
+                "text": "in",
+                "onset": "",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "n",
+                "stressed": true
+              },
+              {
+                "text": "men",
+                "onset": "m",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "n",
+                "stressed": true
+              },
+              {
+                "text": "te",
+                "onset": "t",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "sa",
+                "onset": "s",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "pi",
+                "onset": "p",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "en",
+                "onset": "",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "n",
+                "stressed": true
+              },
+              {
+                "text": "tis",
+                "onset": "t",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "s",
+                "stressed": false
+              }
+            ],
+            "chords": [
+              "Dm",
+              "A"
+            ],
+            "barStart": 1
+          },
+          {
+            "la": "Stat mens immota sicut rupes in mari,",
+            "en": "The mind stands unmoved like a cliff in the sea,",
+            "pron": "Stat mens immota sikut rupes in mari,",
+            "speechPhonetic": "Stat mens immota sikut rupes in mari,",
+            "vowels": [
+              "a",
+              "e",
+              "i",
+              "o",
+              "a",
+              "i",
+              "u",
+              "u",
+              "e",
+              "i",
+              "a",
+              "i"
+            ],
+            "syllables": [
+              {
+                "text": "stat",
+                "onset": "st",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "t",
+                "stressed": true
+              },
+              {
+                "text": "men",
+                "onset": "m",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "ns",
+                "stressed": true
+              },
+              {
+                "text": "im",
+                "onset": "",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "m",
+                "stressed": false
+              },
+              {
+                "text": "mo",
+                "onset": "m",
+                "vowel": "o",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "ta",
+                "onset": "t",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "si",
+                "onset": "s",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "kut",
+                "onset": "k",
+                "vowel": "u",
+                "glideVowel": null,
+                "coda": "t",
+                "stressed": false
+              },
+              {
+                "text": "ru",
+                "onset": "r",
+                "vowel": "u",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "pes",
+                "onset": "p",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "s",
+                "stressed": false
+              },
+              {
+                "text": "in",
+                "onset": "",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "n",
+                "stressed": true
+              },
+              {
+                "text": "ma",
+                "onset": "m",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "ri",
+                "onset": "r",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              }
+            ],
+            "chords": [
+              "Gm",
+              "Bb"
+            ],
+            "barStart": 3
+          }
+        ]
+      },
+      {
+        "id": "verse1",
+        "name": "Verse I",
+        "latinName": "Versus I",
+        "bars": 8,
+        "startBar": 5,
+        "intensity": 0.72,
+        "focusPrompt": "",
+        "lines": [
+          {
+            "la": "In corde nostro luna vivit et resonat,",
+            "en": "Within our heart moon lives and resounds,",
+            "pron": "In korde nostro luna wiwit et resonat,",
+            "speechPhonetic": "In korde nostro luna wiwit et resonat,",
+            "vowels": [
+              "i",
+              "o",
+              "e",
+              "o",
+              "o",
+              "u",
+              "a",
+              "i",
+              "i",
+              "e",
+              "e",
+              "o"
+            ],
+            "syllables": [
+              {
+                "text": "in",
+                "onset": "",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "n",
+                "stressed": true
+              },
+              {
+                "text": "kor",
+                "onset": "k",
+                "vowel": "o",
+                "glideVowel": null,
+                "coda": "r",
+                "stressed": true
+              },
+              {
+                "text": "de",
+                "onset": "d",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "nos",
+                "onset": "n",
+                "vowel": "o",
+                "glideVowel": null,
+                "coda": "s",
+                "stressed": true
+              },
+              {
+                "text": "tro",
+                "onset": "tr",
+                "vowel": "o",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "lu",
+                "onset": "l",
+                "vowel": "u",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "na",
+                "onset": "n",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "wi",
+                "onset": "w",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "wit",
+                "onset": "w",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "t",
+                "stressed": false
+              },
+              {
+                "text": "et",
+                "onset": "",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "t",
+                "stressed": true
+              },
+              {
+                "text": "re",
+                "onset": "r",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "so",
+                "onset": "s",
+                "vowel": "o",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "nat",
+                "onset": "n",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "t",
+                "stressed": false
+              }
+            ],
+            "chords": [
+              "Dm",
+              "Gm"
+            ],
+            "barStart": 5
+          },
+          {
+            "la": "Sapientia veram libertatem parit.",
+            "en": "Wisdom brings forth true freedom.",
+            "pron": "Sapienteea weram libertatem parit.",
+            "speechPhonetic": "Sapienteea weram libertatem parit.",
+            "vowels": [
+              "a",
+              "i",
+              "e",
+              "i",
+              "a",
+              "e",
+              "a",
+              "i",
+              "e",
+              "a",
+              "e",
+              "a"
+            ],
+            "syllables": [
+              {
+                "text": "sa",
+                "onset": "s",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "pi",
+                "onset": "p",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "en",
+                "onset": "",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "n",
+                "stressed": false
+              },
+              {
+                "text": "ti",
+                "onset": "t",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "a",
+                "onset": "",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "we",
+                "onset": "w",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "ram",
+                "onset": "r",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "m",
+                "stressed": false
+              },
+              {
+                "text": "li",
+                "onset": "l",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "ber",
+                "onset": "b",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "r",
+                "stressed": false
+              },
+              {
+                "text": "ta",
+                "onset": "t",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "tem",
+                "onset": "t",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "m",
+                "stressed": false
+              },
+              {
+                "text": "pa",
+                "onset": "p",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "rit",
+                "onset": "r",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "t",
+                "stressed": false
+              }
+            ],
+            "chords": [
+              "A",
+              "Dm"
+            ],
+            "barStart": 7
+          },
+          {
+            "la": "In labore duro, fortitudo crescit,",
+            "en": "In hard labor, inner strength grows,",
+            "pron": "In labore duro, fortitudo kreskit,",
+            "speechPhonetic": "In labore duro, fortitudo kreskit,",
+            "vowels": [
+              "i",
+              "a",
+              "o",
+              "e",
+              "u",
+              "o",
+              "o",
+              "i",
+              "u",
+              "o",
+              "e",
+              "i"
+            ],
+            "syllables": [
+              {
+                "text": "in",
+                "onset": "",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "n",
+                "stressed": true
+              },
+              {
+                "text": "la",
+                "onset": "l",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "bo",
+                "onset": "b",
+                "vowel": "o",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "re",
+                "onset": "r",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "du",
+                "onset": "d",
+                "vowel": "u",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "ro",
+                "onset": "r",
+                "vowel": "o",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "for",
+                "onset": "f",
+                "vowel": "o",
+                "glideVowel": null,
+                "coda": "r",
+                "stressed": false
+              },
+              {
+                "text": "ti",
+                "onset": "t",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "tu",
+                "onset": "t",
+                "vowel": "u",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "do",
+                "onset": "d",
+                "vowel": "o",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "kres",
+                "onset": "kr",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "s",
+                "stressed": true
+              },
+              {
+                "text": "kit",
+                "onset": "k",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "t",
+                "stressed": false
+              }
+            ],
+            "chords": [
+              "Dm",
+              "Faug"
+            ],
+            "barStart": 9
+          },
+          {
+            "la": "Pax animi est regnum maximum.",
+            "en": "Peace of mind is the greatest kingdom.",
+            "pron": "Pax animi est rengnum maximum.",
+            "speechPhonetic": "Pax animi est rengnum maximum.",
+            "vowels": [
+              "a",
+              "a",
+              "i",
+              "i",
+              "e",
+              "e",
+              "u",
+              "a",
+              "i",
+              "u"
+            ],
+            "syllables": [
+              {
+                "text": "pax",
+                "onset": "p",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "x",
+                "stressed": true
+              },
+              {
+                "text": "a",
+                "onset": "",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "ni",
+                "onset": "n",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "mi",
+                "onset": "m",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "es",
+                "onset": "",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "st",
+                "stressed": true
+              },
+              {
+                "text": "reg",
+                "onset": "r",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "g",
+                "stressed": true
+              },
+              {
+                "text": "num",
+                "onset": "n",
+                "vowel": "u",
+                "glideVowel": null,
+                "coda": "m",
+                "stressed": false
+              },
+              {
+                "text": "ma",
+                "onset": "m",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "xi",
+                "onset": "x",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "mum",
+                "onset": "m",
+                "vowel": "u",
+                "glideVowel": null,
+                "coda": "m",
+                "stressed": false
+              }
+            ],
+            "chords": [
+              "A",
+              "Bb"
+            ],
+            "barStart": 11
+          }
+        ]
+      },
+      {
+        "id": "prechorus",
+        "name": "Pre-Chorus",
+        "latinName": "Prae-Chorus",
+        "bars": 4,
+        "startBar": 13,
+        "intensity": 0.84,
+        "focusPrompt": "",
+        "lines": [
+          {
+            "la": "Amen in cantu noctis et diei.",
+            "en": "Amen in the chant of night and day.",
+            "pron": "Amen in kantu noktis et diei.",
+            "speechPhonetic": "Amen in kantu noktis et diei.",
+            "vowels": [
+              "a",
+              "e",
+              "i",
+              "a",
+              "u",
+              "o",
+              "i",
+              "e",
+              "i",
+              "e",
+              "i"
+            ],
+            "syllables": [
+              {
+                "text": "a",
+                "onset": "",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "men",
+                "onset": "m",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "n",
+                "stressed": false
+              },
+              {
+                "text": "in",
+                "onset": "",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "n",
+                "stressed": true
+              },
+              {
+                "text": "kan",
+                "onset": "k",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "n",
+                "stressed": true
+              },
+              {
+                "text": "tu",
+                "onset": "t",
+                "vowel": "u",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "nok",
+                "onset": "n",
+                "vowel": "o",
+                "glideVowel": null,
+                "coda": "k",
+                "stressed": true
+              },
+              {
+                "text": "tis",
+                "onset": "t",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "s",
+                "stressed": false
+              },
+              {
+                "text": "et",
+                "onset": "",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "t",
+                "stressed": true
+              },
+              {
+                "text": "di",
+                "onset": "d",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "e",
+                "onset": "",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "i",
+                "onset": "",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              }
+            ],
+            "chords": [
+              "Gm",
+              "A"
+            ],
+            "barStart": 13
+          },
+          {
+            "la": "Sub fornice alta, preces ascendunt,",
+            "en": "Beneath the lofty vault, our prayers ascend,",
+            "pron": "Sub fornike alta, prekes askendunt,",
+            "speechPhonetic": "Sub fornike alta, prekes askendunt,",
+            "vowels": [
+              "u",
+              "o",
+              "i",
+              "e",
+              "a",
+              "a",
+              "e",
+              "e",
+              "a",
+              "e",
+              "u"
+            ],
+            "syllables": [
+              {
+                "text": "sub",
+                "onset": "s",
+                "vowel": "u",
+                "glideVowel": null,
+                "coda": "b",
+                "stressed": true
+              },
+              {
+                "text": "for",
+                "onset": "f",
+                "vowel": "o",
+                "glideVowel": null,
+                "coda": "r",
+                "stressed": false
+              },
+              {
+                "text": "ni",
+                "onset": "n",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "ke",
+                "onset": "k",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "al",
+                "onset": "",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "l",
+                "stressed": true
+              },
+              {
+                "text": "ta",
+                "onset": "t",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "pre",
+                "onset": "pr",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "kes",
+                "onset": "k",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "s",
+                "stressed": false
+              },
+              {
+                "text": "as",
+                "onset": "",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "s",
+                "stressed": false
+              },
+              {
+                "text": "ken",
+                "onset": "k",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "n",
+                "stressed": true
+              },
+              {
+                "text": "dun",
+                "onset": "d",
+                "vowel": "u",
+                "glideVowel": null,
+                "coda": "nt",
+                "stressed": false
+              }
+            ],
+            "chords": [
+              "Dm",
+              "Bb"
+            ],
+            "barStart": 15
+          }
+        ]
+      },
+      {
+        "id": "chorus",
+        "name": "Chorus",
+        "latinName": "Chorus",
+        "bars": 8,
+        "startBar": 17,
+        "intensity": 1,
+        "focusPrompt": "",
+        "lines": [
+          {
+            "la": "Ecce marmor per tempus fulget,",
+            "en": "Behold, marble shines through time,",
+            "pron": "Ekke marmor per tempus fulget,",
+            "speechPhonetic": "Ekke marmor per tempus fulget,",
+            "vowels": [
+              "e",
+              "e",
+              "a",
+              "o",
+              "e",
+              "e",
+              "u",
+              "u",
+              "e"
+            ],
+            "syllables": [
+              {
+                "text": "ek",
+                "onset": "",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "k",
+                "stressed": true
+              },
+              {
+                "text": "ke",
+                "onset": "k",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "mar",
+                "onset": "m",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "r",
+                "stressed": true
+              },
+              {
+                "text": "mor",
+                "onset": "m",
+                "vowel": "o",
+                "glideVowel": null,
+                "coda": "r",
+                "stressed": false
+              },
+              {
+                "text": "per",
+                "onset": "p",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "r",
+                "stressed": true
+              },
+              {
+                "text": "tem",
+                "onset": "t",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "m",
+                "stressed": true
+              },
+              {
+                "text": "pus",
+                "onset": "p",
+                "vowel": "u",
+                "glideVowel": null,
+                "coda": "s",
+                "stressed": false
+              },
+              {
+                "text": "ful",
+                "onset": "f",
+                "vowel": "u",
+                "glideVowel": null,
+                "coda": "l",
+                "stressed": true
+              },
+              {
+                "text": "get",
+                "onset": "g",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "t",
+                "stressed": false
+              }
+            ],
+            "chords": [
+              "Dm",
+              "Gm"
+            ],
+            "barStart": 17
+          },
+          {
+            "la": "Ex cinere doloris robur surgit.",
+            "en": "From the ash of sorrow rises strength.",
+            "pron": "Ex kinere doloris robur surgit.",
+            "speechPhonetic": "Ex kinere doloris robur surgit.",
+            "vowels": [
+              "e",
+              "i",
+              "e",
+              "e",
+              "o",
+              "o",
+              "i",
+              "o",
+              "u",
+              "u",
+              "i"
+            ],
+            "syllables": [
+              {
+                "text": "ex",
+                "onset": "",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "x",
+                "stressed": true
+              },
+              {
+                "text": "ki",
+                "onset": "k",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "ne",
+                "onset": "n",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "re",
+                "onset": "r",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "do",
+                "onset": "d",
+                "vowel": "o",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "lo",
+                "onset": "l",
+                "vowel": "o",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "ris",
+                "onset": "r",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "s",
+                "stressed": false
+              },
+              {
+                "text": "ro",
+                "onset": "r",
+                "vowel": "o",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "bur",
+                "onset": "b",
+                "vowel": "u",
+                "glideVowel": null,
+                "coda": "r",
+                "stressed": false
+              },
+              {
+                "text": "sur",
+                "onset": "s",
+                "vowel": "u",
+                "glideVowel": null,
+                "coda": "r",
+                "stressed": true
+              },
+              {
+                "text": "git",
+                "onset": "g",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "t",
+                "stressed": false
+              }
+            ],
+            "chords": [
+              "Faug",
+              "A"
+            ],
+            "barStart": 19
+          },
+          {
+            "la": "Columna marmorea per annos durat,",
+            "en": "The marble pillar endures through the years,",
+            "pron": "kolumna marmorea per annos durat,",
+            "speechPhonetic": "kolumna marmorea per annos durat,",
+            "vowels": [
+              "o",
+              "u",
+              "a",
+              "a",
+              "o",
+              "e",
+              "a",
+              "e",
+              "a",
+              "o",
+              "u",
+              "a"
+            ],
+            "syllables": [
+              {
+                "text": "ko",
+                "onset": "k",
+                "vowel": "o",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "lum",
+                "onset": "l",
+                "vowel": "u",
+                "glideVowel": null,
+                "coda": "m",
+                "stressed": true
+              },
+              {
+                "text": "na",
+                "onset": "n",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "mar",
+                "onset": "m",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "r",
+                "stressed": false
+              },
+              {
+                "text": "mo",
+                "onset": "m",
+                "vowel": "o",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "re",
+                "onset": "r",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "a",
+                "onset": "",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "per",
+                "onset": "p",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "r",
+                "stressed": true
+              },
+              {
+                "text": "an",
+                "onset": "",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "n",
+                "stressed": true
+              },
+              {
+                "text": "nos",
+                "onset": "n",
+                "vowel": "o",
+                "glideVowel": null,
+                "coda": "s",
+                "stressed": false
+              },
+              {
+                "text": "du",
+                "onset": "d",
+                "vowel": "u",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "rat",
+                "onset": "r",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "t",
+                "stressed": false
+              }
+            ],
+            "chords": [
+              "C#dim",
+              "Gm"
+            ],
+            "barStart": 21
+          },
+          {
+            "la": "Fatum non timet qui se ipsum regit.",
+            "en": "Who rules himself fears not fate.",
+            "pron": "Fatum non timet kwi se ipsum regit.",
+            "speechPhonetic": "Fatum non timet kwi se ipsum regit.",
+            "vowels": [
+              "a",
+              "u",
+              "o",
+              "i",
+              "e",
+              "u",
+              "i",
+              "e",
+              "i",
+              "u",
+              "e",
+              "i"
+            ],
+            "syllables": [
+              {
+                "text": "fa",
+                "onset": "f",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "tum",
+                "onset": "t",
+                "vowel": "u",
+                "glideVowel": null,
+                "coda": "m",
+                "stressed": false
+              },
+              {
+                "text": "non",
+                "onset": "n",
+                "vowel": "o",
+                "glideVowel": null,
+                "coda": "n",
+                "stressed": true
+              },
+              {
+                "text": "ti",
+                "onset": "t",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "met",
+                "onset": "m",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "t",
+                "stressed": false
+              },
+              {
+                "text": "kwi",
+                "onset": "kw",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "se",
+                "onset": "s",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "ip",
+                "onset": "",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "p",
+                "stressed": true
+              },
+              {
+                "text": "sum",
+                "onset": "s",
+                "vowel": "u",
+                "glideVowel": null,
+                "coda": "m",
+                "stressed": false
+              },
+              {
+                "text": "re",
+                "onset": "r",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "git",
+                "onset": "g",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "t",
+                "stressed": false
+              }
+            ],
+            "chords": [
+              "A",
+              "Bb"
+            ],
+            "barStart": 23
+          }
+        ]
+      },
+      {
+        "id": "verse2",
+        "name": "Verse II",
+        "latinName": "Versus II",
+        "bars": 8,
+        "startBar": 25,
+        "intensity": 0.78,
+        "focusPrompt": "",
+        "lines": [
+          {
+            "la": "In corde nostro tempus vivit et resonat,",
+            "en": "Within our heart time lives and resounds,",
+            "pron": "In korde nostro tempus wiwit et resonat,",
+            "speechPhonetic": "In korde nostro tempus wiwit et resonat,",
+            "vowels": [
+              "i",
+              "o",
+              "e",
+              "o",
+              "o",
+              "e",
+              "u",
+              "i",
+              "i",
+              "e",
+              "e",
+              "o"
+            ],
+            "syllables": [
+              {
+                "text": "in",
+                "onset": "",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "n",
+                "stressed": true
+              },
+              {
+                "text": "kor",
+                "onset": "k",
+                "vowel": "o",
+                "glideVowel": null,
+                "coda": "r",
+                "stressed": true
+              },
+              {
+                "text": "de",
+                "onset": "d",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "nos",
+                "onset": "n",
+                "vowel": "o",
+                "glideVowel": null,
+                "coda": "s",
+                "stressed": true
+              },
+              {
+                "text": "tro",
+                "onset": "tr",
+                "vowel": "o",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "tem",
+                "onset": "t",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "m",
+                "stressed": true
+              },
+              {
+                "text": "pus",
+                "onset": "p",
+                "vowel": "u",
+                "glideVowel": null,
+                "coda": "s",
+                "stressed": false
+              },
+              {
+                "text": "wi",
+                "onset": "w",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "wit",
+                "onset": "w",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "t",
+                "stressed": false
+              },
+              {
+                "text": "et",
+                "onset": "",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "t",
+                "stressed": true
+              },
+              {
+                "text": "re",
+                "onset": "r",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "so",
+                "onset": "s",
+                "vowel": "o",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "nat",
+                "onset": "n",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "t",
+                "stressed": false
+              }
+            ],
+            "chords": [
+              "Dm",
+              "A"
+            ],
+            "barStart": 25
+          },
+          {
+            "la": "In silentio templi, lux aeterna manet,",
+            "en": "In the silence of the temple, eternal light abides,",
+            "pron": "In silenteeo templi, lux AIterna manet,",
+            "speechPhonetic": "In silenteeo templi, lux eyeterna manet,",
+            "vowels": [
+              "i",
+              "i",
+              "e",
+              "i",
+              "o",
+              "e",
+              "i",
+              "u",
+              "a",
+              "e",
+              "e",
+              "a"
+            ],
+            "syllables": [
+              {
+                "text": "in",
+                "onset": "",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "n",
+                "stressed": true
+              },
+              {
+                "text": "si",
+                "onset": "s",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "len",
+                "onset": "l",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "n",
+                "stressed": false
+              },
+              {
+                "text": "ti",
+                "onset": "t",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "o",
+                "onset": "",
+                "vowel": "o",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "tem",
+                "onset": "t",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "m",
+                "stressed": true
+              },
+              {
+                "text": "pli",
+                "onset": "pl",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "lux",
+                "onset": "l",
+                "vowel": "u",
+                "glideVowel": null,
+                "coda": "x",
+                "stressed": true
+              },
+              {
+                "text": "ai",
+                "onset": "",
+                "vowel": "a",
+                "glideVowel": "i",
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "ter",
+                "onset": "t",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "r",
+                "stressed": true
+              },
+              {
+                "text": "na",
+                "onset": "n",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "ma",
+                "onset": "m",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "net",
+                "onset": "n",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "t",
+                "stressed": false
+              }
+            ],
+            "chords": [
+              "Gm",
+              "C#dim"
+            ],
+            "barStart": 27
+          },
+          {
+            "la": "Vox caeli lenis animas vocat.",
+            "en": "The gentle voice of heaven calls our souls.",
+            "pron": "wox kAIli lenis animas wokat.",
+            "speechPhonetic": "wox keyeli lenis animas wokat.",
+            "vowels": [
+              "o",
+              "a",
+              "e",
+              "i",
+              "e",
+              "i",
+              "a",
+              "i",
+              "a",
+              "o",
+              "a"
+            ],
+            "syllables": [
+              {
+                "text": "wox",
+                "onset": "w",
+                "vowel": "o",
+                "glideVowel": null,
+                "coda": "x",
+                "stressed": true
+              },
+              {
+                "text": "kai",
+                "onset": "k",
+                "vowel": "a",
+                "glideVowel": "i",
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "li",
+                "onset": "l",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "le",
+                "onset": "l",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "nis",
+                "onset": "n",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "s",
+                "stressed": false
+              },
+              {
+                "text": "a",
+                "onset": "",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "ni",
+                "onset": "n",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "mas",
+                "onset": "m",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "s",
+                "stressed": false
+              },
+              {
+                "text": "wo",
+                "onset": "w",
+                "vowel": "o",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "kat",
+                "onset": "k",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "t",
+                "stressed": false
+              }
+            ],
+            "chords": [
+              "Gm",
+              "A"
+            ],
+            "barStart": 29
+          },
+          {
+            "la": "Per tenebras mundi, pax alta descendit,",
+            "en": "Through the darkness of the world, deep peace descends,",
+            "pron": "Per tenebras mundi, pax alta deskendit,",
+            "speechPhonetic": "Per tenebras mundi, pax alta deskendit,",
+            "vowels": [
+              "e",
+              "e",
+              "e",
+              "a",
+              "u",
+              "i",
+              "a",
+              "a",
+              "a",
+              "e",
+              "e",
+              "i"
+            ],
+            "syllables": [
+              {
+                "text": "per",
+                "onset": "p",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "r",
+                "stressed": true
+              },
+              {
+                "text": "te",
+                "onset": "t",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "neb",
+                "onset": "n",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "b",
+                "stressed": true
+              },
+              {
+                "text": "ras",
+                "onset": "r",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "s",
+                "stressed": false
+              },
+              {
+                "text": "mun",
+                "onset": "m",
+                "vowel": "u",
+                "glideVowel": null,
+                "coda": "n",
+                "stressed": true
+              },
+              {
+                "text": "di",
+                "onset": "d",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "pax",
+                "onset": "p",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "x",
+                "stressed": true
+              },
+              {
+                "text": "al",
+                "onset": "",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "l",
+                "stressed": true
+              },
+              {
+                "text": "ta",
+                "onset": "t",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "des",
+                "onset": "d",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "s",
+                "stressed": false
+              },
+              {
+                "text": "ken",
+                "onset": "k",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "n",
+                "stressed": true
+              },
+              {
+                "text": "dit",
+                "onset": "d",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "t",
+                "stressed": false
+              }
+            ],
+            "chords": [
+              "Bb",
+              "Dm"
+            ],
+            "barStart": 31
+          }
+        ]
+      },
+      {
+        "id": "bridge",
+        "name": "Bridge",
+        "latinName": "Pons",
+        "bars": 8,
+        "startBar": 33,
+        "intensity": 0.65,
+        "focusPrompt": "",
+        "lines": [
+          {
+            "la": "Spiritus verus in cordibus ardet.",
+            "en": "True spirit burns within our hearts.",
+            "pron": "Spiritus werus in kordibus ardet.",
+            "speechPhonetic": "Spiritus werus in kordibus ardet.",
+            "vowels": [
+              "i",
+              "i",
+              "u",
+              "e",
+              "u",
+              "i",
+              "o",
+              "i",
+              "u",
+              "a",
+              "e"
+            ],
+            "syllables": [
+              {
+                "text": "spi",
+                "onset": "sp",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "ri",
+                "onset": "r",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "tus",
+                "onset": "t",
+                "vowel": "u",
+                "glideVowel": null,
+                "coda": "s",
+                "stressed": false
+              },
+              {
+                "text": "we",
+                "onset": "w",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "rus",
+                "onset": "r",
+                "vowel": "u",
+                "glideVowel": null,
+                "coda": "s",
+                "stressed": false
+              },
+              {
+                "text": "in",
+                "onset": "",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "n",
+                "stressed": true
+              },
+              {
+                "text": "kor",
+                "onset": "k",
+                "vowel": "o",
+                "glideVowel": null,
+                "coda": "r",
+                "stressed": false
+              },
+              {
+                "text": "di",
+                "onset": "d",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "bus",
+                "onset": "b",
+                "vowel": "u",
+                "glideVowel": null,
+                "coda": "s",
+                "stressed": false
+              },
+              {
+                "text": "ar",
+                "onset": "",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "r",
+                "stressed": true
+              },
+              {
+                "text": "det",
+                "onset": "d",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "t",
+                "stressed": false
+              }
+            ],
+            "chords": [
+              "Gm",
+              "A"
+            ],
+            "barStart": 33
+          },
+          {
+            "la": "Mysterium sacrum sine fine resonat,",
+            "en": "The sacred mystery resounds without end,",
+            "pron": "Mysterium sakrum sine fine resonat,",
+            "speechPhonetic": "Mysterium sakrum sine fine resonat,",
+            "vowels": [
+              "e",
+              "i",
+              "u",
+              "a",
+              "u",
+              "i",
+              "e",
+              "i",
+              "e",
+              "e",
+              "o",
+              "a"
+            ],
+            "syllables": [
+              {
+                "text": "mis",
+                "onset": "m",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "s",
+                "stressed": false
+              },
+              {
+                "text": "te",
+                "onset": "t",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "ri",
+                "onset": "r",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "um",
+                "onset": "",
+                "vowel": "u",
+                "glideVowel": null,
+                "coda": "m",
+                "stressed": false
+              },
+              {
+                "text": "sak",
+                "onset": "s",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "k",
+                "stressed": true
+              },
+              {
+                "text": "rum",
+                "onset": "r",
+                "vowel": "u",
+                "glideVowel": null,
+                "coda": "m",
+                "stressed": false
+              },
+              {
+                "text": "si",
+                "onset": "s",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "ne",
+                "onset": "n",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "fi",
+                "onset": "f",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "ne",
+                "onset": "n",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "re",
+                "onset": "r",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "so",
+                "onset": "s",
+                "vowel": "o",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "nat",
+                "onset": "n",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "t",
+                "stressed": false
+              }
+            ],
+            "chords": [
+              "Dm",
+              "Faug"
+            ],
+            "barStart": 35
+          },
+          {
+            "la": "Candelabrum aureum umbras pellit.",
+            "en": "The golden lamp drives away the shadows.",
+            "pron": "kandelabrum OWreum umbras pellit.",
+            "speechPhonetic": "kandelabrum owreum umbras pellit.",
+            "vowels": [
+              "a",
+              "e",
+              "a",
+              "u",
+              "a",
+              "u",
+              "e",
+              "u",
+              "u",
+              "a",
+              "e",
+              "i"
+            ],
+            "syllables": [
+              {
+                "text": "kan",
+                "onset": "k",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "n",
+                "stressed": false
+              },
+              {
+                "text": "de",
+                "onset": "d",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "lab",
+                "onset": "l",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "b",
+                "stressed": true
+              },
+              {
+                "text": "rum",
+                "onset": "r",
+                "vowel": "u",
+                "glideVowel": null,
+                "coda": "m",
+                "stressed": false
+              },
+              {
+                "text": "au",
+                "onset": "",
+                "vowel": "a",
+                "glideVowel": "u",
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "re",
+                "onset": "r",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "um",
+                "onset": "",
+                "vowel": "u",
+                "glideVowel": null,
+                "coda": "m",
+                "stressed": false
+              },
+              {
+                "text": "um",
+                "onset": "",
+                "vowel": "u",
+                "glideVowel": null,
+                "coda": "m",
+                "stressed": true
+              },
+              {
+                "text": "bras",
+                "onset": "br",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "s",
+                "stressed": false
+              },
+              {
+                "text": "pel",
+                "onset": "p",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "l",
+                "stressed": true
+              },
+              {
+                "text": "lit",
+                "onset": "l",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "t",
+                "stressed": false
+              }
+            ],
+            "chords": [
+              "C#dim",
+              "Bb"
+            ],
+            "barStart": 37
+          },
+          {
+            "la": "Custodi nos, Domine temporum omnium,",
+            "en": "Guard us, Lord of all ages,",
+            "pron": "kustodi nos, Domine temporum omnium,",
+            "speechPhonetic": "kustodi nos, Domine temporum omnium,",
+            "vowels": [
+              "u",
+              "o",
+              "i",
+              "o",
+              "o",
+              "i",
+              "e",
+              "e",
+              "o",
+              "u",
+              "o",
+              "i"
+            ],
+            "syllables": [
+              {
+                "text": "kus",
+                "onset": "k",
+                "vowel": "u",
+                "glideVowel": null,
+                "coda": "s",
+                "stressed": false
+              },
+              {
+                "text": "to",
+                "onset": "t",
+                "vowel": "o",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "di",
+                "onset": "d",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "nos",
+                "onset": "n",
+                "vowel": "o",
+                "glideVowel": null,
+                "coda": "s",
+                "stressed": true
+              },
+              {
+                "text": "do",
+                "onset": "d",
+                "vowel": "o",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "mi",
+                "onset": "m",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "ne",
+                "onset": "n",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "tem",
+                "onset": "t",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "m",
+                "stressed": false
+              },
+              {
+                "text": "po",
+                "onset": "p",
+                "vowel": "o",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "rum",
+                "onset": "r",
+                "vowel": "u",
+                "glideVowel": null,
+                "coda": "m",
+                "stressed": false
+              },
+              {
+                "text": "om",
+                "onset": "",
+                "vowel": "o",
+                "glideVowel": null,
+                "coda": "m",
+                "stressed": false
+              },
+              {
+                "text": "ni",
+                "onset": "n",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "um",
+                "onset": "",
+                "vowel": "u",
+                "glideVowel": null,
+                "coda": "m",
+                "stressed": false
+              }
+            ],
+            "chords": [
+              "Gm",
+              "Bb"
+            ],
+            "barStart": 39
+          }
+        ]
+      },
+      {
+        "id": "chorus2",
+        "name": "Final Chorus",
+        "latinName": "Chorus Ultimus",
+        "bars": 8,
+        "startBar": 41,
+        "intensity": 1,
+        "focusPrompt": "",
+        "lines": [
+          {
+            "la": "Ecce marmor per tempus fulget,",
+            "en": "Behold, marble shines through time,",
+            "pron": "Ekke marmor per tempus fulget,",
+            "speechPhonetic": "Ekke marmor per tempus fulget,",
+            "vowels": [
+              "e",
+              "e",
+              "a",
+              "o",
+              "e",
+              "e",
+              "u",
+              "u",
+              "e"
+            ],
+            "syllables": [
+              {
+                "text": "ek",
+                "onset": "",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "k",
+                "stressed": true
+              },
+              {
+                "text": "ke",
+                "onset": "k",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "mar",
+                "onset": "m",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "r",
+                "stressed": true
+              },
+              {
+                "text": "mor",
+                "onset": "m",
+                "vowel": "o",
+                "glideVowel": null,
+                "coda": "r",
+                "stressed": false
+              },
+              {
+                "text": "per",
+                "onset": "p",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "r",
+                "stressed": true
+              },
+              {
+                "text": "tem",
+                "onset": "t",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "m",
+                "stressed": true
+              },
+              {
+                "text": "pus",
+                "onset": "p",
+                "vowel": "u",
+                "glideVowel": null,
+                "coda": "s",
+                "stressed": false
+              },
+              {
+                "text": "ful",
+                "onset": "f",
+                "vowel": "u",
+                "glideVowel": null,
+                "coda": "l",
+                "stressed": true
+              },
+              {
+                "text": "get",
+                "onset": "g",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "t",
+                "stressed": false
+              }
+            ],
+            "chords": [
+              "Dm",
+              "Gm"
+            ],
+            "barStart": 41
+          },
+          {
+            "la": "Ex cinere doloris robur surgit.",
+            "en": "From the ash of sorrow rises strength.",
+            "pron": "Ex kinere doloris robur surgit.",
+            "speechPhonetic": "Ex kinere doloris robur surgit.",
+            "vowels": [
+              "e",
+              "i",
+              "e",
+              "e",
+              "o",
+              "o",
+              "i",
+              "o",
+              "u",
+              "u",
+              "i"
+            ],
+            "syllables": [
+              {
+                "text": "ex",
+                "onset": "",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "x",
+                "stressed": true
+              },
+              {
+                "text": "ki",
+                "onset": "k",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "ne",
+                "onset": "n",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "re",
+                "onset": "r",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "do",
+                "onset": "d",
+                "vowel": "o",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "lo",
+                "onset": "l",
+                "vowel": "o",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "ris",
+                "onset": "r",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "s",
+                "stressed": false
+              },
+              {
+                "text": "ro",
+                "onset": "r",
+                "vowel": "o",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "bur",
+                "onset": "b",
+                "vowel": "u",
+                "glideVowel": null,
+                "coda": "r",
+                "stressed": false
+              },
+              {
+                "text": "sur",
+                "onset": "s",
+                "vowel": "u",
+                "glideVowel": null,
+                "coda": "r",
+                "stressed": true
+              },
+              {
+                "text": "git",
+                "onset": "g",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "t",
+                "stressed": false
+              }
+            ],
+            "chords": [
+              "Faug",
+              "A"
+            ],
+            "barStart": 43
+          },
+          {
+            "la": "Columna marmorea per annos durat,",
+            "en": "The marble pillar endures through the years,",
+            "pron": "kolumna marmorea per annos durat,",
+            "speechPhonetic": "kolumna marmorea per annos durat,",
+            "vowels": [
+              "o",
+              "u",
+              "a",
+              "a",
+              "o",
+              "e",
+              "a",
+              "e",
+              "a",
+              "o",
+              "u",
+              "a"
+            ],
+            "syllables": [
+              {
+                "text": "ko",
+                "onset": "k",
+                "vowel": "o",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "lum",
+                "onset": "l",
+                "vowel": "u",
+                "glideVowel": null,
+                "coda": "m",
+                "stressed": true
+              },
+              {
+                "text": "na",
+                "onset": "n",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "mar",
+                "onset": "m",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "r",
+                "stressed": false
+              },
+              {
+                "text": "mo",
+                "onset": "m",
+                "vowel": "o",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "re",
+                "onset": "r",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "a",
+                "onset": "",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "per",
+                "onset": "p",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "r",
+                "stressed": true
+              },
+              {
+                "text": "an",
+                "onset": "",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "n",
+                "stressed": true
+              },
+              {
+                "text": "nos",
+                "onset": "n",
+                "vowel": "o",
+                "glideVowel": null,
+                "coda": "s",
+                "stressed": false
+              },
+              {
+                "text": "du",
+                "onset": "d",
+                "vowel": "u",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "rat",
+                "onset": "r",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "t",
+                "stressed": false
+              }
+            ],
+            "chords": [
+              "C#dim",
+              "Gm"
+            ],
+            "barStart": 45
+          },
+          {
+            "la": "Fatum non timet qui se ipsum regit.",
+            "en": "Who rules himself fears not fate.",
+            "pron": "Fatum non timet kwi se ipsum regit.",
+            "speechPhonetic": "Fatum non timet kwi se ipsum regit.",
+            "vowels": [
+              "a",
+              "u",
+              "o",
+              "i",
+              "e",
+              "u",
+              "i",
+              "e",
+              "i",
+              "u",
+              "e",
+              "i"
+            ],
+            "syllables": [
+              {
+                "text": "fa",
+                "onset": "f",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "tum",
+                "onset": "t",
+                "vowel": "u",
+                "glideVowel": null,
+                "coda": "m",
+                "stressed": false
+              },
+              {
+                "text": "non",
+                "onset": "n",
+                "vowel": "o",
+                "glideVowel": null,
+                "coda": "n",
+                "stressed": true
+              },
+              {
+                "text": "ti",
+                "onset": "t",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "met",
+                "onset": "m",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "t",
+                "stressed": false
+              },
+              {
+                "text": "kwi",
+                "onset": "kw",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "se",
+                "onset": "s",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "ip",
+                "onset": "",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "p",
+                "stressed": true
+              },
+              {
+                "text": "sum",
+                "onset": "s",
+                "vowel": "u",
+                "glideVowel": null,
+                "coda": "m",
+                "stressed": false
+              },
+              {
+                "text": "re",
+                "onset": "r",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "git",
+                "onset": "g",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "t",
+                "stressed": false
+              }
+            ],
+            "chords": [
+              "A",
+              "Bb"
+            ],
+            "barStart": 47
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "name": "Outro",
+        "latinName": "Finis",
+        "bars": 4,
+        "startBar": 49,
+        "intensity": 0.48,
+        "focusPrompt": "",
+        "lines": [
+          {
+            "la": "Quidquid accidit, animus paratus est,",
+            "en": "Whatever befalls, the spirit is prepared,",
+            "pron": "kwidkwid akkidit, animus paratus est,",
+            "speechPhonetic": "kwidkwid akkidit, animus paratus est,",
+            "vowels": [
+              "u",
+              "i",
+              "u",
+              "i",
+              "a",
+              "i",
+              "i",
+              "a",
+              "i",
+              "u",
+              "a",
+              "a"
+            ],
+            "syllables": [
+              {
+                "text": "kwid",
+                "onset": "kw",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "d",
+                "stressed": true
+              },
+              {
+                "text": "kwid",
+                "onset": "kw",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "d",
+                "stressed": false
+              },
+              {
+                "text": "ak",
+                "onset": "",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "k",
+                "stressed": false
+              },
+              {
+                "text": "ki",
+                "onset": "k",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "dit",
+                "onset": "d",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "t",
+                "stressed": false
+              },
+              {
+                "text": "a",
+                "onset": "",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "ni",
+                "onset": "n",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "mus",
+                "onset": "m",
+                "vowel": "u",
+                "glideVowel": null,
+                "coda": "s",
+                "stressed": false
+              },
+              {
+                "text": "pa",
+                "onset": "p",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "ra",
+                "onset": "r",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "tus",
+                "onset": "t",
+                "vowel": "u",
+                "glideVowel": null,
+                "coda": "s",
+                "stressed": false
+              },
+              {
+                "text": "es",
+                "onset": "",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "st",
+                "stressed": true
+              }
+            ],
+            "chords": [
+              "Dm",
+              "Gm"
+            ],
+            "barStart": 49
+          },
+          {
+            "la": "Tempus fugit, sed virtus nostra manet,",
+            "en": "Time flees, yet our virtue remains,",
+            "pron": "Tempus fugit, sed wirtus nostra manet,",
+            "speechPhonetic": "Tempus fugit, sed wirtus nostra manet,",
+            "vowels": [
+              "e",
+              "u",
+              "u",
+              "i",
+              "e",
+              "i",
+              "u",
+              "o",
+              "a",
+              "a",
+              "e"
+            ],
+            "syllables": [
+              {
+                "text": "tem",
+                "onset": "t",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "m",
+                "stressed": true
+              },
+              {
+                "text": "pus",
+                "onset": "p",
+                "vowel": "u",
+                "glideVowel": null,
+                "coda": "s",
+                "stressed": false
+              },
+              {
+                "text": "fu",
+                "onset": "f",
+                "vowel": "u",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "git",
+                "onset": "g",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "t",
+                "stressed": false
+              },
+              {
+                "text": "sed",
+                "onset": "s",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "d",
+                "stressed": true
+              },
+              {
+                "text": "wir",
+                "onset": "w",
+                "vowel": "i",
+                "glideVowel": null,
+                "coda": "r",
+                "stressed": true
+              },
+              {
+                "text": "tus",
+                "onset": "t",
+                "vowel": "u",
+                "glideVowel": null,
+                "coda": "s",
+                "stressed": false
+              },
+              {
+                "text": "nos",
+                "onset": "n",
+                "vowel": "o",
+                "glideVowel": null,
+                "coda": "s",
+                "stressed": true
+              },
+              {
+                "text": "tra",
+                "onset": "tr",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": false
+              },
+              {
+                "text": "ma",
+                "onset": "m",
+                "vowel": "a",
+                "glideVowel": null,
+                "coda": "",
+                "stressed": true
+              },
+              {
+                "text": "net",
+                "onset": "n",
+                "vowel": "e",
+                "glideVowel": null,
+                "coda": "t",
+                "stressed": false
+              }
+            ],
+            "chords": [
+              "A",
+              "Dm"
+            ],
+            "barStart": 51
+          }
+        ]
+      }
+    ]
+  }
+}

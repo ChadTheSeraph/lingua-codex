@@ -1,0 +1,43 @@
+{
+  "version": "1.0.0",
+  "gcs": {
+    "bucket": "lingua-codex-docs",
+    "prefix": "docs/lingua-codex",
+    "backend": "auto",
+    "content_type": "text/markdown; charset=utf-8",
+    "cache_control": "public, max-age=300"
+  },
+  "schema_path": "schemas/language_spec.schema.json",
+  "manifest_path": ".docs-sync/manifest.json",
+  "required_headings": [
+    "## 1. Scope & Purpose",
+    "## 2. Normative Specification",
+    "## 3. Syntax & Examples",
+    "## 4. Compatibility & Constraints",
+    "## 5. Changelog"
+  ],
+  "sources": [
+    {
+      "name": "language-specs",
+      "glob": "docs/specs/**/*.md",
+      "strict_schema": true,
+      "remote_subdir": "specs"
+    },
+    {
+      "name": "sync-protocols",
+      "glob": "docs/protocols/**/*.md",
+      "strict_schema": false,
+      "remote_subdir": "protocols"
+    },
+    {
+      "name": "root-reference-docs",
+      "files": [
+        "README.md",
+        "LINGUA_CODEX_SYNOPSIS.md",
+        "AGENTS.md"
+      ],
+      "strict_schema": false,
+      "remote_subdir": "reference"
+    }
+  ]
+}

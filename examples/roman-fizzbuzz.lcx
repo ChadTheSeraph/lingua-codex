@@ -1,0 +1,14 @@
+In principio, Numera numeros.
+NOTE: In the beginning, iterate across the Roman numerals from I to CXV (1 to 115).
+
+Iudica numerum.
+NOTE: Evaluate each numeral for divisibility by III (3) and V (5): print Fremitus (Fizz), Bombus (Buzz), FremitusBombus (FizzBuzz), or the Roman numeral.
+
+Si res non succedat, Explorator iterum conetur, bis ad summum.
+NOTE: If evaluation fails, retry at most twice.
+
+Et factum est vespere et mane, dies unus.
+NOTE: End of each iteration step (Vulgate loop delimiter).
+
+Magister opus probat, Amen.
+NOTE: The supervisor approves the completed Roman FizzBuzz output and closes the program with Amen.

@@ -1,0 +1,8 @@
+Iudica signum veritatis.
+NOTE: Evaluate the boolean sign of truth using the imperative of iudicare.
+
+Explorator, per Interrete, datum quaerit.
+NOTE: The researcher fetches a data point using the web tool.
+
+Si res non succedat, tunc Explorator iterum conetur, sin autem Explorator errorem Magistro nuntiet.
+NOTE: If the operation does not succeed, then the researcher should try again, or else report the error to the supervisor.

@@ -1,0 +1,2 @@
+Line 4: missing 'NOTE:' line after Latin statement 'Dic alpha.'.
+Line 1: unclosed block opened with 'In principio', expected closing marker 'Amen'.

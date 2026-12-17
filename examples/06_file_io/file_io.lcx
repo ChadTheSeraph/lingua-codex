@@ -1,0 +1,17 @@
+In principio Crea librum.
+NOTE: In the beginning, create the file or book resource (Liber in the accusative case librum).
+
+Scribe verbum in librum.
+NOTE: Write the word or string token into the file using the imperative of scribere.
+
+Lege librum.
+NOTE: Read the contents from the file using the imperative of legere.
+
+Vide librum.
+NOTE: Inspect the file contents using the imperative of videre.
+
+Hoc facto, dele librum.
+NOTE: This having been done (Hoc facto ablative absolute), delete the file using the imperative of delere.
+
+Amen.
+NOTE: Commit and close the file input and output block.

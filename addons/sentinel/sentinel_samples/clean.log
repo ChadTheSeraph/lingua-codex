@@ -1,0 +1,12 @@
+2026-11-27T09:00:01Z INFO  [daemon] Sentinel worker initialized on Windows host
+2026-11-27T09:00:02Z INFO  [config] Loaded 4 active rules from local manifest
+2026-11-27T09:00:04Z INFO  [auth] Token cache warmed successfully
+2026-11-27T09:00:06Z INFO  [db] Connection pool healthy (4/16 active)
+2026-11-27T09:00:08Z INFO  [queue] Drained 12 pending telemetry events
+2026-11-27T09:00:10Z INFO  [http] GET /healthz -> 200 OK (3ms)
+2026-11-27T09:00:12Z INFO  [sync] Checkpoint saved to local store
+2026-11-27T09:00:14Z INFO  [http] GET /metrics -> 200 OK (5ms)
+2026-11-27T09:00:16Z INFO  [scheduler] Next compaction window scheduled in 300s
+2026-11-27T09:00:18Z INFO  [worker] Heartbeat nominal; zero pending alerts
+2026-11-27T09:00:20Z INFO  [cache] Hit ratio 99.4% across 1,024 lookups
+2026-11-27T09:00:22Z INFO  [daemon] Status steady; awaiting new log entries

@@ -1,0 +1,28 @@
+// ❦ Cantus Codex — Officina Musicae Latinae (Lingua Codex Pipeline)
+
+Magister, per Interfaciem, consilium musici et argumentum carminis accipit.
+NOTE: The supervisor receives the musician's intention and song message through the studio interface.
+
+Explorator, per Memoriam, imagines, sonos, et verba simplicia in themata Latina colligit.
+NOTE: The researcher gathers uploaded images, audio clips, and simple prompts into Latin poetic themes.
+
+Faber, per Harmoniam, genera diversa in stylum novum coniungit.
+NOTE: The builder merges diverse musical genres and styles into one cohesive hybrid blueprint using the harmony engine.
+
+Scriba, per Lexicon, versus Latinos cum sensu Anglico et pronuntiatione classica componit.
+NOTE: The writer composes Latin verses paired with English meanings and Classical hard-C pronunciation via the lexicon.
+
+Cantor, per Synthesis, chorum et instrumenta simul in tempore reali cantat.
+NOTE: The singer performs the formant choir and blended instruments together in real time via the audio synthesizer.
+
+Si musicus sonum per intelligentiam artificiosam petit, Scriba exemplar ad Lyriam mittat.
+NOTE: Conditional plan: if the musician requests AI studio rendering, the writer should send the fused prompt blueprint to Lyria 3.5.
+
+Si clavis API deest aut modulus errat, Probator errorem clare Magistro nuntiet.
+NOTE: Failure path: if the API key is missing or a module fails, the tester should clearly report the error to the supervisor.
+
+Probator, per Probationem, modum WAV, MIDI, et textum carminis sine macula verificat.
+NOTE: The tester verifies the WAV audio export, MIDI export, and Latin lyric sheet without defects.
+
+Magister totum opus probat et musicam Latinam auditori tradit.
+NOTE: The supervisor approves the completed suite and delivers the Latin music to the listener.

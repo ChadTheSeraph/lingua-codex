@@ -1,0 +1,247 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <defs>
+    <radialGradient id="obsidian-bg" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#090b10" stop-opacity="1" />
+      <stop offset="100%" stop-color="#030407" stop-opacity="1" />
+    </radialGradient>
+    <filter id="sacred-glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="2.4" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+  <rect id="fundus-tabulae" x="0" y="0" width="1000" height="1000" fill="#090b10" />
+  <rect x="0" y="0" width="1000" height="1000" fill="url(#obsidian-bg)" opacity="0.85" />
+  <g id="craticula-aurea" opacity="0.22" stroke="#d4af37" stroke-width="0.75" fill="none">
+    <circle cx="500.00" cy="500.00" r="440.00" stroke-dasharray="4 6" />
+    <circle cx="500.00" cy="500.00" r="271.93" stroke-dasharray="3 5" />
+    <circle cx="500.00" cy="500.00" r="168.07" stroke-dasharray="2 4" />
+    <circle cx="500.00" cy="500.00" r="103.87" />
+    <line x1="24.80" y1="500.00" x2="975.20" y2="500.00" stroke-dasharray="3 6" />
+    <line x1="88.46" y1="262.40" x2="911.54" y2="737.60" stroke-dasharray="3 6" />
+    <line x1="262.40" y1="88.46" x2="737.60" y2="911.54" stroke-dasharray="3 6" />
+    <line x1="500.00" y1="24.80" x2="500.00" y2="975.20" stroke-dasharray="3 6" />
+    <line x1="737.60" y1="88.46" x2="262.40" y2="911.54" stroke-dasharray="3 6" />
+    <line x1="911.54" y1="262.40" x2="88.46" y2="737.60" stroke-dasharray="3 6" />
+  </g>
+  <g id="stratum-1" data-layer-name="Stratum I · FlosVitae" data-shape="FlosVitae" data-blend-mode="Additivus" opacity="0.900" style="mix-blend-mode: screen;" transform="rotate(0.00 500.00 500.00)" filter="url(#sacred-glow)">
+    <circle cx="500.00" cy="500.00" r="255.00" stroke="#d4af37" stroke-width="2.80" fill="none" />
+    <circle cx="500.00" cy="500.00" r="266.47" stroke="#d4af37" stroke-width="1.50" stroke-dasharray="6 4" fill="none" />
+    <circle cx="308.75" cy="500.00" r="63.75" stroke="#d4af37" stroke-width="2.00" fill="none" />
+    <circle cx="340.62" cy="555.21" r="63.75" stroke="#d4af37" stroke-width="2.00" fill="none" />
+    <circle cx="372.50" cy="610.42" r="63.75" stroke="#d4af37" stroke-width="2.00" fill="none" />
+    <circle cx="404.38" cy="665.63" r="63.75" stroke="#d4af37" stroke-width="2.00" fill="none" />
+    <circle cx="340.62" cy="444.79" r="63.75" stroke="#d4af37" stroke-width="2.00" fill="none" />
+    <circle cx="372.50" cy="500.00" r="63.75" stroke="#d4af37" stroke-width="2.00" fill="none" />
+    <circle cx="404.38" cy="555.21" r="63.75" stroke="#d4af37" stroke-width="2.00" fill="none" />
+    <circle cx="436.25" cy="610.42" r="63.75" stroke="#d4af37" stroke-width="2.00" fill="none" />
+    <circle cx="468.12" cy="665.63" r="63.75" stroke="#d4af37" stroke-width="2.00" fill="none" />
+    <circle cx="372.50" cy="389.58" r="63.75" stroke="#d4af37" stroke-width="2.00" fill="none" />
+    <circle cx="404.38" cy="444.79" r="63.75" stroke="#d4af37" stroke-width="2.00" fill="none" />
+    <circle cx="436.25" cy="500.00" r="63.75" stroke="#d4af37" stroke-width="2.00" fill="none" />
+    <circle cx="468.12" cy="555.21" r="63.75" stroke="#d4af37" stroke-width="2.00" fill="none" />
+    <circle cx="500.00" cy="610.42" r="63.75" stroke="#d4af37" stroke-width="2.00" fill="none" />
+    <circle cx="531.88" cy="665.63" r="63.75" stroke="#d4af37" stroke-width="2.00" fill="none" />
+    <circle cx="404.38" cy="334.37" r="63.75" stroke="#d4af37" stroke-width="2.00" fill="none" />
+    <circle cx="436.25" cy="389.58" r="63.75" stroke="#d4af37" stroke-width="2.00" fill="none" />
+    <circle cx="468.12" cy="444.79" r="63.75" stroke="#d4af37" stroke-width="2.00" fill="none" />
+    <circle cx="500.00" cy="500.00" r="63.75" stroke="#d4af37" stroke-width="2.00" fill="none" />
+    <circle cx="531.88" cy="555.21" r="63.75" stroke="#d4af37" stroke-width="2.00" fill="none" />
+    <circle cx="563.75" cy="610.42" r="63.75" stroke="#d4af37" stroke-width="2.00" fill="none" />
+    <circle cx="595.62" cy="665.63" r="63.75" stroke="#d4af37" stroke-width="2.00" fill="none" />
+    <circle cx="468.12" cy="334.37" r="63.75" stroke="#d4af37" stroke-width="2.00" fill="none" />
+    <circle cx="500.00" cy="389.58" r="63.75" stroke="#d4af37" stroke-width="2.00" fill="none" />
+    <circle cx="531.88" cy="444.79" r="63.75" stroke="#d4af37" stroke-width="2.00" fill="none" />
+    <circle cx="563.75" cy="500.00" r="63.75" stroke="#d4af37" stroke-width="2.00" fill="none" />
+    <circle cx="595.62" cy="555.21" r="63.75" stroke="#d4af37" stroke-width="2.00" fill="none" />
+    <circle cx="627.50" cy="610.42" r="63.75" stroke="#d4af37" stroke-width="2.00" fill="none" />
+    <circle cx="531.88" cy="334.37" r="63.75" stroke="#d4af37" stroke-width="2.00" fill="none" />
+    <circle cx="563.75" cy="389.58" r="63.75" stroke="#d4af37" stroke-width="2.00" fill="none" />
+    <circle cx="595.62" cy="444.79" r="63.75" stroke="#d4af37" stroke-width="2.00" fill="none" />
+    <circle cx="627.50" cy="500.00" r="63.75" stroke="#d4af37" stroke-width="2.00" fill="none" />
+    <circle cx="659.38" cy="555.21" r="63.75" stroke="#d4af37" stroke-width="2.00" fill="none" />
+    <circle cx="595.62" cy="334.37" r="63.75" stroke="#d4af37" stroke-width="2.00" fill="none" />
+    <circle cx="627.50" cy="389.58" r="63.75" stroke="#d4af37" stroke-width="2.00" fill="none" />
+    <circle cx="659.38" cy="444.79" r="63.75" stroke="#d4af37" stroke-width="2.00" fill="none" />
+    <circle cx="691.25" cy="500.00" r="63.75" stroke="#d4af37" stroke-width="2.00" fill="none" />
+    <polygon points="500.00,245.00 720.84,372.50 720.84,627.50 500.00,755.00 279.16,627.50 279.16,372.50" stroke="#d4af37" stroke-width="1.40" stroke-opacity="0.55" fill="none" />
+    <line x1="500.00" y1="500.00" x2="563.75" y2="500.00" stroke="#d4af37" stroke-width="1.20" stroke-opacity="0.45" />
+    <line x1="500.00" y1="500.00" x2="531.88" y2="555.21" stroke="#d4af37" stroke-width="1.20" stroke-opacity="0.45" />
+    <line x1="500.00" y1="500.00" x2="468.12" y2="555.21" stroke="#d4af37" stroke-width="1.20" stroke-opacity="0.45" />
+    <line x1="500.00" y1="500.00" x2="436.25" y2="500.00" stroke="#d4af37" stroke-width="1.20" stroke-opacity="0.45" />
+    <line x1="500.00" y1="500.00" x2="468.12" y2="444.79" stroke="#d4af37" stroke-width="1.20" stroke-opacity="0.45" />
+    <line x1="500.00" y1="500.00" x2="531.88" y2="444.79" stroke="#d4af37" stroke-width="1.20" stroke-opacity="0.45" />
+  </g>
+  <g id="stratum-2" data-layer-name="Stratum II · CubusMetatronis" data-shape="CubusMetatronis" data-blend-mode="Additivus" opacity="0.900" style="mix-blend-mode: screen;" transform="rotate(15.00 500.00 500.00)" filter="url(#sacred-glow)">
+    <circle cx="500.00" cy="500.00" r="205.00" stroke="#38bdf8" stroke-width="1.61" stroke-opacity="0.7" fill="none" />
+    <line x1="500.00" y1="500.00" x2="500.00" y2="418.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="500.00" y1="500.00" x2="571.01" y2="459.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="500.00" y1="500.00" x2="571.01" y2="541.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="500.00" y1="500.00" x2="500.00" y2="582.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="500.00" y1="500.00" x2="428.99" y2="541.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="500.00" y1="500.00" x2="428.99" y2="459.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="500.00" y1="500.00" x2="500.00" y2="336.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="500.00" y1="500.00" x2="642.03" y2="418.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="500.00" y1="500.00" x2="642.03" y2="582.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="500.00" y1="500.00" x2="500.00" y2="664.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="500.00" y1="500.00" x2="357.97" y2="582.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="500.00" y1="500.00" x2="357.97" y2="418.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="500.00" y1="418.00" x2="571.01" y2="459.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="500.00" y1="418.00" x2="571.01" y2="541.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="500.00" y1="418.00" x2="500.00" y2="582.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="500.00" y1="418.00" x2="428.99" y2="541.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="500.00" y1="418.00" x2="428.99" y2="459.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="500.00" y1="418.00" x2="500.00" y2="336.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="500.00" y1="418.00" x2="642.03" y2="418.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="500.00" y1="418.00" x2="642.03" y2="582.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="500.00" y1="418.00" x2="500.00" y2="664.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="500.00" y1="418.00" x2="357.97" y2="582.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="500.00" y1="418.00" x2="357.97" y2="418.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="571.01" y1="459.00" x2="571.01" y2="541.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="571.01" y1="459.00" x2="500.00" y2="582.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="571.01" y1="459.00" x2="428.99" y2="541.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="571.01" y1="459.00" x2="428.99" y2="459.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="571.01" y1="459.00" x2="500.00" y2="336.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="571.01" y1="459.00" x2="642.03" y2="418.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="571.01" y1="459.00" x2="642.03" y2="582.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="571.01" y1="459.00" x2="500.00" y2="664.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="571.01" y1="459.00" x2="357.97" y2="582.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="571.01" y1="459.00" x2="357.97" y2="418.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="571.01" y1="541.00" x2="500.00" y2="582.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="571.01" y1="541.00" x2="428.99" y2="541.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="571.01" y1="541.00" x2="428.99" y2="459.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="571.01" y1="541.00" x2="500.00" y2="336.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="571.01" y1="541.00" x2="642.03" y2="418.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="571.01" y1="541.00" x2="642.03" y2="582.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="571.01" y1="541.00" x2="500.00" y2="664.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="571.01" y1="541.00" x2="357.97" y2="582.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="571.01" y1="541.00" x2="357.97" y2="418.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="500.00" y1="582.00" x2="428.99" y2="541.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="500.00" y1="582.00" x2="428.99" y2="459.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="500.00" y1="582.00" x2="500.00" y2="336.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="500.00" y1="582.00" x2="642.03" y2="418.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="500.00" y1="582.00" x2="642.03" y2="582.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="500.00" y1="582.00" x2="500.00" y2="664.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="500.00" y1="582.00" x2="357.97" y2="582.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="500.00" y1="582.00" x2="357.97" y2="418.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="428.99" y1="541.00" x2="428.99" y2="459.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="428.99" y1="541.00" x2="500.00" y2="336.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="428.99" y1="541.00" x2="642.03" y2="418.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="428.99" y1="541.00" x2="642.03" y2="582.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="428.99" y1="541.00" x2="500.00" y2="664.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="428.99" y1="541.00" x2="357.97" y2="582.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="428.99" y1="541.00" x2="357.97" y2="418.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="428.99" y1="459.00" x2="500.00" y2="336.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="428.99" y1="459.00" x2="642.03" y2="418.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="428.99" y1="459.00" x2="642.03" y2="582.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="428.99" y1="459.00" x2="500.00" y2="664.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="428.99" y1="459.00" x2="357.97" y2="582.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="428.99" y1="459.00" x2="357.97" y2="418.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="500.00" y1="336.00" x2="642.03" y2="418.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="500.00" y1="336.00" x2="642.03" y2="582.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="500.00" y1="336.00" x2="500.00" y2="664.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="500.00" y1="336.00" x2="357.97" y2="582.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="500.00" y1="336.00" x2="357.97" y2="418.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="642.03" y1="418.00" x2="642.03" y2="582.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="642.03" y1="418.00" x2="500.00" y2="664.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="642.03" y1="418.00" x2="357.97" y2="582.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="642.03" y1="418.00" x2="357.97" y2="418.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="642.03" y1="582.00" x2="500.00" y2="664.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="642.03" y1="582.00" x2="357.97" y2="582.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="642.03" y1="582.00" x2="357.97" y2="418.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="500.00" y1="664.00" x2="357.97" y2="582.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="500.00" y1="664.00" x2="357.97" y2="418.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <line x1="357.97" y1="582.00" x2="357.97" y2="418.00" stroke="#38bdf8" stroke-width="0.91" stroke-opacity="0.62" />
+    <circle cx="500.00" cy="500.00" r="41.00" stroke="#38bdf8" stroke-width="1.54" fill="none" />
+    <circle cx="500.00" cy="500.00" r="2.00" fill="#38bdf8" stroke="none" />
+    <circle cx="500.00" cy="418.00" r="41.00" stroke="#38bdf8" stroke-width="1.54" fill="none" />
+    <circle cx="500.00" cy="418.00" r="2.00" fill="#38bdf8" stroke="none" />
+    <circle cx="571.01" cy="459.00" r="41.00" stroke="#38bdf8" stroke-width="1.54" fill="none" />
+    <circle cx="571.01" cy="459.00" r="2.00" fill="#38bdf8" stroke="none" />
+    <circle cx="571.01" cy="541.00" r="41.00" stroke="#38bdf8" stroke-width="1.54" fill="none" />
+    <circle cx="571.01" cy="541.00" r="2.00" fill="#38bdf8" stroke="none" />
+    <circle cx="500.00" cy="582.00" r="41.00" stroke="#38bdf8" stroke-width="1.54" fill="none" />
+    <circle cx="500.00" cy="582.00" r="2.00" fill="#38bdf8" stroke="none" />
+    <circle cx="428.99" cy="541.00" r="41.00" stroke="#38bdf8" stroke-width="1.54" fill="none" />
+    <circle cx="428.99" cy="541.00" r="2.00" fill="#38bdf8" stroke="none" />
+    <circle cx="428.99" cy="459.00" r="41.00" stroke="#38bdf8" stroke-width="1.54" fill="none" />
+    <circle cx="428.99" cy="459.00" r="2.00" fill="#38bdf8" stroke="none" />
+    <circle cx="500.00" cy="336.00" r="41.00" stroke="#38bdf8" stroke-width="1.54" fill="none" />
+    <circle cx="500.00" cy="336.00" r="2.00" fill="#38bdf8" stroke="none" />
+    <circle cx="642.03" cy="418.00" r="41.00" stroke="#38bdf8" stroke-width="1.54" fill="none" />
+    <circle cx="642.03" cy="418.00" r="2.00" fill="#38bdf8" stroke="none" />
+    <circle cx="642.03" cy="582.00" r="41.00" stroke="#38bdf8" stroke-width="1.54" fill="none" />
+    <circle cx="642.03" cy="582.00" r="2.00" fill="#38bdf8" stroke="none" />
+    <circle cx="500.00" cy="664.00" r="41.00" stroke="#38bdf8" stroke-width="1.54" fill="none" />
+    <circle cx="500.00" cy="664.00" r="2.00" fill="#38bdf8" stroke="none" />
+    <circle cx="357.97" cy="582.00" r="41.00" stroke="#38bdf8" stroke-width="1.54" fill="none" />
+    <circle cx="357.97" cy="582.00" r="2.00" fill="#38bdf8" stroke="none" />
+    <circle cx="357.97" cy="418.00" r="41.00" stroke="#38bdf8" stroke-width="1.54" fill="none" />
+    <circle cx="357.97" cy="418.00" r="2.00" fill="#38bdf8" stroke="none" />
+  </g>
+  <g id="stratum-3" data-layer-name="Stratum III · SriYantra" data-shape="SriYantra" data-blend-mode="Tegumentum" opacity="0.720" style="mix-blend-mode: screen;" transform="rotate(30.00 500.00 500.00)" filter="url(#sacred-glow)">
+    <rect x="352.10" y="352.10" width="295.80" height="295.80" stroke="#a855f7" stroke-width="1.75" fill="none" />
+    <rect x="360.80" y="360.80" width="278.40" height="278.40" stroke="#a855f7" stroke-width="0.98" stroke-opacity="0.65" fill="none" />
+    <circle cx="500.00" cy="500.00" r="133.40" stroke="#a855f7" stroke-width="1.26" fill="none" />
+    <circle cx="500.00" cy="500.00" r="116.00" stroke="#a855f7" stroke-width="1.26" fill="none" />
+    <circle cx="500.00" cy="500.00" r="97.15" stroke="#a855f7" stroke-width="1.26" fill="none" />
+    <path d="M 616.00 500.00 Q 627.55 511.51 630.84 526.03 Q 622.24 538.18 607.17 544.39" stroke="#a855f7" stroke-width="1.05" fill="none" />
+    <path d="M 607.17 544.39 Q 613.43 559.44 610.92 574.11 Q 598.33 582.05 582.02 582.02" stroke="#a855f7" stroke-width="1.05" fill="none" />
+    <path d="M 582.02 582.02 Q 582.05 598.33 574.11 610.92 Q 559.44 613.43 544.39 607.17" stroke="#a855f7" stroke-width="1.05" fill="none" />
+    <path d="M 544.39 607.17 Q 538.18 622.24 526.03 630.84 Q 511.51 627.55 500.00 616.00" stroke="#a855f7" stroke-width="1.05" fill="none" />
+    <path d="M 500.00 616.00 Q 488.49 627.55 473.97 630.84 Q 461.82 622.24 455.61 607.17" stroke="#a855f7" stroke-width="1.05" fill="none" />
+    <path d="M 455.61 607.17 Q 440.56 613.43 425.89 610.92 Q 417.95 598.33 417.98 582.02" stroke="#a855f7" stroke-width="1.05" fill="none" />
+    <path d="M 417.98 582.02 Q 401.67 582.05 389.08 574.11 Q 386.57 559.44 392.83 544.39" stroke="#a855f7" stroke-width="1.05" fill="none" />
+    <path d="M 392.83 544.39 Q 377.76 538.18 369.16 526.03 Q 372.45 511.51 384.00 500.00" stroke="#a855f7" stroke-width="1.05" fill="none" />
+    <path d="M 384.00 500.00 Q 372.45 488.49 369.16 473.97 Q 377.76 461.82 392.83 455.61" stroke="#a855f7" stroke-width="1.05" fill="none" />
+    <path d="M 392.83 455.61 Q 386.57 440.56 389.08 425.89 Q 401.67 417.95 417.98 417.98" stroke="#a855f7" stroke-width="1.05" fill="none" />
+    <path d="M 417.98 417.98 Q 417.95 401.67 425.89 389.08 Q 440.56 386.57 455.61 392.83" stroke="#a855f7" stroke-width="1.05" fill="none" />
+    <path d="M 455.61 392.83 Q 461.82 377.76 473.97 369.16 Q 488.49 372.45 500.00 384.00" stroke="#a855f7" stroke-width="1.05" fill="none" />
+    <path d="M 500.00 384.00 Q 511.51 372.45 526.03 369.16 Q 538.18 377.76 544.39 392.83" stroke="#a855f7" stroke-width="1.05" fill="none" />
+    <path d="M 544.39 392.83 Q 559.44 386.57 574.11 389.08 Q 582.05 401.67 582.02 417.98" stroke="#a855f7" stroke-width="1.05" fill="none" />
+    <path d="M 582.02 417.98 Q 598.33 417.95 610.92 425.89 Q 613.43 440.56 607.17 455.61" stroke="#a855f7" stroke-width="1.05" fill="none" />
+    <path d="M 607.17 455.61 Q 622.24 461.82 630.84 473.97 Q 627.55 488.49 616.00 500.00" stroke="#a855f7" stroke-width="1.05" fill="none" />
+    <path d="M 597.15 500.00 Q 609.56 519.94 607.17 544.39 Q 591.57 563.37 568.70 568.70" stroke="#a855f7" stroke-width="1.05" fill="none" />
+    <path d="M 568.70 568.70 Q 563.37 591.57 544.39 607.17 Q 519.94 609.56 500.00 597.15" stroke="#a855f7" stroke-width="1.05" fill="none" />
+    <path d="M 500.00 597.15 Q 480.06 609.56 455.61 607.17 Q 436.63 591.57 431.30 568.70" stroke="#a855f7" stroke-width="1.05" fill="none" />
+    <path d="M 431.30 568.70 Q 408.43 563.37 392.83 544.39 Q 390.44 519.94 402.85 500.00" stroke="#a855f7" stroke-width="1.05" fill="none" />
+    <path d="M 402.85 500.00 Q 390.44 480.06 392.83 455.61 Q 408.43 436.63 431.30 431.30" stroke="#a855f7" stroke-width="1.05" fill="none" />
+    <path d="M 431.30 431.30 Q 436.63 408.43 455.61 392.83 Q 480.06 390.44 500.00 402.85" stroke="#a855f7" stroke-width="1.05" fill="none" />
+    <path d="M 500.00 402.85 Q 519.94 390.44 544.39 392.83 Q 563.37 408.43 568.70 431.30" stroke="#a855f7" stroke-width="1.05" fill="none" />
+    <path d="M 568.70 431.30 Q 591.57 436.63 607.17 455.61 Q 609.56 480.06 597.15 500.00" stroke="#a855f7" stroke-width="1.05" fill="none" />
+    <polygon points="500.00,407.63 418.94,549.01 581.05,549.01" stroke="#a855f7" stroke-width="1.40" fill="none" />
+    <polygon points="500.00,430.25 434.02,533.93 565.98,533.93" stroke="#a855f7" stroke-width="1.40" fill="none" />
+    <polygon points="500.00,452.88 452.88,520.74 547.12,520.74" stroke="#a855f7" stroke-width="1.40" fill="none" />
+    <polygon points="500.00,473.61 473.61,509.43 526.39,509.43" stroke="#a855f7" stroke-width="1.40" fill="none" />
+    <polygon points="500.00,592.37 417.06,445.33 582.94,445.33" stroke="#a855f7" stroke-width="1.40" fill="none" />
+    <polygon points="500.00,573.51 432.14,462.30 567.86,462.30" stroke="#a855f7" stroke-width="1.40" fill="none" />
+    <polygon points="500.00,552.78 449.11,475.50 550.89,475.50" stroke="#a855f7" stroke-width="1.40" fill="none" />
+    <polygon points="500.00,533.93 466.07,486.81 533.93,486.81" stroke="#a855f7" stroke-width="1.40" fill="none" />
+    <polygon points="500.00,516.97 483.04,493.40 516.97,493.40" stroke="#a855f7" stroke-width="1.40" fill="none" />
+    <circle cx="500.00" cy="500.00" r="3.50" fill="#a855f7" stroke="#a855f7" stroke-width="0.70" />
+  </g>
+  <g id="stratum-4" data-layer-name="Stratum IV · StellaOctangula" data-shape="StellaOctangula" data-blend-mode="Additivus" opacity="0.720" style="mix-blend-mode: screen;" transform="rotate(45.00 500.00 500.00)" filter="url(#sacred-glow)">
+    <circle cx="500.00" cy="500.00" r="95.00" stroke="#10b981" stroke-width="1.03" fill="none" />
+    <circle cx="500.00" cy="500.00" r="58.71" stroke="#10b981" stroke-width="0.63" stroke-dasharray="5 4" fill="none" />
+    <polygon points="500.00,405.00 582.27,547.50 417.73,547.50" stroke="#10b981" stroke-width="1.17" fill="none" />
+    <line x1="500.00" y1="520.90" x2="500.00" y2="405.00" stroke="#10b981" stroke-width="0.81" />
+    <line x1="500.00" y1="520.90" x2="582.27" y2="547.50" stroke="#10b981" stroke-width="0.81" />
+    <line x1="500.00" y1="520.90" x2="417.73" y2="547.50" stroke="#10b981" stroke-width="0.81" />
+    <polygon points="500.00,595.00 582.27,452.50 417.73,452.50" stroke="#10b981" stroke-width="1.17" fill="none" />
+    <line x1="500.00" y1="479.10" x2="500.00" y2="595.00" stroke="#10b981" stroke-width="0.81" />
+    <line x1="500.00" y1="479.10" x2="582.27" y2="452.50" stroke="#10b981" stroke-width="0.81" />
+    <line x1="500.00" y1="479.10" x2="417.73" y2="452.50" stroke="#10b981" stroke-width="0.81" />
+    <polygon points="500.00,405.00 582.27,452.50 582.27,547.50 500.00,595.00 417.73,547.50 417.73,452.50" stroke="#10b981" stroke-width="0.68" stroke-opacity="0.6" fill="none" />
+    <polygon points="527.42,452.50 554.85,500.00 527.42,547.50 472.58,547.50 445.15,500.00 472.58,452.50" stroke="#10b981" stroke-width="0.72" stroke-opacity="0.75" fill="none" />
+    <circle cx="500.00" cy="405.00" r="2.50" fill="#10b981" stroke="none" />
+    <circle cx="582.27" cy="452.50" r="2.50" fill="#10b981" stroke="none" />
+    <circle cx="582.27" cy="547.50" r="2.50" fill="#10b981" stroke="none" />
+    <circle cx="500.00" cy="595.00" r="2.50" fill="#10b981" stroke="none" />
+    <circle cx="417.73" cy="547.50" r="2.50" fill="#10b981" stroke="none" />
+    <circle cx="417.73" cy="452.50" r="2.50" fill="#10b981" stroke="none" />
+    <circle cx="500.00" cy="520.90" r="2.50" fill="#10b981" stroke="none" />
+    <circle cx="500.00" cy="479.10" r="2.50" fill="#10b981" stroke="none" />
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+In principio Crea verbum alpha cum "Salve".
+NOTE: In the beginning, create a string (Verbum) variable named alpha with the value "Salve".
+
+Fac numerum beta cum 3.
+NOTE: Construct a number (Numerus) variable named beta with the value 3.
+
+Crea signum gamma cum Veritas.
+NOTE: Create a boolean flag (Signum) variable named gamma set to true (Veritas).
+
+Crea signum delta cum Falsum.
+NOTE: Create a boolean flag (Signum) variable named delta set to false (Falsum).
+
+Serva nomen omega cum Nihil.
+NOTE: Store an identifier (Nomen) variable named omega initialized to null (Nihil).
+
+Amen.
+NOTE: Explicit end-of-block and commit marker closing the program block opened by In principio.

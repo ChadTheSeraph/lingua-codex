@@ -1,0 +1,44 @@
+In principio, Magister Exploratori, per Memoriam suam, fontes Vulgatae mittat.
+NOTE: In the beginning (entry point), the supervisor dispatches the Vulgate reference and tooling plan sources to the researcher, using the supervisor's memory. Subjunctive means a delegated request.
+
+Explorator, per Codicem, fontes in lexicon amplificatum congregat.
+NOTE: The researcher collects and frequency-checks the Vulgate verbs, nouns, declension/conjugation classes, and collision flags into the expanded lexicon (`lingua_codex/lexicon.py` and `lingua_codex/vulgate.py`), using the code tool (Codicem is coined).
+
+Si res non succedat, tunc Explorator iterum conetur, sin autem errorem Magistro nuntiet.
+NOTE: If the operation does not succeed, then the researcher should try again, or else report the error to the supervisor.
+
+Hoc facto, Explorator lexicon Magistro dat.
+NOTE: This having been done (ablative absolute sequencing), the researcher returns the expanded lexicon to the supervisor.
+
+Magister Fabro, per Pythonem, lexicon in Flectorem, Lintorem, et Interpretem creet.
+NOTE: The supervisor asks the builder (Faber) to construct Flector (conjugation/declension engine), Lintor (validator with Flector fix suggestions), and Interpres (bidirectional Lingua Codex <-> Python translator) from the chained lexicon, using Python (Pythonem is coined).
+
+Fiat machina, et facta est machina.
+NOTE: Let the 3-tool engine be built, and the engine was built (Vulgate call-and-acknowledgment formula).
+
+Si machina deficiat, Faber errorem Magistro nuntiet.
+NOTE: If the engine fails, the builder should report the error to the supervisor.
+
+Faber machinam Magistro reddit.
+NOTE: The builder returns the completed Flector, Lintor, and Interpres toolchain and CLI (`lcx.py`) to the supervisor.
+
+Hoc facto, Magister Scribae, per Interfaciem, machinam in tabulam vestiat.
+NOTE: This having been done, the supervisor asks the writer to wrap the expanded toolchain (Flector, Lintor, Interpres, and Vulgate reference) into the interactive web studio (`studio.html`) and documentation (`README.md`), using the interface tool (Interfaciem is coined).
+
+Scriba tabulam Magistro tradit.
+NOTE: The writer hands the updated studio and documentation over to the supervisor.
+
+Magister Probatori, per Probationem, tabulam et exempla iudicet.
+NOTE: The supervisor asks the tester (Probator) to evaluate the studio and build the 7-folder feature example library and test runner (`examples/` and `lingua_codex/probator_runner.py`), using the testing tool (Probationem is the test runner tool).
+
+Si probatio cadat, Probator errorem Magistro nuntiet.
+NOTE: If any test or example check fails, the tester should report the error to the supervisor.
+
+Et vidit Probator quod esset bonum.
+NOTE: And the tester saw that it was good (Vulgate verification formula confirming all positive and negative test suites pass).
+
+Probator probationem Magistro reddit.
+NOTE: The tester returns the verification report to the supervisor.
+
+Magister opus probat, Amen.
+NOTE: The supervisor approves the completed program, and commits/closes the workflow block with Amen.

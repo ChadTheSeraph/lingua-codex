@@ -1,0 +1,18 @@
+#!/usr/bin/env sh
+# Post-commit hook: preview pending GCS documentation sync diff, or trigger
+# automatic live sync when DOCS_SYNC_AUTO_PUSH=1 is exported in the environment.
+
+set -eu
+
+CHANGED_MD=$(git diff-tree --no-commit-id --name-only -r HEAD | grep -E '\.md$' || true)
+if [ -z "$CHANGED_MD" ]; then
+  exit 0
+fi
+
+if [ "${DOCS_SYNC_AUTO_PUSH:-0}" = "1" ]; then
+  echo "[post-commit] DOCS_SYNC_AUTO_PUSH=1 detected; syncing Markdown files to GCS..."
+  python sync_docs.py sync
+else
+  echo "[post-commit] Markdown changes detected. Previewing GCS sync diff (set DOCS_SYNC_AUTO_PUSH=1 to auto-sync):"
+  python sync_docs.py diff || true
+fi

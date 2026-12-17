@@ -1,0 +1,1913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sentinel Overlay</title>
+  <style>
+    :root {
+      --bg-outer: #07090d;
+      --bg-shell: #0f141d;
+      --bg-panel: #161d29;
+      --bg-elevated: #1c2534;
+      --bg-code: #0a0e15;
+      --border: #253145;
+      --border-strong: #34445e;
+      --text-primary: #e6edf3;
+      --text-secondary: #93a4bc;
+      --text-muted: #65758c;
+      --gold: #d4af63;
+      --emerald: #34d399;
+      --emerald-bg: rgba(52, 211, 153, 0.13);
+      --slate: #94a3b8;
+      --slate-bg: rgba(148, 163, 184, 0.14);
+      --amber: #fbbf24;
+      --amber-bg: rgba(251, 191, 36, 0.14);
+      --crimson: #f87171;
+      --crimson-bg: rgba(248, 113, 113, 0.14);
+      --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: "Cascadia Mono", "Consolas", "SFMono-Regular", Menlo, Monaco, monospace;
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      background: var(--bg-outer);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow: hidden;
+    }
+
+    /* Compact 360x520 Always-on-Top Shell */
+    .sentinel-shell {
+      width: 360px;
+      height: 520px;
+      max-width: 100%;
+      max-height: 100%;
+      background: var(--bg-shell);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(212, 175, 99, 0.08);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: height 0.18s ease, border-color 0.18s ease;
+    }
+
+    .sentinel-shell[data-overlay-collapsed="true"] {
+      height: 58px;
+    }
+
+    .sentinel-shell[data-overlay-collapsed="true"] .sentinel-body,
+    .sentinel-shell[data-overlay-collapsed="true"] .sentinel-footer,
+    .sentinel-shell[data-overlay-collapsed="true"] .copy-drawer {
+      display: none;
+    }
+
+    @media (max-width: 420px), (max-height: 560px) {
+      body {
+        padding: 0;
+        align-items: stretch;
+        justify-content: stretch;
+      }
+
+      .sentinel-shell {
+        width: 100vw;
+        height: 100vh;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+      }
+
+      .sentinel-shell[data-overlay-collapsed="true"] {
+        height: 58px;
+      }
+    }
+
+    /* Header */
+    .sentinel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      background: linear-gradient(180deg, #171f2c 0%, #121824 100%);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      min-height: 56px;
+    }
+
+    .status-block {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: var(--slate);
+      box-shadow: 0 0 0 0 rgba(148, 163, 184, 0.5);
+      transition: background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .sentinel-shell[data-status="Vigilans"] .status-dot {
+      background: var(--emerald);
+      animation: pulseEmerald 2s infinite;
+    }
+
+    .sentinel-shell[data-status="Quietus"] .status-dot {
+      background: var(--slate);
+    }
+
+    .sentinel-shell[data-status="Defectus"] .status-dot {
+      background: var(--crimson);
+      box-shadow: 0 0 8px rgba(248, 113, 113, 0.7);
+    }
+
+    .sentinel-shell.alert-flash .sentinel-header {
+      box-shadow: inset 0 0 0 1px var(--crimson);
+    }
+
+    @keyframes pulseEmerald {
+      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65); }
+      70% { box-shadow: 0 0 0 7px rgba(52, 211, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+
+    .status-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .status-latin-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .status-latin {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--text-primary);
+    }
+
+    .sentinel-shell[data-status="Vigilans"] .status-latin { color: var(--emerald); }
+    .sentinel-shell[data-status="Quietus"] .status-latin { color: var(--slate); }
+    .sentinel-shell[data-status="Defectus"] .status-latin { color: var(--crimson); }
+
+    .app-tag {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      opacity: 0.9;
+    }
+
+    .status-english {
+      font-size: 10.5px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    /* Buttons & Inputs */
+    button,
+    .btn-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 26px;
+      padding: 0 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    button:hover,
+    .btn-label:hover {
+      background: #243044;
+      border-color: var(--border-strong);
+    }
+
+    button:active,
+    .btn-label:active {
+      transform: translateY(1px);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-icon {
+      width: 26px;
+      padding: 0;
+    }
+
+    .btn-accent {
+      border-color: rgba(212, 175, 99, 0.45);
+      color: var(--gold);
+    }
+
+    .btn-accent:hover {
+      background: rgba(212, 175, 99, 0.14);
+      border-color: var(--gold);
+    }
+
+    .btn-emerald {
+      border-color: rgba(52, 211, 153, 0.45);
+      background: rgba(52, 211, 153, 0.12);
+      color: var(--emerald);
+    }
+
+    .btn-emerald:hover {
+      background: rgba(52, 211, 153, 0.22);
+      border-color: var(--emerald);
+    }
+
+    .btn-amber {
+      border-color: rgba(251, 191, 36, 0.5);
+      background: rgba(251, 191, 36, 0.14);
+      color: var(--amber);
+    }
+
+    .btn-crimson {
+      border-color: rgba(248, 113, 113, 0.5);
+      background: rgba(248, 113, 113, 0.14);
+      color: var(--crimson);
+    }
+
+    .btn-muted-active {
+      border-color: rgba(251, 191, 36, 0.45);
+      color: var(--amber);
+      background: rgba(251, 191, 36, 0.1);
+    }
+
+    svg.ico {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+    }
+
+    /* Main Body */
+    .sentinel-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 8px 10px;
+      overflow: hidden;
+    }
+
+    /* Drop Zone & File Bar */
+    .drop-zone {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--bg-panel);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .drop-zone.drag-over,
+    .sentinel-shell.drag-over .drop-zone {
+      border-color: var(--gold);
+      background: rgba(212, 175, 99, 0.08);
+    }
+
+    .drop-zone-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .drop-zone-sub {
+      font-size: 10.5px;
+      color: var(--text-secondary);
+    }
+
+    .drop-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .file-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 8px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .file-bar.active {
+      display: flex;
+    }
+
+    .drop-zone.hidden {
+      display: none;
+    }
+
+    .file-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .file-name {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mode-pill {
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      letter-spacing: 0.02em;
+    }
+
+    .mode-pill.live {
+      color: var(--emerald);
+      background: var(--emerald-bg);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+
+    .mode-pill.manual {
+      color: var(--amber);
+      background: var(--amber-bg);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+    }
+
+    .file-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    /* Retry & Failure Banner */
+    .retry-banner {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      padding: 8px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--amber);
+      background: rgba(251, 191, 36, 0.09);
+      flex-shrink: 0;
+    }
+
+    .retry-banner.visible {
+      display: flex;
+    }
+
+    .retry-banner.failed {
+      border-color: var(--crimson);
+      background: rgba(248, 113, 113, 0.11);
+    }
+
+    .retry-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 11.5px;
+    }
+
+    .retry-banner:not(.failed) .retry-head {
+      color: var(--amber);
+    }
+
+    .retry-banner.failed .retry-head {
+      color: var(--crimson);
+    }
+
+    .retry-detail {
+      font-size: 10.5px;
+      color: var(--text-secondary);
+      word-break: break-word;
+    }
+
+    .countdown-track {
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .countdown-fill {
+      height: 100%;
+      background: var(--amber);
+      width: 100%;
+      transition: width 0.35s linear;
+    }
+
+    .retry-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    /* Pattern Editor */
+    .pattern-section {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .section-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .section-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+    }
+
+    .pattern-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      max-height: 52px;
+      overflow-y: auto;
+    }
+
+    .pattern-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-primary);
+    }
+
+    .pattern-chip button {
+      width: 14px;
+      height: 14px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      line-height: 1;
+      border-radius: 3px;
+    }
+
+    .pattern-chip button:hover {
+      color: var(--crimson);
+      background: rgba(248, 113, 113, 0.14);
+    }
+
+    .pattern-form {
+      display: flex;
+      gap: 5px;
+    }
+
+    .pattern-input {
+      flex: 1;
+      min-width: 0;
+      height: 25px;
+      padding: 0 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-code);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      outline: none;
+    }
+
+    .pattern-input:focus {
+      border-color: var(--gold);
+    }
+
+    /* Audit Panel */
+    .audit-panel-wrap {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .audit-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+      flex-shrink: 0;
+    }
+
+    .audit-count {
+      font-size: 10.5px;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+    }
+
+    .audit-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .audit-scroll::-webkit-scrollbar,
+    .pattern-chips::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .audit-scroll::-webkit-scrollbar-thumb,
+    .pattern-chips::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 999px;
+    }
+
+    .audit-empty {
+      margin: auto;
+      text-align: center;
+      color: var(--text-muted);
+      padding: 18px 12px;
+      font-size: 11px;
+    }
+
+    .audit-entry {
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      border-left-width: 3px;
+      background: var(--bg-elevated);
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .audit-entry.kind-Periculum {
+      border-left-color: var(--crimson);
+      background: linear-gradient(90deg, rgba(248, 113, 113, 0.08) 0%, var(--bg-elevated) 38%);
+    }
+
+    .audit-entry.kind-Monitum {
+      border-left-color: var(--amber);
+      background: linear-gradient(90deg, rgba(251, 191, 36, 0.08) 0%, var(--bg-elevated) 38%);
+    }
+
+    .audit-entry.kind-Silentium {
+      border-left-color: var(--emerald);
+      background: linear-gradient(90deg, rgba(52, 211, 153, 0.07) 0%, var(--bg-elevated) 38%);
+    }
+
+    .audit-entry.kind-Reditus {
+      border-left-color: var(--gold);
+      background: linear-gradient(90deg, rgba(212, 175, 99, 0.09) 0%, var(--bg-elevated) 38%);
+    }
+
+    .entry-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .entry-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    .kind-Periculum .entry-badge { color: var(--crimson); background: var(--crimson-bg); }
+    .kind-Monitum .entry-badge { color: var(--amber); background: var(--amber-bg); }
+    .kind-Silentium .entry-badge { color: var(--emerald); background: var(--emerald-bg); }
+    .kind-Reditus .entry-badge { color: var(--gold); background: rgba(212, 175, 99, 0.14); }
+
+    .entry-badge span.gloss-tag {
+      font-weight: 500;
+      opacity: 0.85;
+    }
+
+    .entry-time {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .entry-gloss {
+      font-size: 11px;
+      color: var(--text-primary);
+    }
+
+    .entry-line {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      line-height: 1.35;
+      color: #cbd5e1;
+      background: var(--bg-code);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 5px;
+      padding: 4px 6px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 68px;
+      overflow-y: auto;
+    }
+
+    /* Footer */
+    .sentinel-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 10px;
+      background: #0c1018;
+      border-top: 1px solid var(--border);
+      font-size: 10px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .footer-stats {
+      font-family: var(--font-mono);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .footer-shortcut {
+      font-family: var(--font-mono);
+      color: var(--gold);
+      opacity: 0.85;
+      flex-shrink: 0;
+    }
+
+    /* Manual Copy Fallback Drawer */
+    .copy-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      padding: 6px 10px 8px;
+      background: #121824;
+      border-top: 1px solid var(--gold);
+      flex-shrink: 0;
+    }
+
+    .copy-drawer.visible {
+      display: flex;
+    }
+
+    .copy-drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10.5px;
+      color: var(--gold);
+    }
+
+    .copy-drawer textarea {
+      width: 100%;
+      height: 64px;
+      background: var(--bg-code);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 5px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      resize: none;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <div id="sentinelShell" class="sentinel-shell" data-status="Quietus" data-overlay-collapsed="false">
+    <!-- HEADER: LATIN STATUS + ENGLISH SUBTITLE + CONTROLS -->
+    <header class="sentinel-header">
+      <div class="status-block">
+        <span class="status-dot" aria-hidden="true"></span>
+        <div class="status-text">
+          <div class="status-latin-row">
+            <span id="statusLatin" class="status-latin">Quietus</span>
+            <span class="app-tag">Sentinel</span>
+          </div>
+          <span id="statusEnglish" class="status-english">paused · no log loaded</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="btnPauseResume" type="button" title="Pause or resume watching" disabled>
+          <span id="pauseResumeLabel">Watch</span>
+        </button>
+        <button id="btnMuteToggle" type="button" class="btn-icon" title="Mute or unmute notifications" aria-pressed="false">
+          <svg id="iconBellOn" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <svg id="iconBellOff" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none">
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            <path d="M18.63 13A17.89 17.89 0 0 1 18 8"></path>
+            <path d="M6.26 6.26A5.86 5.86 0 0 0 6 8c0 7-3 9-3 9h14"></path>
+            <path d="M18 8a6 6 0 0 0-9.33-5"></path>
+            <line x1="1" y1="1" x2="23" y2="23"></line>
+          </svg>
+        </button>
+        <button id="btnCopyAudit" type="button" class="btn-accent" title="Copy audit log as plain text">
+          <span>Copy</span>
+        </button>
+        <button id="btnToggleOverlay" type="button" class="btn-icon" title="Collapse or expand overlay (toggleOverlay)">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN COMPACT BODY -->
+    <main class="sentinel-body">
+      <!-- DROP ZONE -->
+      <section id="dropZone" class="drop-zone" aria-label="Log file drop zone">
+        <div class="drop-zone-title">Drop a log file or pick from disk</div>
+        <div class="drop-zone-sub">Auto-polls every 2s via File System Access API (or manual refresh fallback)</div>
+        <div class="drop-actions">
+          <button id="btnPickFile" type="button" class="btn-emerald">Pick Log File</button>
+          <label for="fallbackFileInput" class="btn-label" title="Standard file picker fallback">Browse</label>
+        </div>
+        <input id="fallbackFileInput" class="sr-only" type="file" accept=".log,.txt,.out,.err,text/plain" />
+      </section>
+
+      <!-- ACTIVE WATCHED FILE BAR -->
+      <section id="fileBar" class="file-bar" aria-label="Watched file status">
+        <div class="file-meta">
+          <span id="watchedFileName" class="file-name">none</span>
+          <span id="watchModePill" class="mode-pill live">Live 2s</span>
+        </div>
+        <div class="file-bar-actions">
+          <button id="btnManualRefresh" type="button" title="Re-read the log file immediately">Refresh</button>
+          <button id="btnChangeFile" type="button" title="Pick a different log file">Change</button>
+        </div>
+      </section>
+
+      <!-- RETRY COUNTDOWN & FAILURE BANNER -->
+      <section id="retryBanner" class="retry-banner" aria-live="polite">
+        <div class="retry-head">
+          <span id="retryHeading">Reditus · Retrying</span>
+          <span id="retryCounter">3s</span>
+        </div>
+        <div id="retryDetail" class="retry-detail">Waiting to retry file read...</div>
+        <div id="countdownTrack" class="countdown-track">
+          <div id="countdownFill" class="countdown-fill"></div>
+        </div>
+        <div id="failureActions" class="retry-actions" style="display:none">
+          <button id="btnRetryNow" type="button" class="btn-crimson">Retry Now</button>
+          <button id="btnLoadAnother" type="button">Load Another File</button>
+        </div>
+      </section>
+
+      <!-- EDITABLE PATTERN LIST -->
+      <section class="pattern-section" aria-label="Editable match patterns">
+        <div class="section-top">
+          <span class="section-title">Patterns (Cribro)</span>
+          <button id="btnResetPatterns" type="button" style="height:20px;font-size:10px;padding:0 6px" title="Restore default patterns">Reset</button>
+        </div>
+        <div id="patternChips" class="pattern-chips"></div>
+        <form id="patternForm" class="pattern-form">
+          <input id="patternInput" class="pattern-input" type="text" placeholder="Add keyword or /regex/i..." autocomplete="off" />
+          <button type="submit" style="height:25px">Add</button>
+        </form>
+      </section>
+
+      <!-- SCROLLING AUDIT PANEL -->
+      <section class="audit-panel-wrap" aria-label="Scrolling audit panel">
+        <div class="audit-header">
+          <span class="section-title">Audit Log</span>
+          <div style="display:flex;align-items:center;gap:6px">
+            <span id="auditCount" class="audit-count">0 entries</span>
+            <button id="btnClearAudit" type="button" style="height:20px;font-size:10px;padding:0 6px">Clear</button>
+          </div>
+        </div>
+        <div id="auditScroll" class="audit-scroll">
+          <div class="audit-empty">Load a `.log` or `.txt` file above. Matching lines appear here with Latin severity headings and plain-English glosses.</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FALLBACK COPY DRAWER FOR STRICT SANDBOXES -->
+    <section id="copyDrawer" class="copy-drawer" aria-label="Manual plain-text copy fallback">
+      <div class="copy-drawer-head">
+        <span>Clipboard blocked in sandbox — press Ctrl+C:</span>
+        <button id="btnCloseCopyDrawer" type="button" style="height:20px;font-size:10px;padding:0 6px">Close</button>
+      </div>
+      <textarea id="copyDrawerText" readonly></textarea>
+    </section>
+
+    <!-- COMPACT FOOTER -->
+    <footer class="sentinel-footer">
+      <span id="footerStats" class="footer-stats">Lines: 0 · Flagged: 0 · Last: --:--:--</span>
+      <span id="notifHint" class="footer-shortcut" title="Host shortcut hook: window.toggleOverlay()">toggleOverlay()</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /*
+       * Lingua Codex Vocabulary Map for Sentinel Overlay
+       * -----------------------------------------------------------------------
+       * Nominative (Agent):     Vigil          -> The Sentinel watcher logic
+       * Accusative (Data):      tabulam        -> The log file / text buffer
+       *                         lineam         -> A single log line
+       *                         notam          -> An audit entry
+       *                         exemplaria     -> The editable match patterns
+       *                         relationem     -> The plain-text audit export
+       * Ablative (Tool):        per Cribro     -> Via the pattern matcher
+       *                         per Horologio  -> Via the 2-second poll timer
+       *                         per Tabulario  -> Via the clipboard exporter
+       * Dative (Recipient):     Tabulae        -> To the scrolling audit panel
+       *                         Nuntio         -> To the browser notification API
+       *                         Hospiti        -> To the host desktop overlay app
+       */
+
+      const DEFAULT_PATTERNS = ["ERROR", "FATAL", "timeout", "denied"];
+      const POLL_INTERVAL_MS = 2000;
+      const MAX_RETRIES = 3;
+      const RETRY_DELAY_SECONDS = 3;
+
+      const STATUS_META = {
+        Vigilans: { english: "watching", fallbackSub: "polling every 2s" },
+        Quietus: { english: "paused", fallbackSub: "watcher idle" },
+        Defectus: { english: "failed", fallbackSub: "file missing or unreadable" }
+      };
+
+      const HEADING_ENGLISH = {
+        Periculum: "danger",
+        Monitum: "warning",
+        Silentium: "nothing found",
+        Reditus: "retry"
+      };
+
+      const state = {
+        status: "Quietus",
+        collapsed: false,
+        muted: false,
+        fileHandle: null,
+        fallbackFile: null,
+        fileName: "",
+        watchMode: "none", // "live" | "manual" | "none"
+        patterns: DEFAULT_PATTERNS.slice(),
+        allLines: [],
+        processedLineCount: 0,
+        lastByteSize: 0,
+        matchedKeys: new Set(),
+        auditEntries: [],
+        flaggedCount: 0,
+        lastScanText: "--:--:--",
+        pollTimerId: null,
+        retryCount: 0,
+        retryCountdownSeconds: 0,
+        retryTickTimerId: null,
+        isReading: false,
+        lastErrorMessage: ""
+      };
+
+      const dom = {
+        shell: document.getElementById("sentinelShell"),
+        statusLatin: document.getElementById("statusLatin"),
+        statusEnglish: document.getElementById("statusEnglish"),
+        btnPauseResume: document.getElementById("btnPauseResume"),
+        pauseResumeLabel: document.getElementById("pauseResumeLabel"),
+        btnMuteToggle: document.getElementById("btnMuteToggle"),
+        iconBellOn: document.getElementById("iconBellOn"),
+        iconBellOff: document.getElementById("iconBellOff"),
+        btnCopyAudit: document.getElementById("btnCopyAudit"),
+        btnToggleOverlay: document.getElementById("btnToggleOverlay"),
+        dropZone: document.getElementById("dropZone"),
+        btnPickFile: document.getElementById("btnPickFile"),
+        fallbackFileInput: document.getElementById("fallbackFileInput"),
+        fileBar: document.getElementById("fileBar"),
+        watchedFileName: document.getElementById("watchedFileName"),
+        watchModePill: document.getElementById("watchModePill"),
+        btnManualRefresh: document.getElementById("btnManualRefresh"),
+        btnChangeFile: document.getElementById("btnChangeFile"),
+        retryBanner: document.getElementById("retryBanner"),
+        retryHeading: document.getElementById("retryHeading"),
+        retryCounter: document.getElementById("retryCounter"),
+        retryDetail: document.getElementById("retryDetail"),
+        countdownTrack: document.getElementById("countdownTrack"),
+        countdownFill: document.getElementById("countdownFill"),
+        failureActions: document.getElementById("failureActions"),
+        btnRetryNow: document.getElementById("btnRetryNow"),
+        btnLoadAnother: document.getElementById("btnLoadAnother"),
+        patternChips: document.getElementById("patternChips"),
+        patternForm: document.getElementById("patternForm"),
+        patternInput: document.getElementById("patternInput"),
+        btnResetPatterns: document.getElementById("btnResetPatterns"),
+        auditCount: document.getElementById("auditCount"),
+        auditScroll: document.getElementById("auditScroll"),
+        btnClearAudit: document.getElementById("btnClearAudit"),
+        copyDrawer: document.getElementById("copyDrawer"),
+        copyDrawerText: document.getElementById("copyDrawerText"),
+        btnCloseCopyDrawer: document.getElementById("btnCloseCopyDrawer"),
+        footerStats: document.getElementById("footerStats"),
+        notifHint: document.getElementById("notifHint")
+      };
+
+      // =========================================================================
+      // HOST APP GLOBAL KEYBOARD SHORTCUT HOOK — bind host shortcut to toggleOverlay()
+      // =========================================================================
+
+      /*
+       * Lingua Codex: Vigil, Hospiti, velum revelat aut contrahit.
+       * NOTE: Toggles the Sentinel Overlay between expanded and collapsed HUD states so the host desktop app can bind a global keyboard shortcut to toggleOverlay().
+       * Agent (Nom.): Vigil | Recipient (Dat.): Hospiti (host window/event listener)
+       * Returns an object describing the new visibility, collapsed state, and Latin status.
+       */
+      function toggleOverlay() {
+        state.collapsed = !state.collapsed;
+        dom.shell.setAttribute("data-overlay-collapsed", state.collapsed ? "true" : "false");
+
+        if (!state.collapsed && typeof window.focus === "function") {
+          try {
+            window.focus();
+          } catch (_err) {
+            // Ignore focus restrictions inside sandboxed iframes.
+          }
+        }
+
+        const payload = {
+          visible: !state.collapsed,
+          collapsed: state.collapsed,
+          status: state.status
+        };
+
+        try {
+          window.dispatchEvent(new CustomEvent("sentinel:overlay-toggled", { detail: payload }));
+        } catch (_err) {
+          // Safe fallback if CustomEvent is restricted.
+        }
+
+        return payload;
+      }
+
+      window.toggleOverlay = toggleOverlay;
+
+      /*
+       * Lingua Codex: Vigil tempus praesentem in formam brevem redigit.
+       * NOTE: Formats a Date object into an HH:MM:SS timestamp string for audit cards and footer metrics.
+       * Agent (Nom.): Vigil | Data (Acc.): tempus (Date instance)
+       */
+      function vigilFormatatTempus(dateObj) {
+        const d = dateObj instanceof Date ? dateObj : new Date();
+        const pad = (n) => String(n).padStart(2, "0");
+        return `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+      }
+
+      /*
+       * Lingua Codex: Vigil textum externum ab periculis HTML purgat.
+       * NOTE: Escapes raw log text characters so untrusted log lines render safely without injecting HTML or scripts.
+       * Agent (Nom.): Vigil | Data (Acc.): textum (untrusted string)
+       */
+      function vigilPurgatTextum(rawText) {
+        return String(rawText)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      /*
+       * Lingua Codex: Vigil horologium reditus sistit.
+       * NOTE: Stops any active 1-second retry countdown timer and clears countdown state without altering the audit log.
+       * Agent (Nom.): Vigil | Data (Acc.): reditum (active retry timer)
+       */
+      function vigilSistitReditum() {
+        if (state.retryTickTimerId !== null) {
+          clearInterval(state.retryTickTimerId);
+          state.retryTickTimerId = null;
+        }
+        state.retryCountdownSeconds = 0;
+      }
+
+      /*
+       * Lingua Codex: Vigil, per Horologio, vigilias bi-secundas regit.
+       * NOTE: Starts or stops the 2-second polling interval used when watching a file via the File System Access API.
+       * Agent (Nom.): Vigil | Tool (Abl.): per Horologio (setInterval 2000ms)
+       */
+      function vigilRegitHorologio(shouldRun) {
+        if (state.pollTimerId !== null) {
+          clearInterval(state.pollTimerId);
+          state.pollTimerId = null;
+        }
+        if (shouldRun && state.status === "Vigilans" && state.watchMode === "live" && state.fileHandle) {
+          state.pollTimerId = setInterval(() => {
+            vigilLegitTabulam(false);
+          }, POLL_INTERVAL_MS);
+        }
+      }
+
+      /*
+       * Lingua Codex: Vigil statum headeris in Vigilans, Quietus, aut Defectus mutat.
+       * NOTE: Updates the watcher's Latin status (Vigilans, Quietus, Defectus) and its English subtitle in the header, plus pause/resume controls.
+       * Agent (Nom.): Vigil | Data (Acc.): statum (status key + optional subtitle detail)
+       */
+      function vigilMutatStatum(nextStatus, detailText) {
+        state.status = nextStatus;
+        const meta = STATUS_META[nextStatus] || STATUS_META.Quietus;
+        dom.shell.setAttribute("data-status", nextStatus);
+        dom.statusLatin.textContent = nextStatus;
+
+        const modeHint = detailText
+          ? detailText
+          : state.fileName
+            ? `${state.fileName} (${state.watchMode === "live" ? "2s poll" : "manual"})`
+            : meta.fallbackSub;
+
+        dom.statusEnglish.textContent = `${meta.english} · ${modeHint}`;
+
+        const hasFile = Boolean(state.fileHandle || state.fallbackFile);
+        dom.btnPauseResume.disabled = !hasFile;
+        if (nextStatus === "Vigilans") {
+          dom.pauseResumeLabel.textContent = "Pause";
+        } else if (nextStatus === "Quietus") {
+          dom.pauseResumeLabel.textContent = "Watch";
+        } else {
+          dom.pauseResumeLabel.textContent = "Resume";
+        }
+      }
+
+      /*
+       * Lingua Codex: Vigil, per Cribro, singulam lineam explorat.
+       * NOTE: Tests a single log line against all active user patterns (plain text or /regex/flags) and returns the first match plus severity heading.
+       * Agent (Nom.): Vigil | Data (Acc.): lineam (log line) | Tool (Abl.): per Cribro (pattern matcher)
+       */
+      function cribroExploratLineam(lineText) {
+        for (let i = 0; i < state.patterns.length; i += 1) {
+          const rawPattern = state.patterns[i];
+          if (!rawPattern) continue;
+
+          let matched = false;
+          const regexLiteral = rawPattern.match(/^\/(.+)\/([gimsuy]*)$/);
+
+          if (regexLiteral) {
+            try {
+              const safeFlags = regexLiteral[2].replace(/g/g, "");
+              const rx = new RegExp(regexLiteral[1], safeFlags);
+              matched = rx.test(lineText);
+            } catch (_err) {
+              matched = lineText.toLowerCase().includes(rawPattern.toLowerCase());
+            }
+          } else {
+            matched = lineText.toLowerCase().includes(rawPattern.toLowerCase());
+          }
+
+          if (matched) {
+            const lowerLine = `${rawPattern} ${lineText}`.toLowerCase();
+            const isDanger = /\b(fatal|denied|critical|panic|crash|breach|unauthorized|forbidden|corrupt|oom)\b/.test(lowerLine);
+            return {
+              matched: true,
+              pattern: rawPattern,
+              heading: isDanger ? "Periculum" : "Monitum"
+            };
+          }
+        }
+        return { matched: false, pattern: null, heading: null };
+      }
+
+      /*
+       * Lingua Codex: Vigil lineam notatam Anglice interpretatur.
+       * NOTE: Produces a clear plain-English gloss explaining why a flagged log line matters based on the matched pattern and common error cues.
+       * Agent (Nom.): Vigil | Data (Acc.): lineam (raw log text) and exemplum (matched pattern)
+       */
+      function vigilInterpretatLineam(lineText, matchedPattern, heading) {
+        const lower = lineText.toLowerCase();
+
+        if (lower.includes("fatal") || lower.includes("panic") || lower.includes("crash")) {
+          return `Critical failure (${matchedPattern}): a process crashed or hit an unrecoverable fault.`;
+        }
+        if (lower.includes("denied") || lower.includes("unauthorized") || lower.includes("forbidden") || lower.includes("401") || lower.includes("403")) {
+          return `Access rejected (${matchedPattern}): authentication, file lock, or permissions blocked the action.`;
+        }
+        if (lower.includes("timeout") || lower.includes("timed out") || lower.includes("unreachable") || lower.includes("etimedout")) {
+          return `Network or I/O stall (${matchedPattern}): an operation waited too long for a response.`;
+        }
+        if (lower.includes("disk") || lower.includes("space") || lower.includes("enospc")) {
+          return `Storage error (${matchedPattern}): disk space or write capacity may be exhausted.`;
+        }
+        if (lower.includes("memory") || lower.includes("oom")) {
+          return `Memory pressure (${matchedPattern}): the process is running out of available RAM.`;
+        }
+        if (lower.includes("error") || lower.includes("exception") || lower.includes("fail")) {
+          return `Operation error (${matchedPattern}): a task failed and requires inspection.`;
+        }
+        if (heading === "Periculum") {
+          return `High-severity match for "${matchedPattern}": immediate operator check recommended.`;
+        }
+        return `Flagged line matching "${matchedPattern}": inspect the event context below.`;
+      }
+
+      /*
+       * Lingua Codex: Vigil notam novam Tabulae auditus tradit.
+       * NOTE: Creates a structured audit entry (timestamp, Latin heading, English gloss, optional original line) and prepends it to the audit list.
+       * Agent (Nom.): Vigil | Data (Acc.): notam (audit payload) | Recipient (Dat.): Tabulae (audit panel)
+       */
+      function vigilTraditNotamTabulae(heading, gloss, originalLine, lineNumber) {
+        const now = new Date();
+        const entry = {
+          id: `${now.getTime()}-${Math.random().toString(36).slice(2, 7)}`,
+          isoTime: now.toISOString(),
+          timeLabel: vigilFormatatTempus(now),
+          heading: heading,
+          englishTag: HEADING_ENGLISH[heading] || "notice",
+          gloss: gloss,
+          originalLine: typeof originalLine === "string" ? originalLine : "",
+          lineNumber: typeof lineNumber === "number" ? lineNumber : null
+        };
+
+        state.auditEntries.unshift(entry);
+        if (state.auditEntries.length > 400) {
+          state.auditEntries.length = 400;
+        }
+        vigilPingitTabulam();
+        return entry;
+      }
+
+      /*
+       * Lingua Codex: Vigil, nisi silens, Nuntio monitum mittit.
+       * NOTE: Dispatches a browser Notification for a new flagged line (unless muted or blocked by sandbox) and flashes the header border.
+       * Agent (Nom.): Vigil | Data (Acc.): notam (audit entry) | Recipient (Dat.): Nuntio (Notification API)
+       */
+      function vigilMittitNuntio(entry) {
+        dom.shell.classList.remove("alert-flash");
+        void dom.shell.offsetWidth;
+        dom.shell.classList.add("alert-flash");
+        setTimeout(() => dom.shell.classList.remove("alert-flash"), 700);
+
+        if (state.muted) return;
+        if (typeof Notification === "undefined" || Notification.permission !== "granted") return;
+
+        try {
+          const title = `Sentinel · ${entry.heading} (${entry.englishTag})`;
+          const body = entry.originalLine
+            ? `${entry.gloss}\n${entry.originalLine.slice(0, 140)}`
+            : entry.gloss;
+          new Notification(title, {
+            body: body,
+            tag: `sentinel-${entry.id}`
+          });
+        } catch (_err) {
+          // Some embedded frames block Notification construction even after permission checks.
+        }
+      }
+
+      /*
+       * Lingua Codex: Vigil, per Cribro, tabulam recens lectam inspectat.
+       * NOTE: Splits file text into lines, handles initial scans, log rotation, and incremental appends, and flags every new matching line.
+       * Agent (Nom.): Vigil | Data (Acc.): tabulam (raw file text & byte size) | Tool (Abl.): per Cribro (pattern matcher)
+       */
+      function vigilInspectatTabulamPerCribro(rawText, byteSize, options) {
+        const opts = options || {};
+        const cleaned = String(rawText || "").replace(/^\uFEFF/, "");
+        const lines = cleaned.split(/\r?\n/);
+        if (lines.length > 0 && lines[lines.length - 1] === "") {
+          lines.pop();
+        }
+
+        const isInitialLoad = Boolean(opts.isInitialLoad);
+        const isManualRefresh = Boolean(opts.isManualRefresh);
+        const isPatternRescan = Boolean(opts.isPatternRescan);
+
+        let startIndex = state.processedLineCount;
+        let rotated = false;
+
+        if (isPatternRescan) {
+          startIndex = 0;
+        } else if (isInitialLoad || byteSize < state.lastByteSize || lines.length < state.processedLineCount) {
+          if (!isInitialLoad) rotated = true;
+          startIndex = 0;
+          state.matchedKeys.clear();
+        }
+
+        state.allLines = lines;
+        state.lastByteSize = byteSize;
+        state.processedLineCount = lines.length;
+        state.lastScanText = vigilFormatatTempus(new Date());
+
+        let newMatches = 0;
+        for (let idx = startIndex; idx < lines.length; idx += 1) {
+          const lineText = lines[idx];
+          if (!lineText.trim()) continue;
+
+          const result = cribroExploratLineam(lineText);
+          if (result.matched) {
+            const dedupeKey = `${idx}::${result.pattern}`;
+            if (state.matchedKeys.has(dedupeKey)) continue;
+            state.matchedKeys.add(dedupeKey);
+
+            newMatches += 1;
+            state.flaggedCount += 1;
+            const gloss = vigilInterpretatLineam(lineText, result.pattern, result.heading);
+            const entry = vigilTraditNotamTabulae(result.heading, gloss, lineText, idx + 1);
+            if (!isPatternRescan) {
+              vigilMittitNuntio(entry);
+            }
+          }
+        }
+
+        if (newMatches === 0 && (isInitialLoad || isManualRefresh || rotated || isPatternRescan)) {
+          const scopeLabel = rotated
+            ? "Log rotated or truncated; clean scan with no matching patterns."
+            : isManualRefresh
+              ? `Manual check complete across ${lines.length} line(s); no new matches.`
+              : isPatternRescan
+                ? `Re-checked ${lines.length} line(s) after pattern edit; no matches.`
+                : `Loaded ${state.fileName || "log"} (${lines.length} lines); no matching patterns.`;
+          vigilTraditNotamTabulae("Silentium", scopeLabel, "", null);
+        }
+
+        vigilPingitTabulam();
+      }
+
+      /*
+       * Lingua Codex: Vigil tabulam e disco legit et periculum absentiae observat.
+       * NOTE: Reads the currently watched file handle or fallback File; on success resets retry state, and on read failure triggers the 3-attempt Reditus flow.
+       * Agent (Nom.): Vigil | Data (Acc.): tabulam (FileSystemFileHandle or File)
+       */
+      async function vigilLegitTabulam(isInitialLoad, isManualRefresh) {
+        if (state.isReading) return;
+        if (!state.fileHandle && !state.fallbackFile) return;
+
+        state.isReading = true;
+        try {
+          let fileObj = null;
+          if (state.fileHandle) {
+            fileObj = await state.fileHandle.getFile();
+          } else {
+            fileObj = state.fallbackFile;
+          }
+
+          const text = await fileObj.text();
+          const wasRetrying = state.retryCount > 0 || state.status === "Defectus";
+
+          vigilSistitReditum();
+          state.retryCount = 0;
+          state.lastErrorMessage = "";
+          vigilPingitBannerReditus();
+
+          if (wasRetrying) {
+            vigilTraditNotamTabulae(
+              "Reditus",
+              `Recovered "${state.fileName}" on retry; resuming watch.`,
+              "",
+              null
+            );
+            vigilMutatStatum("Vigilans");
+            vigilRegitHorologio(true);
+          }
+
+          vigilInspectatTabulamPerCribro(text, fileObj.size, {
+            isInitialLoad: Boolean(isInitialLoad),
+            isManualRefresh: Boolean(isManualRefresh)
+          });
+        } catch (err) {
+          const reason = err && err.message ? err.message : "File is missing, locked, or unreadable.";
+          state.lastErrorMessage = reason;
+          vigilConeturReditum(reason);
+        } finally {
+          state.isReading = false;
+        }
+      }
+
+      /*
+       * Lingua Codex: Vigil, si tabula deest, ter cum numero descendente reditum conetur.
+       * NOTE: Handles missing or unreadable file errors by pausing polls, running 3 visible 3-second countdown retries (Reditus), and entering Defectus on final failure.
+       * Agent (Nom.): Vigil | Data (Acc.): reditum (retry state machine)
+       */
+      function vigilConeturReditum(errorReason) {
+        vigilRegitHorologio(false);
+        vigilSistitReditum();
+
+        state.retryCount += 1;
+
+        if (state.retryCount <= MAX_RETRIES) {
+          const attempt = state.retryCount;
+          state.retryCountdownSeconds = RETRY_DELAY_SECONDS;
+
+          vigilTraditNotamTabulae(
+            "Reditus",
+            `Read failed (attempt ${attempt}/${MAX_RETRIES}): ${errorReason}. Retrying in ${RETRY_DELAY_SECONDS}s.`,
+            "",
+            null
+          );
+
+          vigilMutatStatum("Vigilans", `retry ${attempt}/${MAX_RETRIES} in ${state.retryCountdownSeconds}s`);
+          vigilPingitBannerReditus();
+
+          state.retryTickTimerId = setInterval(() => {
+            if (state.status === "Quietus") {
+              vigilSistitReditum();
+              vigilPingitBannerReditus();
+              return;
+            }
+            state.retryCountdownSeconds -= 1;
+            if (state.retryCountdownSeconds > 0) {
+              vigilMutatStatum("Vigilans", `retry ${attempt}/${MAX_RETRIES} in ${state.retryCountdownSeconds}s`);
+              vigilPingitBannerReditus();
+            } else {
+              vigilSistitReditum();
+              vigilPingitBannerReditus();
+              vigilLegitTabulam(false, false);
+            }
+          }, 1000);
+          return;
+        }
+
+        // All 3 retries exhausted -> transition to Defectus failure state.
+        vigilMutatStatum("Defectus", `missing after ${MAX_RETRIES} retries`);
+        vigilPingitBannerReditus();
+
+        const failEntry = vigilTraditNotamTabulae(
+          "Periculum",
+          `File "${state.fileName || "log"}" remained missing or unreadable after ${MAX_RETRIES} retries. Watcher halted in Defectus.`,
+          errorReason,
+          null
+        );
+        vigilMittitNuntio(failEntry);
+      }
+
+      /*
+       * Lingua Codex: Vigil tabulam electam accipit et vigilias incipit.
+       * NOTE: Initializes watcher state for a newly selected FileSystemFileHandle or File object, requests notification permission if unset, and runs the first scan.
+       * Agent (Nom.): Vigil | Data (Acc.): tabulam (source handle or File)
+       */
+      async function vigilAccipitTabulam(source) {
+        vigilRegitHorologio(false);
+        vigilSistitReditum();
+
+        state.retryCount = 0;
+        state.lastErrorMessage = "";
+        state.allLines = [];
+        state.processedLineCount = 0;
+        state.lastByteSize = 0;
+        state.matchedKeys.clear();
+
+        if (source && typeof source.getFile === "function") {
+          state.fileHandle = source;
+          state.fallbackFile = null;
+          state.fileName = source.name || "watched.log";
+          state.watchMode = "live";
+        } else if (source instanceof File) {
+          state.fileHandle = null;
+          state.fallbackFile = source;
+          state.fileName = source.name || "watched.log";
+          state.watchMode = "manual";
+        } else {
+          return;
+        }
+
+        if (!state.muted && typeof Notification !== "undefined" && Notification.permission === "default") {
+          try {
+            await Notification.requestPermission();
+          } catch (_err) {
+            // Notification prompt may be blocked in sandboxed frames.
+          }
+          vigilPingitStatumNuntii();
+        }
+
+        dom.dropZone.classList.add("hidden");
+        dom.fileBar.classList.add("active");
+        dom.watchedFileName.textContent = state.fileName;
+
+        if (state.watchMode === "live") {
+          dom.watchModePill.textContent = "Live 2s";
+          dom.watchModePill.className = "mode-pill live";
+          dom.btnManualRefresh.classList.remove("btn-amber");
+        } else {
+          dom.watchModePill.textContent = "Manual";
+          dom.watchModePill.className = "mode-pill manual";
+          dom.btnManualRefresh.classList.add("btn-amber");
+        }
+
+        vigilMutatStatum("Vigilans");
+        vigilPingitBannerReditus();
+        await vigilLegitTabulam(true, false);
+        vigilRegitHorologio(true);
+      }
+
+      /*
+       * Lingua Codex: Vigil dialogum tabulae aperit et subsidiarium parat.
+       * NOTE: Attempts to open the browser File System Access picker for 2s auto-polling, falling back cleanly to the standard file input when unsupported or sandbox-blocked.
+       * Agent (Nom.): Vigil | Data (Acc.): tabulam (chosen file)
+       */
+      async function vigilAperiTabulam() {
+        if (typeof window.showOpenFilePicker === "function") {
+          try {
+            const handles = await window.showOpenFilePicker({
+              multiple: false,
+              types: [
+                {
+                  description: "Log and Text Files",
+                  accept: { "text/plain": [".log", ".txt", ".out", ".err"] }
+                }
+              ]
+            });
+            if (handles && handles[0]) {
+              await vigilAccipitTabulam(handles[0]);
+              return;
+            }
+          } catch (err) {
+            if (err && err.name === "AbortError") {
+              return;
+            }
+            // Fall through to <input type="file"> when sandbox blocks showOpenFilePicker.
+          }
+        }
+        dom.fallbackFileInput.value = "";
+        dom.fallbackFileInput.click();
+      }
+
+      /*
+       * Lingua Codex: Vigil exemplaria cribri addit, tollit, aut restituit.
+       * NOTE: Updates the editable pattern list (add, remove, or reset to defaults), re-renders chips, and immediately checks the loaded log buffer for newly matching lines.
+       * Agent (Nom.): Vigil | Data (Acc.): exemplaria (pattern action & value)
+       */
+      function vigilMutatExemplaria(action, value) {
+        if (action === "add") {
+          const trimmed = String(value || "").trim();
+          if (!trimmed || state.patterns.includes(trimmed)) return;
+          state.patterns.push(trimmed);
+        } else if (action === "remove") {
+          state.patterns = state.patterns.filter((p) => p !== value);
+        } else if (action === "reset") {
+          state.patterns = DEFAULT_PATTERNS.slice();
+        }
+
+        vigilPingitExemplaria();
+
+        if (state.allLines.length > 0 && state.status !== "Defectus") {
+          vigilInspectatTabulamPerCribro(state.allLines.join("\n"), state.lastByteSize, {
+            isPatternRescan: true
+          });
+        }
+      }
+
+      /*
+       * Lingua Codex: Vigil omnes notas in relationem textus puri texit.
+       * NOTE: Formats all entries in the audit log into a clean, chronological plain-text report suitable for clipboard export.
+       * Agent (Nom.): Vigil | Data (Acc.): relationem (plain-text export string)
+       */
+      function vigilTexatRelationem() {
+        const header = [
+          "SENTINEL OVERLAY — AUDIT LOG EXPORT",
+          `Status: ${state.status} (${(STATUS_META[state.status] || STATUS_META.Quietus).english})`,
+          `File: ${state.fileName || "none"} [${state.watchMode}]`,
+          `Patterns: ${state.patterns.join(", ") || "(none)"}`,
+          `Exported: ${new Date().toISOString()}`,
+          "------------------------------------------------------------"
+        ];
+
+        if (state.auditEntries.length === 0) {
+          header.push("(No audit entries recorded.)");
+          return header.join("\n");
+        }
+
+        const chronological = state.auditEntries.slice().reverse();
+        const body = chronological.map((entry) => {
+          const loc = entry.lineNumber !== null ? ` [L${entry.lineNumber}]` : "";
+          const parts = [
+            `[${entry.timeLabel}] ${entry.heading} (${entry.englishTag})${loc} — ${entry.gloss}`
+          ];
+          if (entry.originalLine) {
+            parts.push(`  Line: ${entry.originalLine}`);
+          }
+          return parts.join("\n");
+        });
+
+        return header.concat(body).join("\n");
+      }
+
+      /*
+       * Lingua Codex: Vigil, per Tabulario, relationem auditus exportat.
+       * NOTE: Copies the plain-text audit log to the clipboard via navigator.clipboard or execCommand, opening a pre-selected copy drawer if the sandbox blocks clipboard access.
+       * Agent (Nom.): Vigil | Data (Acc.): tabulam (audit report) | Tool (Abl.): per Tabulario (Clipboard API)
+       */
+      async function vigilExportatTabulamPerTabulario() {
+        const report = vigilTexatRelationem();
+        let copied = false;
+
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          try {
+            await navigator.clipboard.writeText(report);
+            copied = true;
+          } catch (_err) {
+            copied = false;
+          }
+        }
+
+        if (!copied) {
+          try {
+            const temp = document.createElement("textarea");
+            temp.value = report;
+            temp.setAttribute("readonly", "");
+            temp.style.position = "fixed";
+            temp.style.opacity = "0";
+            document.body.appendChild(temp);
+            temp.select();
+            copied = document.execCommand("copy");
+            document.body.removeChild(temp);
+          } catch (_err) {
+            copied = false;
+          }
+        }
+
+        if (copied) {
+          dom.copyDrawer.classList.remove("visible");
+          const labelSpan = dom.btnCopyAudit.querySelector("span");
+          if (labelSpan) {
+            labelSpan.textContent = "Copied";
+            setTimeout(() => {
+              labelSpan.textContent = "Copy";
+            }, 1400);
+          }
+        } else {
+          dom.copyDrawerText.value = report;
+          dom.copyDrawer.classList.add("visible");
+          dom.copyDrawerText.focus();
+          dom.copyDrawerText.select();
+        }
+      }
+
+      /*
+       * Lingua Codex: Vigil Tabulam auditus et pedem numerorum pingit.
+       * NOTE: Renders the scrolling audit panel cards (Latin badge, timestamp, plain-English gloss, original line) and updates footer scan counts.
+       * Agent (Nom.): Vigil | Recipient (Dat.): Tabulae (audit DOM container)
+       */
+      function vigilPingitTabulam() {
+        const count = state.auditEntries.length;
+        dom.auditCount.textContent = `${count} ${count === 1 ? "entry" : "entries"}`;
+        dom.footerStats.textContent = `Lines: ${state.allLines.length} · Flagged: ${state.flaggedCount} · Last: ${state.lastScanText}`;
+
+        if (count === 0) {
+          dom.auditScroll.innerHTML =
+            '<div class="audit-empty">No audit entries yet. New matching lines, clean scans, and retry events appear here.</div>';
+          return;
+        }
+
+        const html = state.auditEntries
+          .map((entry) => {
+            const linePrefix = entry.lineNumber !== null ? `L${entry.lineNumber}: ` : "";
+            const lineHtml = entry.originalLine
+              ? `<div class="entry-line">${vigilPurgatTextum(linePrefix + entry.originalLine)}</div>`
+              : "";
+            return `
+              <article class="audit-entry kind-${vigilPurgatTextum(entry.heading)}">
+                <div class="entry-top">
+                  <span class="entry-badge">${vigilPurgatTextum(entry.heading)} <span class="gloss-tag">(${vigilPurgatTextum(entry.englishTag)})</span></span>
+                  <span class="entry-time">${vigilPurgatTextum(entry.timeLabel)}</span>
+                </div>
+                <div class="entry-gloss">${vigilPurgatTextum(entry.gloss)}</div>
+                ${lineHtml}
+              </article>
+            `;
+          })
+          .join("");
+
+        dom.auditScroll.innerHTML = html;
+      }
+
+      /*
+       * Lingua Codex: Vigil tesseras exemplarium in pagina pingit.
+       * NOTE: Renders the editable pattern chips in the Patterns section with remove buttons for each active rule.
+       * Agent (Nom.): Vigil | Data (Acc.): exemplaria (active pattern array)
+       */
+      function vigilPingitExemplaria() {
+        if (state.patterns.length === 0) {
+          dom.patternChips.innerHTML = '<span style="font-size:10.5px;color:var(--text-muted)">No active patterns. Add one below or click Reset.</span>';
+          return;
+        }
+
+        dom.patternChips.innerHTML = state.patterns
+          .map((pat) => {
+            const safePat = vigilPurgatTextum(pat);
+            return `<span class="pattern-chip"><span>${safePat}</span><button type="button" data-remove-pattern="${safePat}" title="Remove pattern" aria-label="Remove ${safePat}">&times;</button></span>`;
+          })
+          .join("");
+      }
+
+      /*
+       * Lingua Codex: Vigil statum mutum Nuntii in buttonibus pingit.
+       * NOTE: Synchronizes the Mute toggle icon, aria-pressed state, and tooltip with mute status and browser Notification permission.
+       * Agent (Nom.): Vigil | Recipient (Dat.): Nuntio (notification UI toggle)
+       */
+      function vigilPingitStatumNuntii() {
+        dom.btnMuteToggle.setAttribute("aria-pressed", state.muted ? "true" : "false");
+        dom.btnMuteToggle.classList.toggle("btn-muted-active", state.muted);
+        dom.iconBellOn.style.display = state.muted ? "none" : "block";
+        dom.iconBellOff.style.display = state.muted ? "block" : "none";
+
+        const perm = typeof Notification !== "undefined" ? Notification.permission : "unsupported";
+        dom.btnMuteToggle.title = state.muted
+          ? "Notifications muted (click to unmute)"
+          : `Notifications active (permission: ${perm}; click to mute)`;
+      }
+
+      /*
+       * Lingua Codex: Vigil tabellam reditus aut defectus pingit.
+       * NOTE: Shows or hides the retry countdown banner (Reditus 1-3) and the Defectus failure panel with Retry Now / Load Another File buttons.
+       * Agent (Nom.): Vigil | Data (Acc.): banner reditus (retry & failure DOM)
+       */
+      function vigilPingitBannerReditus() {
+        if (state.status === "Defectus") {
+          dom.retryBanner.className = "retry-banner visible failed";
+          dom.retryHeading.textContent = "Defectus · File Unavailable";
+          dom.retryCounter.textContent = "3/3 failed";
+          dom.retryDetail.textContent = state.lastErrorMessage
+            ? `Unreadable after ${MAX_RETRIES} retries: ${state.lastErrorMessage}`
+            : `File missing or unreadable after ${MAX_RETRIES} retries.`;
+          dom.countdownTrack.style.display = "none";
+          dom.failureActions.style.display = "flex";
+          return;
+        }
+
+        if (state.retryCount > 0 && state.retryCountdownSeconds > 0) {
+          const pct = Math.max(0, Math.min(100, Math.round((state.retryCountdownSeconds / RETRY_DELAY_SECONDS) * 100)));
+          dom.retryBanner.className = "retry-banner visible";
+          dom.retryHeading.textContent = `Reditus · Retry ${state.retryCount}/${MAX_RETRIES}`;
+          dom.retryCounter.textContent = `${state.retryCountdownSeconds}s`;
+          dom.retryDetail.textContent = state.lastErrorMessage || "File missing or unreadable. Retrying...";
+          dom.countdownTrack.style.display = "block";
+          dom.countdownFill.style.width = `${pct}%`;
+          dom.failureActions.style.display = "none";
+          return;
+        }
+
+        dom.retryBanner.className = "retry-banner";
+        dom.failureActions.style.display = "none";
+      }
+
+      /*
+       * Lingua Codex: Vigil omnia instrumenta et auscultatores Hospiti initiat.
+       * NOTE: Binds DOM event listeners for file picking, drag-and-drop, pause/resume, mute, pattern editing, copy export, and local Alt+Shift+S testing of toggleOverlay().
+       * Agent (Nom.): Vigil | Recipient (Dat.): Hospiti (DOM & window event targets)
+       */
+      function vigilInitiatHospiti() {
+        vigilPingitExemplaria();
+        vigilPingitStatumNuntii();
+        vigilPingitTabulam();
+        vigilMutatStatum("Quietus");
+
+        dom.btnPickFile.addEventListener("click", () => {
+          vigilAperiTabulam();
+        });
+
+        dom.btnChangeFile.addEventListener("click", () => {
+          vigilAperiTabulam();
+        });
+
+        dom.btnLoadAnother.addEventListener("click", () => {
+          vigilAperiTabulam();
+        });
+
+        dom.fallbackFileInput.addEventListener("change", (event) => {
+          const file = event.target.files && event.target.files[0];
+          if (file) {
+            vigilAccipitTabulam(file);
+          }
+        });
+
+        dom.btnManualRefresh.addEventListener("click", () => {
+          if (state.status === "Quietus") {
+            vigilMutatStatum("Vigilans");
+            vigilRegitHorologio(true);
+          }
+          vigilLegitTabulam(false, true);
+        });
+
+        dom.btnRetryNow.addEventListener("click", () => {
+          state.retryCount = 0;
+          vigilMutatStatum("Vigilans", "manual retry");
+          vigilPingitBannerReditus();
+          vigilLegitTabulam(false, true);
+        });
+
+        dom.btnPauseResume.addEventListener("click", () => {
+          if (!state.fileHandle && !state.fallbackFile) return;
+          if (state.status === "Vigilans") {
+            vigilRegitHorologio(false);
+            vigilSistitReditum();
+            vigilPingitBannerReditus();
+            vigilMutatStatum("Quietus");
+          } else {
+            state.retryCount = 0;
+            vigilMutatStatum("Vigilans");
+            vigilPingitBannerReditus();
+            vigilLegitTabulam(false, false);
+            vigilRegitHorologio(true);
+          }
+        });
+
+        dom.btnMuteToggle.addEventListener("click", async () => {
+          state.muted = !state.muted;
+          if (!state.muted && typeof Notification !== "undefined" && Notification.permission === "default") {
+            try {
+              await Notification.requestPermission();
+            } catch (_err) {
+              // Ignore if blocked in sandbox.
+            }
+          }
+          vigilPingitStatumNuntii();
+        });
+
+        dom.btnCopyAudit.addEventListener("click", () => {
+          vigilExportatTabulamPerTabulario();
+        });
+
+        dom.btnCloseCopyDrawer.addEventListener("click", () => {
+          dom.copyDrawer.classList.remove("visible");
+        });
+
+        dom.btnToggleOverlay.addEventListener("click", () => {
+          toggleOverlay();
+        });
+
+        dom.patternForm.addEventListener("submit", (event) => {
+          event.preventDefault();
+          const val = dom.patternInput.value;
+          if (val.trim()) {
+            vigilMutatExemplaria("add", val);
+            dom.patternInput.value = "";
+          }
+        });
+
+        dom.patternChips.addEventListener("click", (event) => {
+          const btn = event.target.closest("button[data-remove-pattern]");
+          if (btn) {
+            vigilMutatExemplaria("remove", btn.getAttribute("data-remove-pattern"));
+          }
+        });
+
+        dom.btnResetPatterns.addEventListener("click", () => {
+          vigilMutatExemplaria("reset");
+        });
+
+        dom.btnClearAudit.addEventListener("click", () => {
+          state.auditEntries = [];
+          vigilPingitTabulam();
+        });
+
+        // Window-wide drag-and-drop with File System Access handle upgrade when allowed.
+        const handleDragOver = (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          dom.shell.classList.add("drag-over");
+        };
+
+        const handleDragLeave = (event) => {
+          event.preventDefault();
+          if (event.relatedTarget === null || !dom.shell.contains(event.relatedTarget)) {
+            dom.shell.classList.remove("drag-over");
+          }
+        };
+
+        const handleDrop = async (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          dom.shell.classList.remove("drag-over");
+
+          const dt = event.dataTransfer;
+          if (!dt) return;
+
+          if (dt.items && dt.items.length > 0) {
+            const item = dt.items[0];
+            if (typeof item.getAsFileSystemHandle === "function") {
+              try {
+                const handle = await item.getAsFileSystemHandle();
+                if (handle && handle.kind === "file") {
+                  await vigilAccipitTabulam(handle);
+                  return;
+                }
+              } catch (_err) {
+                // Fall back to standard File object when sandbox denies handle access.
+              }
+            }
+          }
+
+          if (dt.files && dt.files.length > 0) {
+            await vigilAccipitTabulam(dt.files[0]);
+          }
+        };
+
+        window.addEventListener("dragover", handleDragOver);
+        window.addEventListener("dragleave", handleDragLeave);
+        window.addEventListener("drop", handleDrop);
+
+        // Local focused-window shortcut mirror (Alt+Shift+S) for testing toggleOverlay().
+        window.addEventListener("keydown", (event) => {
+          if (event.altKey && event.shiftKey && event.key.toLowerCase() === "s") {
+            event.preventDefault();
+            toggleOverlay();
+          }
+        });
+      }
+
+      vigilInitiatHospiti();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+2026-11-27T09:05:00Z INFO  [gateway] Starting upstream sync worker v2.4.1
+2026-11-27T09:05:02Z INFO  [config] Loaded TLS bundle and retry policy
+2026-11-27T09:05:04Z WARN  [cache] Cache miss spike detected on shard-02 (custom pattern test)
+2026-11-27T09:05:06Z ERROR [storage] Failed to flush batch #409: disk write returned EIO
+2026-11-27T09:05:08Z INFO  [storage] Switching to secondary write buffer
+2026-11-27T09:05:10Z WARN  [net] Upstream socket timeout after 5000ms on 10.14.8.22:443
+2026-11-27T09:05:12Z INFO  [net] Re-dialing secondary endpoint
+2026-11-27T09:05:14Z ERROR [auth] Request denied for service-account@local (HTTP 403 Forbidden)
+2026-11-27T09:05:16Z INFO  [queue] Retrying 3 queued jobs
+2026-11-27T09:05:18Z ERROR [worker] Unhandled exception in parser: unexpected EOF at byte 8192
+2026-11-27T09:05:20Z INFO  [metrics] Flushed 44 counters to collector
+2026-11-27T09:05:22Z FATAL [daemon] Out of memory (OOM) in worker pool; process exiting with code 137
+2026-11-27T09:05:24Z INFO  [supervisor] Respawning worker process in 5s
+2026-11-27T09:05:26Z INFO  [net] Upstream handshake completed
+2026-11-27T09:05:28Z WARN  [db] Lock wait timeout exceeded on table audit_events
+2026-11-27T09:05:30Z INFO  [auth] Token refreshed for backup agent
+2026-11-27T09:05:32Z ERROR [pipe] Permission denied opening C:\ProgramData\Sentinel\lockfile.pid
+2026-11-27T09:05:34Z INFO  [supervisor] Recovery cycle finished

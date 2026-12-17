@@ -1,0 +1,2552 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="codex-dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lingua Codex Studio &amp; Auditorium — Tabula Scriptoria</title>
+  <style>
+    :root {
+      --bg-primary: #0f1117;
+      --bg-secondary: #161922;
+      --bg-tertiary: #1e2230;
+      --bg-card: #1a1e2b;
+      --text-primary: #ece7dc;
+      --text-secondary: #b5ae9e;
+      --text-muted: #7c7668;
+      --accent-gold: #d4af37;
+      --accent-gold-soft: rgba(212, 175, 55, 0.16);
+      --accent-crimson: #c94a4a;
+      --border-color: #2c3142;
+      --shadow-elevated: 0 12px 32px rgba(0, 0, 0, 0.45);
+
+      /* Grammatical Case & Mood Colors */
+      --case-nom-bg: rgba(59, 130, 246, 0.2);
+      --case-nom-fg: #60a5fa;
+      --case-nom-border: rgba(96, 165, 250, 0.45);
+
+      --case-acc-bg: rgba(16, 185, 129, 0.2);
+      --case-acc-fg: #34d399;
+      --case-acc-border: rgba(52, 211, 153, 0.45);
+
+      --case-dat-bg: rgba(168, 85, 247, 0.2);
+      --case-dat-fg: #c084fc;
+      --case-dat-border: rgba(192, 132, 252, 0.45);
+
+      --case-abl-bg: rgba(245, 158, 11, 0.2);
+      --case-abl-fg: #fbbf24;
+      --case-abl-border: rgba(251, 191, 36, 0.45);
+
+      --case-gen-bg: rgba(236, 72, 153, 0.2);
+      --case-gen-fg: #f472b6;
+      --case-gen-border: rgba(244, 114, 182, 0.45);
+
+      --mood-ind-bg: rgba(34, 197, 94, 0.2);
+      --mood-ind-fg: #4ade80;
+      --mood-ind-border: rgba(74, 222, 128, 0.5);
+
+      --mood-subj-bg: rgba(249, 115, 22, 0.2);
+      --mood-subj-fg: #fb923c;
+      --mood-subj-border: rgba(251, 146, 60, 0.5);
+
+      --mood-imp-bg: rgba(239, 68, 68, 0.22);
+      --mood-imp-fg: #f87171;
+      --mood-imp-border: rgba(248, 113, 113, 0.5);
+
+      --cond-bg: rgba(14, 165, 233, 0.18);
+      --cond-fg: #38bdf8;
+      --cond-border: rgba(56, 189, 248, 0.45);
+
+      --font-serif: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Code", "Fira Code", Consolas, monospace;
+    }
+
+    [data-theme="parchment"] {
+      --bg-primary: #f6efe0;
+      --bg-secondary: #ede2cc;
+      --bg-tertiary: #e2d3b5;
+      --bg-card: #fbf6eb;
+      --text-primary: #2a2118;
+      --text-secondary: #5a4b3c;
+      --text-muted: #877560;
+      --accent-gold: #8c5a14;
+      --accent-gold-soft: rgba(140, 90, 20, 0.12);
+      --accent-crimson: #9e2a2b;
+      --border-color: #d2c19f;
+      --shadow-elevated: 0 10px 26px rgba(74, 53, 25, 0.12);
+
+      --case-nom-bg: rgba(29, 78, 216, 0.12);
+      --case-nom-fg: #1e40af;
+      --case-nom-border: rgba(30, 64, 175, 0.35);
+
+      --case-acc-bg: rgba(4, 120, 87, 0.12);
+      --case-acc-fg: #065f46;
+      --case-acc-border: rgba(6, 95, 70, 0.35);
+
+      --case-dat-bg: rgba(126, 34, 206, 0.12);
+      --case-dat-fg: #6b21a8;
+      --case-dat-border: rgba(107, 33, 168, 0.35);
+
+      --case-abl-bg: rgba(180, 83, 9, 0.14);
+      --case-abl-fg: #92400e;
+      --case-abl-border: rgba(146, 64, 14, 0.35);
+
+      --case-gen-bg: rgba(190, 24, 93, 0.12);
+      --case-gen-fg: #9d174d;
+      --case-gen-border: rgba(157, 23, 77, 0.35);
+
+      --mood-ind-bg: rgba(21, 128, 61, 0.14);
+      --mood-ind-fg: #166534;
+      --mood-ind-border: rgba(22, 101, 52, 0.4);
+
+      --mood-subj-bg: rgba(194, 65, 12, 0.14);
+      --mood-subj-fg: #9a3412;
+      --mood-subj-border: rgba(154, 52, 18, 0.4);
+
+      --mood-imp-bg: rgba(185, 28, 28, 0.14);
+      --mood-imp-fg: #991b1b;
+      --mood-imp-border: rgba(153, 27, 27, 0.4);
+
+      --cond-bg: rgba(3, 105, 161, 0.12);
+      --cond-fg: #075985;
+      --cond-border: rgba(7, 89, 133, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Roman Top Banner */
+    header.roman-header {
+      background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+      border-bottom: 2px solid var(--accent-gold);
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .brand-crest {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--accent-gold-soft);
+      border: 1.5px solid var(--accent-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      color: var(--accent-gold);
+      font-weight: 700;
+      box-shadow: 0 2px 10px rgba(212, 175, 55, 0.15);
+    }
+
+    .brand-title h1 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand-title h1 span.hedera {
+      color: var(--accent-gold);
+      font-weight: normal;
+    }
+
+    .brand-subtitle {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.02em;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-tabs {
+      display: flex;
+      background: var(--bg-tertiary);
+      padding: 0.25rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      gap: 0.25rem;
+    }
+
+    .nav-tab {
+      background: transparent;
+      color: var(--text-secondary);
+      border: none;
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .nav-tab:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-tab.active {
+      background: var(--bg-card);
+      color: var(--accent-gold);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--accent-gold);
+    }
+
+    .btn {
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      padding: 0.45rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    .btn-gold {
+      background: var(--accent-gold);
+      color: #11131a;
+      border-color: var(--accent-gold);
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.08);
+      color: #000;
+    }
+
+    /* Main Workspace Layout */
+    main.workspace {
+      flex: 1;
+      padding: 1.2rem 1.5rem;
+      max-width: 1680px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .tab-view {
+      display: none;
+    }
+
+    .tab-view.active {
+      display: block;
+    }
+
+    /* Preset Bar & Quick Stats */
+    .preset-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      background: var(--bg-secondary);
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+    }
+
+    .preset-buttons {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .preset-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-right: 0.25rem;
+    }
+
+    .preset-btn {
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      padding: 0.38rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-family: var(--font-mono);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset-btn:hover,
+    .preset-btn.active {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+      background: var(--accent-gold-soft);
+    }
+
+    .audit-summary-pills {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+    }
+
+    .status-pill.pass {
+      color: var(--mood-ind-fg);
+      border-color: var(--mood-ind-border);
+      background: var(--mood-ind-bg);
+    }
+
+    .status-pill.warn {
+      color: var(--case-abl-fg);
+      border-color: var(--case-abl-border);
+      background: var(--case-abl-bg);
+    }
+
+    .status-pill.fail {
+      color: var(--mood-imp-fg);
+      border-color: var(--mood-imp-border);
+      background: var(--mood-imp-bg);
+    }
+
+    /* Studio Grid */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.25fr;
+      gap: 1.2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 1180px) {
+      .studio-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      box-shadow: var(--shadow-elevated);
+      overflow: hidden;
+      margin-bottom: 1.2rem;
+    }
+
+    .panel-header {
+      background: var(--bg-secondary);
+      padding: 0.75rem 1.1rem;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .panel-title span.latin-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent-gold);
+      background: var(--accent-gold-soft);
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      border: 1px solid var(--accent-gold);
+    }
+
+    /* Code Editor */
+    .editor-container {
+      position: relative;
+      display: flex;
+      min-height: 460px;
+      max-height: 640px;
+    }
+
+    .line-numbers {
+      background: var(--bg-secondary);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      line-height: 1.65;
+      padding: 0.9rem 0.6rem;
+      text-align: right;
+      user-select: none;
+      border-right: 1px solid var(--border-color);
+      min-width: 44px;
+      overflow: hidden;
+    }
+
+    textarea#lcx-editor {
+      flex: 1;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: none;
+      outline: none;
+      padding: 0.9rem 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      line-height: 1.65;
+      resize: vertical;
+      white-space: pre;
+      overflow-y: auto;
+    }
+
+    /* Case Legend Bar */
+    .case-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      padding: 0.65rem 1rem;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.75rem;
+    }
+
+    .legend-badge {
+      padding: 0.18rem 0.55rem;
+      border-radius: 5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      border: 1px solid transparent;
+    }
+
+    .role-nom {
+      background: var(--case-nom-bg);
+      color: var(--case-nom-fg);
+      border-color: var(--case-nom-border);
+    }
+    .role-acc {
+      background: var(--case-acc-bg);
+      color: var(--case-acc-fg);
+      border-color: var(--case-acc-border);
+    }
+    .role-dat {
+      background: var(--case-dat-bg);
+      color: var(--case-dat-fg);
+      border-color: var(--case-dat-border);
+    }
+    .role-abl {
+      background: var(--case-abl-bg);
+      color: var(--case-abl-fg);
+      border-color: var(--case-abl-border);
+    }
+    .role-gen {
+      background: var(--case-gen-bg);
+      color: var(--case-gen-fg);
+      border-color: var(--case-gen-border);
+    }
+    .role-verb-ind {
+      background: var(--mood-ind-bg);
+      color: var(--mood-ind-fg);
+      border-color: var(--mood-ind-border);
+    }
+    .role-verb-subj {
+      background: var(--mood-subj-bg);
+      color: var(--mood-subj-fg);
+      border-color: var(--mood-subj-border);
+    }
+    .role-verb-imp {
+      background: var(--mood-imp-bg);
+      color: var(--mood-imp-fg);
+      border-color: var(--mood-imp-border);
+    }
+    .role-cond {
+      background: var(--cond-bg);
+      color: var(--cond-fg);
+      border-color: var(--cond-border);
+    }
+
+    /* Morphological Analyzer Stream */
+    .parsed-stream {
+      padding: 0.9rem 1.1rem;
+      max-height: 560px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .step-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 9px;
+      padding: 0.75rem 0.95rem;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .step-card.active-sim {
+      border: 2px solid var(--accent-gold);
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.25);
+    }
+
+    .step-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .step-tokens {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+      align-items: center;
+      margin-bottom: 0.55rem;
+    }
+
+    .token-chip {
+      display: inline-flex;
+      flex-direction: column;
+      padding: 0.22rem 0.52rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      line-height: 1.2;
+      cursor: help;
+    }
+
+    .token-chip .token-role {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      opacity: 0.88;
+      margin-top: 0.12rem;
+      letter-spacing: 0.03em;
+    }
+
+    .step-note {
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      background: var(--bg-card);
+      padding: 0.45rem 0.7rem;
+      border-left: 3px solid var(--accent-gold);
+      border-radius: 0 6px 6px 0;
+    }
+
+    .step-note.missing-note {
+      border-left-color: var(--mood-imp-fg);
+      color: var(--mood-imp-fg);
+      background: var(--mood-imp-bg);
+    }
+
+    .step-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.5rem;
+      font-size: 0.74rem;
+    }
+
+    .meta-tag {
+      background: var(--bg-tertiary);
+      color: var(--text-secondary);
+      padding: 0.14rem 0.5rem;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+    }
+
+    /* Accusative Chaining Pipeline */
+    .chaining-track {
+      padding: 0.9rem 1.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .chain-node {
+      background: var(--bg-secondary);
+      border: 1px solid var(--case-acc-border);
+      border-radius: 8px;
+      padding: 0.5rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      min-width: 145px;
+    }
+
+    .chain-node .chain-step {
+      font-size: 0.68rem;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+    }
+
+    .chain-node .chain-acc {
+      font-family: var(--font-serif);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--case-acc-fg);
+    }
+
+    .chain-node .chain-agent {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+    }
+
+    .chain-arrow {
+      color: var(--accent-gold);
+      font-size: 1.15rem;
+      font-weight: bold;
+      padding: 0 0.15rem;
+    }
+
+    /* Linter Audit List */
+    .linter-list {
+      padding: 0.85rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      max-height: 290px;
+      overflow-y: auto;
+    }
+
+    .lint-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+    }
+
+    .lint-item.pass {
+      border-left: 3px solid var(--mood-ind-fg);
+    }
+    .lint-item.warn {
+      border-left: 3px solid var(--case-abl-fg);
+    }
+    .lint-item.fail {
+      border-left: 3px solid var(--mood-imp-fg);
+    }
+
+    /* Execution Simulator & SVG Graph */
+    .simulator-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .svg-stage-container {
+      padding: 0.75rem;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: center;
+      overflow-x: auto;
+    }
+
+    svg#agent-graph {
+      width: 100%;
+      max-width: 780px;
+      height: 250px;
+    }
+
+    .sim-console {
+      padding: 0.85rem 1.1rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      max-height: 220px;
+      overflow-y: auto;
+      background: var(--bg-primary);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .sim-log-entry {
+      padding: 0.3rem 0.55rem;
+      border-radius: 4px;
+      background: var(--bg-secondary);
+      border-left: 3px solid var(--accent-gold);
+    }
+
+    /* Lexicon & Rare Punctuation Views */
+    .lexicon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.2rem;
+    }
+
+    table.codex-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    table.codex-table th,
+    table.codex-table td {
+      padding: 0.6rem 0.85rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    table.codex-table th {
+      background: var(--bg-secondary);
+      color: var(--accent-gold);
+      font-family: var(--font-serif);
+      font-weight: 700;
+    }
+
+    .punct-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1rem;
+      padding: 1.1rem;
+    }
+
+    .punct-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 0.9rem;
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .punct-card:hover {
+      border-color: var(--accent-gold);
+      transform: translateY(-2px);
+    }
+
+    .punct-glyph-circle {
+      width: 52px;
+      height: 52px;
+      min-width: 52px;
+      border-radius: 50%;
+      background: #06a7e2;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(6, 167, 226, 0.3);
+    }
+
+    .punct-info h4 {
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      margin-bottom: 0.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .punct-info .punct-origin {
+      font-size: 0.72rem;
+      color: var(--accent-gold);
+      font-family: var(--font-mono);
+      margin-bottom: 0.35rem;
+    }
+
+    .punct-info p {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.45rem;
+    }
+
+    .punct-info .codex-usage {
+      font-size: 0.75rem;
+      background: var(--bg-card);
+      padding: 0.3rem 0.55rem;
+      border-radius: 5px;
+      border-left: 2px solid var(--accent-gold);
+      color: var(--text-primary);
+    }
+
+    footer.roman-footer {
+      border-top: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+      padding: 0.75rem 1.5rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP HEADER -->
+  <header class="roman-header">
+    <div class="brand-group">
+      <div class="brand-crest" title="Classical Pronunciation: Hard C (K)">LCX</div>
+      <div class="brand-title">
+        <h1><span class="hedera">❦</span> LINGUA CODEX STUDIO &amp; AUDITORIUM</h1>
+        <div class="brand-subtitle">Classical Latin Multi-Agent Workflow IDE, Morphological Parser &amp; Human Audit Verifier</div>
+      </div>
+    </div>
+
+    <div class="header-controls">
+      <nav class="nav-tabs" role="tablist">
+        <button class="nav-tab active" onclick="switchTab('studio')" id="tab-btn-studio">
+          <span>📜</span> Tabula Scriptoria (IDE)
+        </button>
+        <button class="nav-tab" onclick="switchTab('tooling')" id="tab-btn-tooling">
+          <span>⚙️</span> Flector &amp; Interpres (4 Tools)
+        </button>
+        <button class="nav-tab" onclick="switchTab('lexicon')" id="tab-btn-lexicon">
+          <span>🏛️</span> Lexicon &amp; Vulgata
+        </button>
+        <button class="nav-tab" onclick="switchTab('punctuation')" id="tab-btn-punctuation">
+          <span>‽</span> Nota Rara (16 Punctuation Marks)
+        </button>
+      </nav>
+      <button class="btn" onclick="toggleTheme()" id="theme-toggle-btn" title="Switch between Dark Codex and Roman Parchment">
+        <span>🕯️</span> <span id="theme-label">Parchment Mode</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="workspace">
+    <!-- TAB 1: STUDIO IDE -->
+    <section id="view-studio" class="tab-view active">
+      <div class="preset-toolbar">
+        <div class="preset-buttons">
+          <span class="preset-label">Exempla (Presets):</span>
+          <button class="preset-btn active" id="preset-cursus" onclick="loadPreset('cursus-operis')">
+            cursus-operis.lcx (5-Agent Build)
+          </button>
+          <button class="preset-btn" id="preset-research" onclick="loadPreset('research-chain')">
+            research-chain.md
+          </button>
+          <button class="preset-btn" id="preset-delegation" onclick="loadPreset('delegation')">
+            delegation.md
+          </button>
+          <button class="preset-btn" id="preset-retry" onclick="loadPreset('conditional-retry')">
+            conditional-retry.md
+          </button>
+        </div>
+
+        <div class="audit-summary-pills" id="audit-summary-bar">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <div class="studio-grid">
+        <!-- LEFT COLUMN: Editor + Accusative Chain + Linter -->
+        <div>
+          <!-- Live Editor Card -->
+          <div class="panel-card">
+            <div class="panel-header">
+              <div class="panel-title">
+                <span>✍️</span> Codex Editor <span class="latin-tag" id="active-file-tag">cursus-operis.lcx</span>
+              </div>
+              <div style="display:flex; gap:0.4rem;">
+                <button class="btn" onclick="insertTemplateStep()" title="Append a sample Latin + NOTE pair">+ Add Step</button>
+                <button class="btn" onclick="downloadLcxFile()" title="Download current workflow as .lcx">⬇ Export .lcx</button>
+              </div>
+            </div>
+            <div class="editor-container">
+              <div class="line-numbers" id="line-numbers">1</div>
+              <textarea id="lcx-editor" spellcheck="false" aria-label="Lingua Codex Workflow Editor"></textarea>
+            </div>
+          </div>
+
+          <!-- Automatic Accusative Chaining Visualizer -->
+          <div class="panel-card">
+            <div class="panel-header">
+              <div class="panel-title">
+                <span>🔗</span> Catena Accusativa (Automatic Accusative Chaining)
+              </div>
+              <span style="font-size:0.75rem; color:var(--text-muted);">No variable names — output object flows forward automatically</span>
+            </div>
+            <div class="chaining-track" id="chaining-track">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Human Audit & Style Linter -->
+          <div class="panel-card">
+            <div class="panel-header">
+              <div class="panel-title">
+                <span>⚖️</span> Censura &amp; Human Audit Linter
+              </div>
+              <span class="latin-tag">AGENTS.md + lingua-codex-style.md</span>
+            </div>
+            <div class="linter-list" id="linter-list">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: Simulator Graph + Morphological Stream -->
+        <div>
+          <!-- Multi-Agent Simulator & SVG Workflow Graph -->
+          <div class="panel-card">
+            <div class="panel-header">
+              <div class="panel-title">
+                <span>⚙️</span> Theatrum Agentium (Multi-Agent Execution Simulator)
+              </div>
+              <div class="simulator-toolbar">
+                <button class="btn btn-gold" onclick="startSimulation()" id="btn-sim-play">▶ Incipe (Run)</button>
+                <button class="btn" onclick="stepSimulation()">⏭ Gradus (Step)</button>
+                <button class="btn" onclick="toggleFailureSimulation()" id="btn-sim-fail" title="Test Si ... subjunctive failure & retry paths">
+                  ⚡ Simulare Defectum: OFF
+                </button>
+                <button class="btn" onclick="resetSimulation()">↺ Redde (Reset)</button>
+              </div>
+            </div>
+
+            <div class="svg-stage-container">
+              <svg id="agent-graph" viewBox="0 0 760 240" xmlns="http://www.w3.org/2000/svg">
+                <!-- Dynamic SVG rendered by JS -->
+              </svg>
+            </div>
+
+            <div class="sim-console" id="sim-console">
+              <div class="sim-log-entry">❦ Paratus. Click "Incipe (Run)" or "Gradus (Step)" to execute the workflow across agents.</div>
+            </div>
+          </div>
+
+          <!-- Morphological Case & Mood Analyzer -->
+          <div class="panel-card">
+            <div class="panel-header">
+              <div class="panel-title">
+                <span>🔍</span> Analysis Morphologica (Case Roles &amp; Verb Moods)
+              </div>
+              <span style="font-size:0.74rem; color:var(--text-muted);">Free word order — endings carry the structure</span>
+            </div>
+            <div class="case-legend">
+              <span class="legend-badge role-nom">Nominative: Acting Agent</span>
+              <span class="legend-badge role-dat">Dative: Recipient</span>
+              <span class="legend-badge role-abl">Ablative (per): Tool/Method</span>
+              <span class="legend-badge role-acc">Accusative: Data/Task</span>
+              <span class="legend-badge role-gen">Genitive: Ownership/Scope</span>
+              <span class="legend-badge role-verb-subj">Subjunctive: Plan/Request/If</span>
+              <span class="legend-badge role-verb-ind">Indicative: Completed Log</span>
+              <span class="legend-badge role-verb-imp">Imperative: Direct Command</span>
+            </div>
+            <div class="parsed-stream" id="parsed-stream">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 1.5: FLECTOR, LINTOR, INTERPRES & VULGATE TOOLCHAIN -->
+    <section id="view-tooling" class="tab-view">
+      <div class="lexicon-grid">
+        <!-- FLECTOR PANEL -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <div class="panel-title"><span>🔤</span> 1. Flector (5-Declension &amp; 4-Conjugation Engine)</div>
+            <span class="latin-tag">lingua_codex/flector.py</span>
+          </div>
+          <div style="padding: 1rem;">
+            <div style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-bottom:0.85rem;">
+              <select id="flector-lemma" class="btn" onchange="runFlectorUI()">
+                <optgroup label="Nouns (Declensions 1–5)">
+                  <option value="liber|noun">liber (2nd Decl. M — File/Module)</option>
+                  <option value="verbum|noun">verbum (2nd Decl. N — String/Token)</option>
+                  <option value="numerus|noun">numerus (2nd Decl. M — Number)</option>
+                  <option value="servus|noun">servus (2nd Decl. M — Worker/Subagent)</option>
+                  <option value="arca|noun">arca (1st Decl. F — Container/Object)</option>
+                  <option value="via|noun">via (1st Decl. F — Path/Route)</option>
+                  <option value="lex|noun">lex (3rd Decl. F — Rule/Schema)</option>
+                  <option value="nomen|noun">nomen (3rd Decl. N — Identifier)</option>
+                  <option value="cursus|noun">cursus (4th Decl. M — Workflow)</option>
+                  <option value="res|noun">res (5th Decl. F — Task/State)</option>
+                </optgroup>
+                <optgroup label="Verbs (Conjugations 1–4 &amp; Irregular)">
+                  <option value="scribere|verb">scribere (3rd Conj. — Write)</option>
+                  <option value="legere|verb">legere (3rd Conj. — Read)</option>
+                  <option value="mittere|verb">mittere (3rd Conj. — Send/Launch Agent)</option>
+                  <option value="creare|verb">creare (1st Conj. — Create/Construct)</option>
+                  <option value="vocare|verb">vocare (1st Conj. — Call/Name)</option>
+                  <option value="servare|verb">servare (1st Conj. — Store State)</option>
+                  <option value="numerare|verb">numerare (1st Conj. — Count/Iterate)</option>
+                  <option value="iudicare|verb">iudicare (1st Conj. — Evaluate)</option>
+                  <option value="videre|verb">videre (2nd Conj. — Inspect/Read)</option>
+                  <option value="delere|verb">delere (2nd Conj. — Delete)</option>
+                  <option value="accipere|verb">accipere (3rd-io Conj. — Receive Input)</option>
+                  <option value="venire|verb">venire (4th Conj. — Trigger/Begin)</option>
+                  <option value="esse|verb">esse (Irregular — Be/Verify)</option>
+                  <option value="redire|verb">redire (Irregular — Return)</option>
+                </optgroup>
+              </select>
+              <select id="flector-role" class="btn" onchange="runFlectorUI()">
+                <option value="accusative|singular">Noun: Accusative Singular (Direct Object)</option>
+                <option value="accusative|plural">Noun: Accusative Plural (Direct Objects)</option>
+                <option value="nominative|singular">Noun: Nominative Singular (Actor/Subject)</option>
+                <option value="dative|singular">Noun: Dative Singular (Recipient)</option>
+                <option value="ablative|singular">Noun: Ablative Singular (Means/Instrument)</option>
+                <option value="genitive|singular">Noun: Genitive Singular (Scope/Owner)</option>
+                <option value="imperative|singular">Verb: Imperative Singular (Direct Command)</option>
+                <option value="indicative|singular">Verb: Present Indicative 3sg (Completed Log)</option>
+                <option value="subjunctive|singular">Verb: Present Subjunctive 3sg (Condition/Delegation)</option>
+                <option value="perfect|singular">Verb: Perfect Indicative 3sg (Past Result)</option>
+              </select>
+            </div>
+            <div id="flector-output" style="background:var(--bg-secondary); border:1px solid var(--border-color); border-radius:8px; padding:0.9rem; font-family:var(--font-mono); font-size:0.84rem;">
+              Select a lemma and grammatical role above to inflect.
+            </div>
+          </div>
+        </div>
+
+        <!-- INTERPRES PANEL -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <div class="panel-title"><span>🔄</span> 2. Interpres (Bidirectional Lingua Codex &harr; Python Translator)</div>
+            <span class="latin-tag">lingua_codex/interpres.py</span>
+          </div>
+          <div style="padding: 1rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.6rem;">
+              <span style="font-size:0.8rem; color:var(--text-secondary);">Translates active editor workflow to Python &amp; verifies round-trip equivalence:</span>
+              <button class="btn btn-gold" onclick="runInterpresUI()">⇄ Translate Active Workflow to Python</button>
+            </div>
+            <pre id="interpres-output" style="background:var(--bg-secondary); border:1px solid var(--border-color); border-radius:8px; padding:0.9rem; font-family:var(--font-mono); font-size:0.78rem; max-height:260px; overflow:auto; white-space:pre-wrap;">Click "Translate Active Workflow to Python" to inspect the Python equivalence and round-trip report.</pre>
+          </div>
+        </div>
+
+        <!-- VULGATE VERBS & FORMULAS REFERENCE -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <div class="panel-title"><span>📖</span> 3. Vulgata Programming Verbs &amp; Syntax Formulas</div>
+            <span class="latin-tag">lingua_codex/vulgate.py</span>
+          </div>
+          <table class="codex-table">
+            <thead>
+              <tr>
+                <th>Imperative / Infinitive</th>
+                <th>Programming Concept</th>
+                <th>Vulgate Formula / Archetype</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>Fac / Creare</code></td><td>Construct value or object</td><td><em>In principio creavit... Fiat lux.</em></td></tr>
+              <tr><td><code>Dic / Dicere</code></td><td>Output or declare</td><td><em>Et dixit...</em> (opens statements)</td></tr>
+              <tr><td><code>Voca / Vocare</code></td><td>Call function or bind name</td><td><em>Vocavit nomen...</em></td></tr>
+              <tr><td><code>Da / Dare</code> &amp; <code>Accipe</code></td><td>Return/assign &amp; receive input</td><td><em>Da mihi... Accipe librum.</em></td></tr>
+              <tr><td><code>Mitte / Mittere</code></td><td>Send message or launch subagent</td><td><em>Mitte servum / Exploratori mittat.</em></td></tr>
+              <tr><td><code>Congrega</code> &amp; <code>Divide</code></td><td>Collect into list &amp; split collection</td><td><em>Congregentur... Divisit lucem.</em></td></tr>
+              <tr><td><code>Numera</code> &amp; <code>Serva</code></td><td>Iterate/count &amp; save state</td><td><em>Et factum est vespere et mane, dies unus.</em></td></tr>
+              <tr><td><code>Scribe</code>, <code>Lege</code>, <code>Vide</code>, <code>Dele</code></td><td>File write, read, inspect, delete</td><td><em>Et vidit quod esset bonum.</em> (Probator assert)</td></tr>
+              <tr><td><code>Iudica</code> &amp; <code>Si... tunc... sin autem</code></td><td>Evaluate condition (if / then / else)</td><td><em>Hoc facto... Amen.</em> (Sequencing &amp; Commit)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- PROBATOR SUITE OVERVIEW -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <div class="panel-title"><span>✅</span> 4. Probator Feature Example Library (7 Feature Folders)</div>
+            <span class="latin-tag">examples/01..07 &bull; probator_runner.py</span>
+          </div>
+          <table class="codex-table">
+            <thead>
+              <tr>
+                <th>Folder</th>
+                <th>Language Feature Covered</th>
+                <th>Key Vulgate &amp; Core Tokens</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>01_variables/</code></td><td>Variables, Types &amp; State</td><td><code>In principio</code>, <code>Crea</code>, <code>Serva</code>, <code>Nomen</code>, <code>Verbum</code>, <code>Numerus</code>, <code>Amen</code></td></tr>
+              <tr><td><code>02_conditionals/</code></td><td>Branching &amp; Evaluation</td><td><code>Iudica</code>, <code>Si... tunc... sin autem...</code>, <code>Veritas</code>, <code>Falsum</code></td></tr>
+              <tr><td><code>03_loops/</code></td><td>Bounded Iteration &amp; Day Counters</td><td><code>Numera</code>, <code>Et factum est vespere et mane, dies unus</code></td></tr>
+              <tr><td><code>04_functions/</code></td><td>Declarations, Calls &amp; Returns</td><td><code>Voca</code>, <code>Accipe</code>, <code>Da</code>, <code>Redi</code></td></tr>
+              <tr><td><code>05_subagents/</code></td><td>Multi-Agent Dispatch &amp; Acknowledgment</td><td><code>Mitte</code>, <code>Servus</code>, <code>Fiat... Et factum est</code>, <code>quod esset bonum</code></td></tr>
+              <tr><td><code>06_file_io/</code></td><td>File Reading, Writing &amp; Sequencing</td><td><code>Liber</code>, <code>Lege</code>, <code>Scribe</code>, <code>Vide</code>, <code>Dele</code>, <code>Hoc facto</code></td></tr>
+              <tr><td><code>07_broken_lintor/</code></td><td>Negative Tests for Lintor + Flector Fixes</td><td><code>wrong_mood.lcx</code>, <code>wrong_case.lcx</code>, <code>unclosed_block.lcx</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LEXICON & GRAMMATICA -->
+    <section id="view-lexicon" class="tab-view">
+      <div class="lexicon-grid">
+        <div class="panel-card">
+          <div class="panel-header">
+            <div class="panel-title"><span>👤</span> Agentes (Agent Nouns &amp; Case Declensions)</div>
+            <span class="latin-tag">Nominative / Dative / Genitive</span>
+          </div>
+          <table class="codex-table">
+            <thead>
+              <tr>
+                <th>Nominative (Actor)</th>
+                <th>Dative (Recipient)</th>
+                <th>Genitive (Scope)</th>
+                <th>Role in System</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="legend-badge role-nom">Magister</span></td>
+                <td><span class="legend-badge role-dat">Magistro</span></td>
+                <td><span class="legend-badge role-gen">Magistri / suam</span></td>
+                <td>Supervisor &amp; Orchestrator Agent</td>
+              </tr>
+              <tr>
+                <td><span class="legend-badge role-nom">Explorator</span></td>
+                <td><span class="legend-badge role-dat">Exploratori</span></td>
+                <td><span class="legend-badge role-gen">Exploratoris</span></td>
+                <td>Researcher &amp; Lexicon Discovery Agent</td>
+              </tr>
+              <tr>
+                <td><span class="legend-badge role-nom">Faber</span></td>
+                <td><span class="legend-badge role-dat">Fabro</span></td>
+                <td><span class="legend-badge role-gen">Fabri</span></td>
+                <td>Builder &amp; Compiler Engine Agent</td>
+              </tr>
+              <tr>
+                <td><span class="legend-badge role-nom">Scriba</span></td>
+                <td><span class="legend-badge role-dat">Scribae</span></td>
+                <td><span class="legend-badge role-gen">Scribae</span></td>
+                <td>Writer, Studio Interface &amp; Docs Agent</td>
+              </tr>
+              <tr>
+                <td><span class="legend-badge role-nom">Probator</span></td>
+                <td><span class="legend-badge role-dat">Probatori</span></td>
+                <td><span class="legend-badge role-gen">Probatoris</span></td>
+                <td>Tester &amp; Verification Suite Agent</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-header">
+            <div class="panel-title"><span>🛠️</span> Instrumenta (Tools &amp; Methods with <code>per</code>)</div>
+            <span class="latin-tag">Ablative / per + Accusative</span>
+          </div>
+          <table class="codex-table">
+            <thead>
+              <tr>
+                <th>Expression</th>
+                <th>Status</th>
+                <th>Meaning &amp; Capability</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="legend-badge role-abl">per Interrete</span></td>
+                <td>Starter</td>
+                <td>Using the web search / fetch tool</td>
+              </tr>
+              <tr>
+                <td><span class="legend-badge role-abl">per Synthesin</span></td>
+                <td>Starter (Greek Acc.)</td>
+                <td>Using the summarizer / synthesis tool</td>
+              </tr>
+              <tr>
+                <td><span class="legend-badge role-abl">per Memoriam suam</span></td>
+                <td>Starter + Genitive</td>
+                <td>Using the agent's own memory store</td>
+              </tr>
+              <tr>
+                <td><span class="legend-badge role-abl">per Codicem</span></td>
+                <td>Coined (from <em>codex</em>)</td>
+                <td>Using the code-writing / file tool</td>
+              </tr>
+              <tr>
+                <td><span class="legend-badge role-abl">per Pythonem</span></td>
+                <td>Coined (from <em>Python</em>)</td>
+                <td>Using the Python runtime &amp; compiler tool</td>
+              </tr>
+              <tr>
+                <td><span class="legend-badge role-abl">per Interfaciem</span></td>
+                <td>Coined (<em>inter + facies</em>)</td>
+                <td>Using the UI / Web Studio interface tool</td>
+              </tr>
+              <tr>
+                <td><span class="legend-badge role-abl">per Probationem</span></td>
+                <td>Extended Classical</td>
+                <td>Using the automated test verification tool</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-header">
+            <div class="panel-title"><span>⚡</span> Verba (Verbs Across Moods)</div>
+            <span class="latin-tag">Indicative / Subjunctive / Imperative</span>
+          </div>
+          <table class="codex-table">
+            <thead>
+              <tr>
+                <th>Indicative (Log)</th>
+                <th>Subjunctive (Plan/If)</th>
+                <th>Imperative (Command)</th>
+                <th>English Meaning</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="legend-badge role-verb-ind">colligit</span></td>
+                <td><span class="legend-badge role-verb-subj">colligat</span></td>
+                <td><span class="legend-badge role-verb-imp">collige</span></td>
+                <td>gathers / collects</td>
+              </tr>
+              <tr>
+                <td><span class="legend-badge role-verb-ind">redigit</span></td>
+                <td><span class="legend-badge role-verb-subj">redigat</span></td>
+                <td><span class="legend-badge role-verb-imp">redige</span></td>
+                <td>condenses / reduces into</td>
+              </tr>
+              <tr>
+                <td><span class="legend-badge role-verb-ind">tradit</span></td>
+                <td><span class="legend-badge role-verb-subj">tradat</span></td>
+                <td><span class="legend-badge role-verb-imp">trade</span></td>
+                <td>hands over / delivers</td>
+              </tr>
+              <tr>
+                <td><span class="legend-badge role-verb-ind">reddit</span></td>
+                <td><span class="legend-badge role-verb-subj">reddat</span></td>
+                <td><span class="legend-badge role-verb-imp">redde</span></td>
+                <td>returns / gives back</td>
+              </tr>
+              <tr>
+                <td><span class="legend-badge role-verb-ind">probat</span></td>
+                <td><span class="legend-badge role-verb-subj">probet</span></td>
+                <td><span class="legend-badge role-verb-imp">proba</span></td>
+                <td>approves / validates</td>
+              </tr>
+              <tr>
+                <td><span class="legend-badge role-verb-ind">quaerit</span></td>
+                <td><span class="legend-badge role-verb-subj">quaerat</span></td>
+                <td><span class="legend-badge role-verb-imp">quaere</span></td>
+                <td>seeks / fetches</td>
+              </tr>
+              <tr>
+                <td><span class="legend-badge role-verb-ind">invenit</span></td>
+                <td><span class="legend-badge role-verb-subj">inveniat</span></td>
+                <td><span class="legend-badge role-verb-imp">inveni</span></td>
+                <td>finds / discovers</td>
+              </tr>
+              <tr>
+                <td><span class="legend-badge role-verb-ind">convertit</span></td>
+                <td><span class="legend-badge role-verb-subj">convertat</span></td>
+                <td><span class="legend-badge role-verb-imp">converte</span></td>
+                <td>converts / transforms</td>
+              </tr>
+              <tr>
+                <td><span class="legend-badge role-verb-ind">vestit</span></td>
+                <td><span class="legend-badge role-verb-subj">vestiat</span></td>
+                <td><span class="legend-badge role-verb-imp">vesti</span></td>
+                <td>wraps / clothes in an interface</td>
+              </tr>
+              <tr>
+                <td><span class="legend-badge role-verb-ind">verificat</span></td>
+                <td><span class="legend-badge role-verb-subj">verificet</span></td>
+                <td><span class="legend-badge role-verb-imp">verifica</span></td>
+                <td>verifies (coined: <em>verus + facere</em>)</td>
+              </tr>
+              <tr>
+                <td><span class="legend-badge role-verb-ind">nuntiat</span></td>
+                <td><span class="legend-badge role-verb-subj">nuntiet</span></td>
+                <td><span class="legend-badge role-verb-imp">nuntia</span></td>
+                <td>reports / announces</td>
+              </tr>
+              <tr>
+                <td><span class="legend-badge role-verb-ind">conatur</span></td>
+                <td><span class="legend-badge role-verb-subj">conetur</span></td>
+                <td><span class="legend-badge role-verb-imp">conare</span></td>
+                <td>tries / attempts (deponent)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-header">
+            <div class="panel-title"><span>📦</span> Data &amp; Objecta (Accusative Objects)</div>
+            <span class="latin-tag">Automatic Chaining Targets</span>
+          </div>
+          <table class="codex-table">
+            <thead>
+              <tr>
+                <th>Accusative Form</th>
+                <th>Nominative</th>
+                <th>Meaning in Workflows</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="legend-badge role-acc">fontes</span></td>
+                <td>fons / fontes</td>
+                <td>sources, raw documents, grammar rules</td>
+              </tr>
+              <tr>
+                <td><span class="legend-badge role-acc">summam</span></td>
+                <td>summa</td>
+                <td>condensed summary</td>
+              </tr>
+              <tr>
+                <td><span class="legend-badge role-acc">themata</span></td>
+                <td>thema</td>
+                <td>topics or themes</td>
+              </tr>
+              <tr>
+                <td><span class="legend-badge role-acc">datum</span></td>
+                <td>datum</td>
+                <td>single fetched data point</td>
+              </tr>
+              <tr>
+                <td><span class="legend-badge role-acc">lexicon</span></td>
+                <td>lexicon</td>
+                <td>vocabulary &amp; morphological dictionary module</td>
+              </tr>
+              <tr>
+                <td><span class="legend-badge role-acc">machinam</span></td>
+                <td>machina</td>
+                <td>parser, linter, and execution engine</td>
+              </tr>
+              <tr>
+                <td><span class="legend-badge role-acc">tabulam</span></td>
+                <td>tabula</td>
+                <td>interactive visual studio &amp; documentation</td>
+              </tr>
+              <tr>
+                <td><span class="legend-badge role-acc">probationem</span></td>
+                <td>probatio</td>
+                <td>test suite &amp; verification report</td>
+              </tr>
+              <tr>
+                <td><span class="legend-badge role-acc">errorem</span></td>
+                <td>error</td>
+                <td>failure report sent to supervisor</td>
+              </tr>
+              <tr>
+                <td><span class="legend-badge role-acc">opus</span></td>
+                <td>opus</td>
+                <td>the complete multi-agent work / program</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: NOTA RARA (16 RARELY USED PUNCTUATION MARKS FROM pgr7p7aelb531.webp) -->
+    <section id="view-punctuation" class="tab-view">
+      <div class="panel-card">
+        <div class="panel-header">
+          <div class="panel-title">
+            <span>❦</span> Nota Rara: 16 Historical Punctuation Marks in Lingua Codex
+          </div>
+          <span style="font-size:0.78rem; color:var(--text-secondary);">
+            Inspired by <code>pgr7p7aelb531.webp</code> — Click any mark to insert it into the active Lingua Codex NOTE or line
+          </span>
+        </div>
+        <div class="punct-grid" id="punct-grid">
+          <!-- Populated dynamically with all 16 marks from pgr7p7aelb531.webp -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="roman-footer">
+    <div>
+      <strong>❦ Lingua Codex Multi-Agent System</strong> — Classical Pronunciation (Hard C: <em>Kodicem, Kollipit, Skriba</em>)
+    </div>
+    <div>
+      Orchestrated by <code>Magister</code> &bull; Built by <code>Explorator</code>, <code>Faber</code>, <code>Scriba</code> &amp; <code>Probator</code>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. WORKFLOW PRESETS (Exact project workflows)
+    // =========================================================================
+    const PRESETS = {
+      "cursus-operis": {
+        filename: "cursus-operis.lcx",
+        content: `Magister Exploratori, per Memoriam suam, fontes colligat.
+NOTE: The supervisor asks the researcher to gather the grammar and workspace sources, using the supervisor's memory. Subjunctive means a delegated request.
+
+Explorator, per Codicem, fontes in lexicon redigat.
+NOTE: The researcher should condense the sources into a Python lexicon module, using the code tool (Codicem is coined from codex for the code-writing tool).
+
+Si res non succedat, Explorator iterum conetur, bis ad summum.
+NOTE: If the task fails, the researcher should try again, at most twice.
+
+Si bis non successerit, Explorator errorem Magistro nuntiet.
+NOTE: If both attempts fail, the researcher should report the error to the supervisor.
+
+Explorator lexicon Magistro tradit.
+NOTE: The researcher hands the completed lexicon over to the supervisor.
+
+Magister Fabro, per Pythonem, lexicon in machinam convertat.
+NOTE: The supervisor asks the builder (Faber) to convert the chained lexicon into a parser, linter, and compiler engine (machinam), using Python (Pythonem is coined for the Python runtime tool).
+
+Si machina deficiat, Faber errorem Magistro nuntiet.
+NOTE: If the engine build fails, the builder should report the error to the supervisor.
+
+Faber machinam Magistro reddit.
+NOTE: The builder returns the completed engine and CLI to the supervisor.
+
+Magister Scribae, per Interfaciem, machinam in tabulam vestiat.
+NOTE: The supervisor asks the writer to wrap the engine into an interactive visual studio playground (tabulam) and documentation, using the interface tool (Interfaciem is coined from inter + facies for the UI tool).
+
+Scriba tabulam Magistro tradit.
+NOTE: The writer hands the interactive studio and documentation to the supervisor.
+
+Magister Probatori, per Probationem, tabulam verificet.
+NOTE: The supervisor asks the tester (Probator) to verify the full system, using the test runner tool (Probationem is used for the testing tool; verificet is coined from verus + facere in the subjunctive).
+
+Si probatio cadat, Probator errorem Magistro nuntiet.
+NOTE: If any test fails, the tester should report the error to the supervisor.
+
+Probator probationem Magistro reddit.
+NOTE: The tester returns the verification report to the supervisor.
+
+Magister opus probat.
+NOTE: The supervisor approves the completed program. Indicative means complete, so log it.`
+      },
+      "research-chain": {
+        filename: "research-chain.md",
+        content: `Explorator, per Interrete, fontes colligit.
+NOTE: The researcher gathers sources, using the web tool.
+
+Explorator, per Synthesin, fontes in summam redigit.
+NOTE: The researcher condenses the sources into a summary, using the summarizer tool.
+
+Explorator summam Magistro tradit.
+NOTE: The researcher hands the summary to the supervisor.`
+      },
+      "delegation": {
+        filename: "delegation.md",
+        content: `Magister Scribae, per Memoriam suam, themata inveniat.
+NOTE: The supervisor asks the writer to find topics, using the supervisor's own memory. Subjunctive means a delegated request.
+
+Scriba themata Magistro reddit.
+NOTE: The writer returns the topics to the supervisor.
+
+Magister themata probat.
+NOTE: The supervisor approves the topics. Indicative means complete, so log it.`
+      },
+      "conditional-retry": {
+        filename: "conditional-retry.md",
+        content: `Explorator, per Interrete, datum quaerit.
+NOTE: The researcher tries to fetch a data point, using the web tool.
+
+Si res non succedat, iterum conetur, ter ad summum.
+NOTE: If the fetch fails, try again, at most three times.
+
+Si ter non successerit, Explorator errorem Magistro nuntiet.
+NOTE: If all three attempts fail, the researcher reports the error to the supervisor.`
+      }
+    };
+
+    // =========================================================================
+    // 2. MORPHOLOGICAL LEXICON & CASE/MOOD RULES
+    // =========================================================================
+    const KNOWN_TOKENS = {
+      // Agents (Nominative)
+      "magister": { role: "nom", label: "NOM: Agent", desc: "Supervisor agent (Acting Subject)" },
+      "explorator": { role: "nom", label: "NOM: Agent", desc: "Researcher agent (Acting Subject)" },
+      "faber": { role: "nom", label: "NOM: Agent", desc: "Builder/Engineer agent (Acting Subject)" },
+      "scriba": { role: "nom", label: "NOM: Agent", desc: "Writer/Interface agent (Acting Subject)" },
+      "probator": { role: "nom", label: "NOM: Agent", desc: "Tester/Verifier agent (Acting Subject)" },
+      "res": { role: "nom", label: "NOM: Subject", desc: "The task / operation (Subject of condition)" },
+      "machina": { role: "nom", label: "NOM: Subject", desc: "The engine (Subject of condition)" },
+      "probatio": { role: "nom", label: "NOM: Subject", desc: "The test suite (Subject of condition)" },
+
+      // Recipients (Dative)
+      "magistro": { role: "dat", label: "DAT: Recipient", desc: "To the Supervisor agent" },
+      "exploratori": { role: "dat", label: "DAT: Recipient", desc: "To the Researcher agent" },
+      "fabro": { role: "dat", label: "DAT: Recipient", desc: "To the Builder agent" },
+      "scribae": { role: "dat", label: "DAT: Recipient", desc: "To the Writer agent" },
+      "probatori": { role: "dat", label: "DAT: Recipient", desc: "To the Tester agent" },
+
+      // Ownership / Scope (Genitive / Possessive)
+      "suam": { role: "gen", label: "GEN/POSS: Scope", desc: "Own memory / permission scope" },
+      "magistri": { role: "gen", label: "GEN: Scope", desc: "Belonging to Magister" },
+      "exploratoris": { role: "gen", label: "GEN: Scope", desc: "Belonging to Explorator" },
+
+      // Tools (Used with per)
+      "interrete": { role: "abl", label: "ABL: Tool", desc: "The Web tool (with per)" },
+      "synthesin": { role: "abl", label: "ABL: Tool", desc: "The Summarizer tool (with per)" },
+      "memoriam": { role: "abl", label: "ABL: Tool", desc: "The Memory store (with per)" },
+      "codicem": { role: "abl", label: "ABL: Tool (Coined)", desc: "The Code-writing tool (coined from codex)", coined: true },
+      "pythonem": { role: "abl", label: "ABL: Tool (Coined)", desc: "The Python runtime tool (coined)", coined: true },
+      "interfaciem": { role: "abl", label: "ABL: Tool (Coined)", desc: "The UI Interface tool (coined from inter+facies)", coined: true },
+      "probationem": { role: "abl", label: "ABL: Tool", desc: "The Testing/Verification tool (with per)" },
+
+      // Data / Objects (Accusative)
+      "fontes": { role: "acc", label: "ACC: Data", desc: "Sources / raw files acted on" },
+      "summam": { role: "acc", label: "ACC: Data", desc: "Condensed summary" },
+      "themata": { role: "acc", label: "ACC: Data", desc: "Topics / themes" },
+      "errorem": { role: "acc", label: "ACC: Error", desc: "Error object reported to supervisor" },
+      "datum": { role: "acc", label: "ACC: Data", desc: "Single data point" },
+      "lexicon": { role: "acc", label: "ACC: Data", desc: "Lexicon module" },
+      "machinam": { role: "acc", label: "ACC: Data", desc: "Compiler & parser engine" },
+      "tabulam": { role: "acc", label: "ACC: Data", desc: "Interactive studio & documentation" },
+      "opus": { role: "acc", label: "ACC: Data", desc: "Complete program / work" },
+
+      // Verbs - Indicative (Completed Action -> Log)
+      "colligit": { role: "verb-ind", label: "VERB: Indicative", desc: "gathers (Completed action, to be logged)" },
+      "redigit": { role: "verb-ind", label: "VERB: Indicative", desc: "condenses/reduces (Completed action)" },
+      "tradit": { role: "verb-ind", label: "VERB: Indicative", desc: "hands over (Completed action)" },
+      "reddit": { role: "verb-ind", label: "VERB: Indicative", desc: "returns (Completed action)" },
+      "probat": { role: "verb-ind", label: "VERB: Indicative", desc: "approves (Completed action)" },
+      "quaerit": { role: "verb-ind", label: "VERB: Indicative", desc: "seeks/fetches (Completed action)" },
+      "convertit": { role: "verb-ind", label: "VERB: Indicative", desc: "converts (Completed action)" },
+      "vestit": { role: "verb-ind", label: "VERB: Indicative", desc: "wraps/clothes (Completed action)" },
+      "verificat": { role: "verb-ind", label: "VERB: Indicative", desc: "verifies (Completed action)", coined: true },
+
+      // Verbs - Subjunctive (Delegated Request / Conditional / Plan)
+      "colligat": { role: "verb-subj", label: "VERB: Subjunctive", desc: "should gather (Delegated request / plan)" },
+      "redigat": { role: "verb-subj", label: "VERB: Subjunctive", desc: "should condense (Delegated request / plan)" },
+      "tradat": { role: "verb-subj", label: "VERB: Subjunctive", desc: "should hand over (Delegated request)" },
+      "reddat": { role: "verb-subj", label: "VERB: Subjunctive", desc: "should return (Delegated request)" },
+      "probet": { role: "verb-subj", label: "VERB: Subjunctive", desc: "should approve (Delegated request)" },
+      "inveniat": { role: "verb-subj", label: "VERB: Subjunctive", desc: "should find (Delegated request)" },
+      "nuntiet": { role: "verb-subj", label: "VERB: Subjunctive", desc: "should report (Error reporting in subjunctive)" },
+      "conetur": { role: "verb-subj", label: "VERB: Subjunctive", desc: "should try (Retry action in subjunctive)" },
+      "succedat": { role: "verb-subj", label: "VERB: Subjunctive", desc: "succeeds (Subjunctive condition)" },
+      "successerit": { role: "verb-subj", label: "VERB: Perf. Subj.", desc: "has succeeded (Perfect subjunctive condition)" },
+      "convertat": { role: "verb-subj", label: "VERB: Subjunctive", desc: "should convert (Delegated request)" },
+      "deficiat": { role: "verb-subj", label: "VERB: Subjunctive", desc: "fails (Subjunctive condition)" },
+      "vestiat": { role: "verb-subj", label: "VERB: Subjunctive", desc: "should wrap/clothe (Delegated request)" },
+      "verificet": { role: "verb-subj", label: "VERB: Subj. (Coined)", desc: "should verify (Coined from verus + facere)", coined: true },
+      "cadat": { role: "verb-subj", label: "VERB: Subjunctive", desc: "falls/fails (Subjunctive condition)" },
+      "scribat": { role: "verb-subj", label: "VERB: Subjunctive", desc: "should write (Delegated request)" },
+
+      // Verbs - Imperative (Direct Command)
+      "collige": { role: "verb-imp", label: "VERB: Imperative", desc: "Gather! (Direct command)" },
+      "redige": { role: "verb-imp", label: "VERB: Imperative", desc: "Condense! (Direct command)" },
+      "trade": { role: "verb-imp", label: "VERB: Imperative", desc: "Hand over! (Direct command)" },
+      "redde": { role: "verb-imp", label: "VERB: Imperative", desc: "Return! (Direct command)" },
+      "proba": { role: "verb-imp", label: "VERB: Imperative", desc: "Approve! (Direct command)" },
+
+      // Particles & Conditionals & Vulgate Tokens
+      "si": { role: "cond", label: "COND: If", desc: "Introduces a subjunctive conditional/failure path" },
+      "tunc": { role: "cond", label: "COND: Then", desc: "Vulgate conditional consequent (Si... tunc...)" },
+      "sin": { role: "cond", label: "COND: Else", desc: "Vulgate alternative branch (sin autem)" },
+      "autem": { role: "cond", label: "COND: Else", desc: "Vulgate alternative marker (sin autem)" },
+      "principio": { role: "abl", label: "ABL: Entry", desc: "In principio — Vulgate program entry point" },
+      "hoc": { role: "abl", label: "ABL: Abs.", desc: "Hoc facto — Ablative absolute sequencing" },
+      "facto": { role: "abl", label: "ABL: Abs.", desc: "Hoc facto — This having been done" },
+      "fiat": { role: "verb-subj", label: "VERB: Subjunctive", desc: "Let there be / execute command (Vulgate formula)" },
+      "facta": { role: "verb-ind", label: "PART: Completed", desc: "Et facta est — Acknowledged completion" },
+      "est": { role: "verb-ind", label: "VERB: Indicative", desc: "is / was completed (esse)" },
+      "esset": { role: "verb-subj", label: "VERB: Subjunctive", desc: "quod esset bonum — Subjunctive verification clause" },
+      "vidit": { role: "verb-ind", label: "VERB: Indicative", desc: "saw / inspected (Et vidit Probator quod esset bonum)" },
+      "amen": { role: "cond", label: "COMMIT: Amen", desc: "Explicit end-of-block / commit marker" },
+      "mittat": { role: "verb-subj", label: "VERB: Subjunctive", desc: "should send / dispatch (mittere)" },
+      "congregat": { role: "verb-ind", label: "VERB: Indicative", desc: "collects / gathers into a group (congregare)" },
+      "dat": { role: "verb-ind", label: "VERB: Indicative", desc: "gives / returns value (dare)" },
+      "creet": { role: "verb-subj", label: "VERB: Subjunctive", desc: "should create / construct (creare)" },
+      "iudicet": { role: "verb-subj", label: "VERB: Subjunctive", desc: "should evaluate / judge (iudicare)" },
+      "flectorem": { role: "acc", label: "ACC: Tool/Obj", desc: "Flector (Conjugation & Declension Engine)" },
+      "lintorem": { role: "acc", label: "ACC: Tool/Obj", desc: "Lintor (Validator & Linter)" },
+      "interpretem": { role: "acc", label: "ACC: Tool/Obj", desc: "Interpres (Bidirectional Translator)" },
+      "exempla": { role: "acc", label: "ACC: Data", desc: "Feature example suite (Accusative plural)" },
+      "vulgatae": { role: "gen", label: "GEN: Scope", desc: "Of the Latin Vulgate corpus" },
+      "amplificatum": { role: "acc", label: "ACC: Modifier", desc: "Expanded / enriched (modifying lexicon)" },
+      "non": { role: "cond", label: "ADV: Negation", desc: "Negates the condition verb" },
+      "iterum": { role: "cond", label: "ADV: Retry", desc: "Again / retry marker" },
+      "bis": { role: "cond", label: "NUM: Bound", desc: "Twice (retry bound)" },
+      "ter": { role: "cond", label: "NUM: Bound", desc: "Three times (retry bound)" },
+      "ad": { role: "cond", label: "PREP: Bound", desc: "Up to (ad summum = at most)" },
+      "summum": { role: "cond", label: "ACC: Bound", desc: "At most (retry ceiling)" }
+    };
+
+    // 16 Rarely Used Punctuation Marks from pgr7p7aelb531.webp
+    const RARE_PUNCTUATION = [
+      {
+        name: "Acclamation Point",
+        glyph: "∨!",
+        origin: "Invented by Hervé Bazin in France, 1966",
+        meaning: "Meant to enthusiastically convey welcome or goodwill.",
+        codexRole: "Marks a joyful indicative completion when Magister approves an agent workflow (Magister opus probat ∨!)."
+      },
+      {
+        name: "Hedera",
+        glyph: "❦",
+        origin: "Classical Antiquity (Latin for 'ivy')",
+        meaning: "An inline character historically used to separate paragraphs; now mostly used ornamentally.",
+        codexRole: "Separates logical multi-agent delegation phases in a Lingua Codex manuscript."
+      },
+      {
+        name: "Asterism",
+        glyph: "⁂",
+        origin: "Greek 'aster', meaning 'star'",
+        meaning: "Used to indicate breaks in text or call attention to intentional omissions in a passage.",
+        codexRole: "Highlights automatic accusative chaining where intermediate variable names are intentionally omitted."
+      },
+      {
+        name: "Interrobang",
+        glyph: "‽",
+        origin: "Invented by Martin K. Speckter in New York, 1962",
+        meaning: "A combination of a question mark and exclamation point, used to express surprise or disbelief.",
+        codexRole: "Annotates unexpected tool exceptions when all bounded retries (bis/ter ad summum) fail."
+      },
+      {
+        name: "Authority Mark",
+        glyph: "⫯",
+        origin: "Invented by Hervé Bazin in France, 1966",
+        meaning: "Meant to indicate seriousness, conviction, or expertise in an order.",
+        codexRole: "Denotes a high-priority supervisor delegation or imperative command from Magister."
+      },
+      {
+        name: "Irony Mark",
+        glyph: "⸮",
+        origin: "First used by Marcellin Jobard / Alcanter de Brahm in Belgium, 1841",
+        meaning: "A smaller, elevated backwards question mark read before a text to indicate irony or sarcasm.",
+        codexRole: "Flags dry or ironic audit commentary inside human NOTE explanations."
+      },
+      {
+        name: "Certitude Point",
+        glyph: "†̣",
+        origin: "Invented by Hervé Bazin in France, 1966",
+        meaning: "Used to show that the writer is absolutely positive that something is true.",
+        codexRole: "Marks deterministic verification steps passed by Probator (per Probationem)."
+      },
+      {
+        name: "Love Point",
+        glyph: "♡̣",
+        origin: "Invented by Hervé Bazin in France, 1966",
+        meaning: "Used after a sentence to denote affection and positive emotion.",
+        codexRole: "Appended to cooperative handoffs (tradit / reddit) between harmonious subagents."
+      },
+      {
+        name: "Doubt Point",
+        glyph: "𐌼̣",
+        origin: "Invented by Hervé Bazin in France, 1966",
+        meaning: "Should be used by writers after a sentence to signify a skeptical or confused tone.",
+        codexRole: "Marks subjunctive conditional probes (Si res non succedat) where outcome is uncertain."
+      },
+      {
+        name: "Percontation Point",
+        glyph: "⸮",
+        origin: "Invented by Henry Denham in the 1580s; died out in the early 1600s",
+        meaning: "Meant to be used instead of normal question marks at the end of a rhetorical question.",
+        codexRole: "Closes rhetorical audit checks in NOTE lines where the answer is self-evident."
+      },
+      {
+        name: "Elrey",
+        glyph: "¡!",
+        origin: "Means 'the king' in Spanish; invented in New York, 2013",
+        meaning: "Communicates an emotion between a period and an exclamation point.",
+        codexRole: "Emphasizes sovereign orchestration logs recorded in the Indicative mood."
+      },
+      {
+        name: "Question Comma",
+        glyph: "?,",
+        origin: "Invented by Leonard Storch, Haik Sevazlian & Sigmund Silber in Canada, early 1990s",
+        meaning: "Indicates curiosity without ending a sentence.",
+        codexRole: "Used mid-clause after an ablative tool (per Interrete?,) when exploratory search continues."
+      },
+      {
+        name: "Exclamation Comma",
+        glyph: "!, ",
+        origin: "Invented in Canada in the early 1990s",
+        meaning: "Meant to indicate excitement without ending a sentence.",
+        codexRole: "Marks an eager agent handoff mid-sentence before the final verb."
+      },
+      {
+        name: "SarcMark",
+        glyph: "꩜",
+        origin: "Invented by the Sak Family in Michigan, 2006",
+        meaning: "A trademarked spiral symbol inserted after a sentence to convey sarcasm.",
+        codexRole: "Used in human audit logs when a fallback retry succeeds on the very last attempt."
+      },
+      {
+        name: "Friendly Period",
+        glyph: "◡̈.",
+        origin: "First proposed in Oregon, 2010",
+        meaning: "Lightens sentence tone by making it less passive-aggressive or sarcastic-sounding.",
+        codexRole: "Softens strict linter diagnostics in the Human Audit panel."
+      },
+      {
+        name: "Snark Mark",
+        glyph: ".~",
+        origin: "Stylization varies; invented in London in the 1580s / modern typographic revival",
+        meaning: "Same as the SarcMark, but without use restrictions and easier to type in ASCII.",
+        codexRole: "Pure-ASCII annotation (. ~) for witty NOTE remarks in plain-text .lcx files."
+      }
+    ];
+
+    // =========================================================================
+    // 3. PARSER, MORPHOLOGICAL CLASSIFIER & ACCUSATIVE CHAIN ENGINE
+    // =========================================================================
+    let currentSteps = [];
+    let simIndex = -1;
+    let simTimer = null;
+    let simulateFailureMode = false;
+
+    function classifyWord(rawWord, prevClean, nextClean) {
+      const clean = rawWord.replace(/[.,;:!?‽❦⁂~()"]/g, "");
+      const lower = clean.toLowerCase();
+
+      if (!lower) {
+        return { raw: rawWord, clean, role: "other", label: "PUNCT", desc: "Punctuation" };
+      }
+
+      // Check preposition 'per' or 'in'
+      if (lower === "per") {
+        return { raw: rawWord, clean, role: "abl", label: "PREP: Tool", desc: "By means of / using tool (Ablative/Instrumental marker)" };
+      }
+      if (lower === "in") {
+        return { raw: rawWord, clean, role: "acc", label: "PREP: Into", desc: "Transforms input into target accusative output" };
+      }
+
+      // If preceded by 'per', treat as Tool (Ablative role)
+      if (prevClean === "per") {
+        const known = KNOWN_TOKENS[lower];
+        return {
+          raw: rawWord,
+          clean,
+          role: "abl",
+          label: known && known.coined ? "ABL: Tool (Coined)" : "ABL: Tool",
+          desc: known ? known.desc : "Tool/Method invoked via 'per'",
+          coined: known ? !!known.coined : false
+        };
+      }
+
+      // Context-sensitive disambiguation (e.g. "probationem" after "per" vs direct object, "scribae" nom/dat/gen)
+      if (lower === "probationem") {
+        return {
+          raw: rawWord,
+          clean,
+          role: "acc",
+          label: "ACC: Data",
+          desc: "Verification report (Direct Object)"
+        };
+      }
+
+      if ( KNOWN_TOKENS[lower] ) {
+        return { raw: rawWord, clean, ...KNOWN_TOKENS[lower] };
+      }
+
+      // Fallback Classical Latin morphological heuristics for user-authored sentences
+      if (/^(collig|redig|trad|redd|prob|quaer|nunti|convert|vesti|verific|scrib|inveni|cad|defic|succed)/i.test(lower)) {
+        if (/(at|et|etur|erit)$/i.test(lower) && !/^(probat|verificat|nuntiat)$/i.test(lower)) {
+          return { raw: rawWord, clean, role: "verb-subj", label: "VERB: Subjunctive", desc: "Subjunctive verb (plan/request/condition)" };
+        }
+        return { raw: rawWord, clean, role: "verb-ind", label: "VERB: Indicative", desc: "Indicative verb (completed action)" };
+      }
+      if (/^[A-Z]/.test(clean) && /(or|er|us|a)$/.test(clean)) {
+        return { raw: rawWord, clean, role: "nom", label: "NOM: Agent", desc: "Nominative acting agent (inferred from ending)" };
+      }
+      if (/^[A-Z]/.test(clean) && /(ori|ro|ae|i)$/.test(clean)) {
+        return { raw: rawWord, clean, role: "dat", label: "DAT: Recipient", desc: "Dative recipient agent (inferred from ending)" };
+      }
+      if (/(am|em|um|es|a)$/i.test(lower)) {
+        return { raw: rawWord, clean, role: "acc", label: "ACC: Object", desc: "Accusative data/task object (inferred from ending)" };
+      }
+
+      return { raw: rawWord, clean, role: "other", label: "LATIN", desc: "Latin token" };
+    }
+
+    function parseWorkflow(text) {
+      const rawLines = text.split(/\r?\n/);
+      const steps = [];
+      const lintIssues = [];
+      let pendingLatin = null;
+
+      for (let i = 0; i < rawLines.length; i++) {
+        const line = rawLines[i].trim();
+        const lineNum = i + 1;
+
+        if (!line) continue;
+
+        if (line.startsWith("NOTE:")) {
+          const noteText = line.substring(5).trim();
+          if (pendingLatin) {
+            pendingLatin.note = noteText;
+            pendingLatin.noteLine = lineNum;
+            steps.push(pendingLatin);
+            pendingLatin = null;
+          } else {
+            lintIssues.push({
+              level: "warn",
+              line: lineNum,
+              msg: `Line ${lineNum}: Orphan NOTE: line without a preceding Lingua Codex sentence.`
+            });
+          }
+        } else {
+          // If there was a previous Latin line that never got a NOTE, record a violation!
+          if (pendingLatin) {
+            pendingLatin.note = null;
+            steps.push(pendingLatin);
+            lintIssues.push({
+              level: "fail",
+              line: pendingLatin.lineNum,
+              msg: `Line ${pendingLatin.lineNum}: Missing mandatory plain-English NOTE: line after "${pendingLatin.latin}".`
+            });
+          }
+
+          const words = line.split(/\s+/);
+          const cleanWords = words.map(w => w.replace(/[.,;:!?‽❦⁂~()"]/g, "").toLowerCase());
+          const tokens = words.map((w, idx) =>
+            classifyWord(w, idx > 0 ? cleanWords[idx - 1] : "", idx + 1 < cleanWords.length ? cleanWords[idx + 1] : "")
+          );
+
+          pendingLatin = {
+            stepIndex: steps.length + 1,
+            lineNum,
+            latin: line,
+            tokens,
+            note: null,
+            noteLine: null
+          };
+        }
+      }
+
+      if (pendingLatin) {
+        steps.push(pendingLatin);
+        lintIssues.push({
+          level: "fail",
+          line: pendingLatin.lineNum,
+          msg: `Line ${pendingLatin.lineNum}: Missing mandatory plain-English NOTE: line at end of file.`
+        });
+      }
+
+      // Enrich each step with extracted grammatical slots & accusative chaining
+      let previousAccusative = null;
+      steps.forEach((step, idx) => {
+        const nomTokens = step.tokens.filter(t => t.role === "nom").map(t => t.clean);
+        const datTokens = step.tokens.filter(t => t.role === "dat").map(t => t.clean);
+        const ablTokens = step.tokens.filter(t => t.role === "abl" && t.clean.toLowerCase() !== "per").map(t => t.clean);
+        const accTokens = step.tokens.filter(t => t.role === "acc" && t.clean.toLowerCase() !== "in").map(t => t.clean);
+        const verbToken = step.tokens.find(t => t.role.startsWith("verb-"));
+        const isConditional = step.tokens.some(t => t.clean.toLowerCase() === "si");
+
+        step.actor = nomTokens[0] || (isConditional ? "Explorator (Implicit)" : "Agent");
+        step.recipient = datTokens[0] || null;
+        step.tool = ablTokens[0] || null;
+        step.accusatives = accTokens;
+        step.verb = verbToken ? verbToken.clean : null;
+        step.mood = verbToken ? verbToken.role : "unknown";
+        step.isConditional = isConditional;
+
+        // Accusative output is the last accusative (e.g., "fontes in lexicon" -> output is "lexicon")
+        const primaryOutAcc = accTokens.length > 0 ? accTokens[accTokens.length - 1] : previousAccusative;
+        const consumedInAcc = accTokens.length > 0 ? accTokens[0] : previousAccusative;
+
+        step.chainedFrom = previousAccusative && accTokens.includes(previousAccusative) ? previousAccusative : null;
+        step.inputAcc = consumedInAcc;
+        step.outputAcc = isConditional ? previousAccusative : primaryOutAcc;
+
+        if (!isConditional && primaryOutAcc && primaryOutAcc !== "errorem") {
+          previousAccusative = primaryOutAcc;
+        }
+
+        // Linter checks per step
+        if (step.tokens.length > 12) {
+          lintIssues.push({
+            level: "warn",
+            line: step.lineNum,
+            msg: `Line ${step.lineNum}: Sentence has ${step.tokens.length} words. Style rule prefers short sentences (one acting agent, one verb, few objects).`
+          });
+        }
+
+        // Check coined words documented in NOTE
+        const coinedTokens = step.tokens.filter(t => t.coined);
+        coinedTokens.forEach(ct => {
+          if (step.note && !/coined/i.test(step.note)) {
+            lintIssues.push({
+              level: "warn",
+              line: step.lineNum,
+              msg: `Line ${step.lineNum}: Uses coined Latin term "${ct.clean}" — style rule recommends noting in NOTE: that it is coined.`
+            });
+          }
+        });
+      });
+
+      // Global workflow checks
+      const hasFailurePath = steps.some(s => s.isConditional && s.mood === "verb-subj");
+      if (steps.length > 0 && !hasFailurePath) {
+        lintIssues.push({
+          level: "warn",
+          line: 1,
+          msg: `Workflow Style Audit: No explicit subjunctive failure path ("Si ..., ... errorem Magistro nuntiet") detected in this snippet.`
+        });
+      }
+
+      return { steps, lintIssues };
+    }
+
+    // =========================================================================
+    // 4. UI RENDERING (Morphological Cards, Accusative Chain, Linter, SVG)
+    // =========================================================================
+    function renderAll() {
+      const editor = document.getElementById("lcx-editor");
+      const text = editor.value;
+
+      // Update line numbers
+      const lineCount = text.split(/\r?\n/).length;
+      const lineNumsEl = document.getElementById("line-numbers");
+      lineNumsEl.innerHTML = Array.from({ length: Math.max(1, lineCount) }, (_, i) => i + 1).join("<br/>");
+
+      const { steps, lintIssues } = parseWorkflow(text);
+      currentSteps = steps;
+
+      renderAuditSummaryBar(steps, lintIssues);
+      renderMorphologicalStream(steps);
+      renderAccusativeChain(steps);
+      renderLinterPanel(steps, lintIssues);
+      renderAgentGraph(steps, simIndex);
+    }
+
+    function renderAuditSummaryBar(steps, lintIssues) {
+      const bar = document.getElementById("audit-summary-bar");
+      const failCount = lintIssues.filter(i => i.level === "fail").length;
+      const warnCount = lintIssues.filter(i => i.level === "warn").length;
+      const noteCoverage = steps.filter(s => !!s.note).length;
+
+      let statusHtml = "";
+      if (failCount === 0) {
+        statusHtml += `<span class="status-pill pass">✓ Human Audit: ${noteCoverage}/${steps.length} NOTE Paired</span>`;
+      } else {
+        statusHtml += `<span class="status-pill fail">✕ Missing NOTE: ${failCount} violation(s)</span>`;
+      }
+
+      if (warnCount === 0) {
+        statusHtml += `<span class="status-pill pass">✓ Style Rules: All Clear</span>`;
+      } else {
+        statusHtml += `<span class="status-pill warn">⚠ Style Hints: ${warnCount}</span>`;
+      }
+
+      statusHtml += `<span class="status-pill">📜 ${steps.length} Sentences</span>`;
+      bar.innerHTML = statusHtml;
+    }
+
+    function renderMorphologicalStream(steps) {
+      const container = document.getElementById("parsed-stream");
+      if (steps.length === 0) {
+        container.innerHTML = `<div style="color:var(--text-muted); padding:1rem;">Write or load a Lingua Codex workflow to inspect its morphology.</div>`;
+        return;
+      }
+
+      container.innerHTML = steps.map((step, idx) => {
+        const isSimActive = idx === simIndex;
+        const moodBadge =
+          step.mood === "verb-subj"
+            ? `<span class="legend-badge role-verb-subj">${step.isConditional ? "Subjunctive: Conditional / Retry" : "Subjunctive: Delegated Request"}</span>`
+            : step.mood === "verb-ind"
+            ? `<span class="legend-badge role-verb-ind">Indicative: Completed Action (Log)</span>`
+            : step.mood === "verb-imp"
+            ? `<span class="legend-badge role-verb-imp">Imperative: Direct Command</span>`
+            : "";
+
+        const tokensHtml = step.tokens.map(t => {
+          const roleClass = t.role !== "other" ? `role-${t.role}` : "";
+          return `
+            <span class="token-chip ${roleClass}" title="${escapeHtml(t.desc)}">
+              <span>${escapeHtml(t.raw)}</span>
+              <span class="token-role">${escapeHtml(t.label)}</span>
+            </span>
+          `;
+        }).join("");
+
+        const noteHtml = step.note
+          ? `<div class="step-note"><strong>NOTE:</strong> ${escapeHtml(step.note)}</div>`
+          : `<div class="step-note missing-note"><strong>✕ AUDIT ERROR:</strong> Missing mandatory plain-English NOTE: line!</div>`;
+
+        const chainMeta = step.chainedFrom
+          ? `<span class="meta-tag" style="color:var(--case-acc-fg);">🔗 Chained Accusative: <strong>${escapeHtml(step.chainedFrom)}</strong></span>`
+          : "";
+        const toolMeta = step.tool
+          ? `<span class="meta-tag" style="color:var(--case-abl-fg);">🛠 Tool: per ${escapeHtml(step.tool)}</span>`
+          : "";
+        const recipientMeta = step.recipient
+          ? `<span class="meta-tag" style="color:var(--case-dat-fg);">📨 To: ${escapeHtml(step.recipient)}</span>`
+          : "";
+
+        return `
+          <div class="step-card ${isSimActive ? "active-sim" : ""}" id="step-card-${idx}">
+            <div class="step-card-header">
+              <span>Step #${step.stepIndex} (Line ${step.lineNum}) &bull; Classical Pronunciation: <em>${toClassicalPhonetics(step.latin)}</em></span>
+              ${moodBadge}
+            </div>
+            <div class="step-tokens">${tokensHtml}</div>
+            ${noteHtml}
+            <div class="step-meta-row">
+              <span class="meta-tag">👤 Actor: ${escapeHtml(step.actor)}</span>
+              ${recipientMeta}
+              ${toolMeta}
+              ${chainMeta}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderAccusativeChain(steps) {
+      const track = document.getElementById("chaining-track");
+      const dataSteps = steps.filter(s => !s.isConditional && s.accusatives.length > 0);
+
+      if (dataSteps.length === 0) {
+        track.innerHTML = `<span style="color:var(--text-muted); font-size:0.82rem;">No accusative data chain active.</span>`;
+        return;
+      }
+
+      const nodesHtml = [];
+      dataSteps.forEach((step, idx) => {
+        const accLabel = step.accusatives.length > 1
+          ? `${step.accusatives[0]} → ${step.accusatives[step.accusatives.length - 1]}`
+          : step.accusatives[0];
+
+        nodesHtml.push(`
+          <div class="chain-node">
+            <span class="chain-step">Step #${step.stepIndex} (${escapeHtml(step.actor)})</span>
+            <span class="chain-acc">${escapeHtml(accLabel)}</span>
+            <span class="chain-agent">${step.tool ? `per ${escapeHtml(step.tool)}` : escapeHtml(step.verb || "")}</span>
+          </div>
+        `);
+        if (idx < dataSteps.length - 1) {
+          nodesHtml.push(`<span class="chain-arrow" title="Passed automatically without variable names">⁂⟶</span>`);
+        }
+      });
+
+      track.innerHTML = nodesHtml.join("");
+    }
+
+    function renderLinterPanel(steps, lintIssues) {
+      const list = document.getElementById("linter-list");
+      const items = [];
+
+      // Always report core rules status
+      const allHaveNotes = lintIssues.filter(i => i.level === "fail").length === 0 && steps.length > 0;
+      if (allHaveNotes) {
+        items.push(`
+          <div class="lint-item pass">
+            <span>✓</span>
+            <div><strong>Human Audit Rule (AGENTS.md):</strong> All ${steps.length} Lingua Codex lines are immediately followed by a plain-English <code>NOTE:</code> line.</div>
+          </div>
+        `);
+      }
+
+      const hasChain = steps.some(s => !!s.chainedFrom);
+      if (hasChain) {
+        items.push(`
+          <div class="lint-item pass">
+            <span>✓</span>
+            <div><strong>Variable-Free Accusative Chaining:</strong> Accusative outputs flow directly into subsequent steps without invented variable identifiers.</div>
+          </div>
+        `);
+      }
+
+      const hasSubjFailure = steps.some(s => s.isConditional && s.mood === "verb-subj");
+      if (hasSubjFailure) {
+        items.push(`
+          <div class="lint-item pass">
+            <span>✓</span>
+            <div><strong>Explicit Failure Path Rule:</strong> Subjunctive conditional (<code>Si ...</code>) with error reporting to <code>Magistro</code> is present.</div>
+          </div>
+        `);
+      }
+
+      lintIssues.forEach(issue => {
+        const icon = issue.level === "fail" ? "✕" : "⚠";
+        items.push(`
+          <div class="lint-item ${issue.level}">
+            <span>${icon}</span>
+            <div>${escapeHtml(issue.msg)}</div>
+          </div>
+        `);
+      });
+
+      list.innerHTML = items.join("");
+    }
+
+    // =========================================================================
+    // 5. SVG MULTI-AGENT ARCHITECTURE & EXECUTION SIMULATOR
+    // =========================================================================
+    const AGENT_COORDS = {
+      "Magister": { x: 380, y: 48, title: "Magister (Supervisor)", color: "#d4af37" },
+      "Explorator": { x: 105, y: 178, title: "Explorator (Researcher)", color: "#60a5fa" },
+      "Faber": { x: 290, y: 178, title: "Faber (Builder)", color: "#34d399" },
+      "Scriba": { x: 475, y: 178, title: "Scriba (Writer/UI)", color: "#c084fc" },
+      "Probator": { x: 655, y: 178, title: "Probator (Tester)", color: "#fb923c" }
+    };
+
+    function normalizeAgentName(name) {
+      if (!name) return "Magister";
+      const lower = name.toLowerCase();
+      if (lower.startsWith("magist")) return "Magister";
+      if (lower.startsWith("explorat")) return "Explorator";
+      if (lower.startsWith("fab")) return "Faber";
+      if (lower.startsWith("scrib")) return "Scriba";
+      if (lower.startsWith("probat")) return "Probator";
+      return "Explorator";
+    }
+
+    function renderAgentGraph(steps, activeIdx) {
+      const svg = document.getElementById("agent-graph");
+      const activeStep = activeIdx >= 0 && activeIdx < steps.length ? steps[activeIdx] : null;
+      const activeActor = activeStep ? normalizeAgentName(activeStep.actor) : null;
+      const activeRecipient = activeStep && activeStep.recipient ? normalizeAgentName(activeStep.recipient) : null;
+
+      let edgesSvg = "";
+      // Base spoke lines from Magister to subagents
+      ["Explorator", "Faber", "Scriba", "Probator"].forEach(sub => {
+        const m = AGENT_COORDS["Magister"];
+        const s = AGENT_COORDS[sub];
+        edgesSvg += `<line x1="${m.x}" y1="${m.y + 22}" x2="${s.x}" y2="${s.y - 24}" stroke="var(--border-color)" stroke-width="1.5" stroke-dasharray="4 4" />`;
+      });
+
+      // Highlighted active message arrow
+      if (activeStep && activeActor && activeRecipient && AGENT_COORDS[activeActor] && AGENT_COORDS[activeRecipient]) {
+        const from = AGENT_COORDS[activeActor];
+        const to = AGENT_COORDS[activeRecipient];
+        const midX = (from.x + to.x) / 2;
+        const midY = (from.y + to.y) / 2 - 10;
+        const accText = activeStep.accusatives.join(" → ") || activeStep.verb || "";
+
+        edgesSvg += `
+          <defs>
+            <marker id="arrow-gold" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+              <path d="M0,0 L8,4 L0,8 Z" fill="#d4af37" />
+            </marker>
+          </defs>
+          <line x1="${from.x}" y1="${from.y}" x2="${to.x}" y2="${to.y}" stroke="#d4af37" stroke-width="3" marker-end="url(#arrow-gold)" />
+          <rect x="${midX - 58}" y="${midY - 13}" width="116" height="22" rx="5" fill="var(--bg-card)" stroke="#d4af37" stroke-width="1.2" />
+          <text x="${midX}" y="${midY + 2}" text-anchor="middle" fill="var(--text-primary)" font-size="10.5" font-family="monospace">${escapeHtml(accText)}</text>
+        `;
+      }
+
+      let nodesSvg = "";
+      Object.entries(AGENT_COORDS).forEach(([key, info]) => {
+        const isActor = key === activeActor;
+        const isRecip = key === activeRecipient;
+        const strokeColor = isActor ? "#d4af37" : isRecip ? "#c084fc" : info.color;
+        const strokeWidth = isActor || isRecip ? 3 : 1.5;
+        const glow = isActor ? `filter="drop-shadow(0 0 8px rgba(212,175,55,0.6))"` : "";
+
+        nodesSvg += `
+          <g ${glow}>
+            <rect x="${info.x - 68}" y="${info.y - 24}" width="136" height="48" rx="10" fill="var(--bg-card)" stroke="${strokeColor}" stroke-width="${strokeWidth}" />
+            <text x="${info.x}" y="${info.y - 3}" text-anchor="middle" fill="${info.color}" font-size="12.5" font-weight="bold" font-family="Georgia, serif">${key}</text>
+            <text x="${info.x}" y="${info.y + 13}" text-anchor="middle" fill="var(--text-secondary)" font-size="9.5" font-family="sans-serif">${
+              isActor && activeStep && activeStep.tool ? `per ${activeStep.tool}` : info.title.split("(")[1].replace(")", "")
+            }</text>
+          </g>
+        `;
+      });
+
+      svg.innerHTML = edgesSvg + nodesSvg;
+    }
+
+    function logSimulation(msg) {
+      const consoleEl = document.getElementById("sim-console");
+      const entry = document.createElement("div");
+      entry.className = "sim-log-entry";
+      entry.innerHTML = msg;
+      consoleEl.appendChild(entry);
+      consoleEl.scrollTop = consoleEl.scrollHeight;
+    }
+
+    function stepSimulation() {
+      if (currentSteps.length === 0) return;
+
+      simIndex++;
+      if (simIndex >= currentSteps.length) {
+        simIndex = -1;
+        stopSimulationTimer();
+        logSimulation(`<strong>❦ Cursus Completus!</strong> Workflow execution finished. ∨!`);
+        renderAll();
+        return;
+      }
+
+      const step = currentSteps[simIndex];
+
+      // Skip conditional retry/failure steps unless Simulate Failure Mode is toggled ON
+      if (step.isConditional && !simulateFailureMode) {
+        logSimulation(
+          `<span style="color:var(--text-muted);">[Step #${step.stepIndex}] Condition <code>${escapeHtml(step.latin)}</code> skipped (Operation succeeded on primary path).</span>`
+        );
+        renderAll();
+        return;
+      }
+
+      const moodTag =
+        step.mood === "verb-subj"
+          ? `<span style="color:var(--mood-subj-fg);">[SUBJUNCTIVE]</span>`
+          : `<span style="color:var(--mood-ind-fg);">[INDICATIVE LOG]</span>`;
+
+      logSimulation(
+        `${moodTag} <strong>Step #${step.stepIndex}:</strong> <code>${escapeHtml(step.latin)}</code><br/><span style="color:var(--text-secondary);">↳ ${escapeHtml(step.note || "")}</span>`
+      );
+
+      renderAll();
+      const cardEl = document.getElementById(`step-card-${simIndex}`);
+      if (cardEl) {
+        cardEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    function startSimulation() {
+      if (simTimer) {
+        stopSimulationTimer();
+        return;
+      }
+      if (simIndex >= currentSteps.length - 1) {
+        simIndex = -1;
+        document.getElementById("sim-console").innerHTML = "";
+      }
+      document.getElementById("btn-sim-play").textContent = "⏸ Pausa (Pause)";
+      stepSimulation();
+      simTimer = setInterval(() => {
+        stepSimulation();
+      }, 1350);
+    }
+
+    function stopSimulationTimer() {
+      if (simTimer) {
+        clearInterval(simTimer);
+        simTimer = null;
+      }
+      document.getElementById("btn-sim-play").textContent = "▶ Incipe (Run)";
+    }
+
+    function resetSimulation() {
+      stopSimulationTimer();
+      simIndex = -1;
+      document.getElementById("sim-console").innerHTML =
+        `<div class="sim-log-entry">❦ Paratus. Simulation reset to initial state.</div>`;
+      renderAll();
+    }
+
+    function toggleFailureSimulation() {
+      simulateFailureMode = !simulateFailureMode;
+      const btn = document.getElementById("btn-sim-fail");
+      btn.textContent = `⚡ Simulare Defectum: ${simulateFailureMode ? "ON" : "OFF"}`;
+      btn.style.borderColor = simulateFailureMode ? "var(--mood-subj-fg)" : "";
+      btn.style.color = simulateFailureMode ? "var(--mood-subj-fg)" : "";
+      logSimulation(
+        simulateFailureMode
+          ? `⚠ <strong>Failure Simulation Enabled:</strong> Subjunctive <code>Si ...</code> retry and error reporting branches will now execute.`
+          : `✓ <strong>Normal Execution Restored:</strong> Primary happy-path steps will succeed.`
+      );
+    }
+
+    // =========================================================================
+    // 6. CLASSICAL PRONUNCIATION HELPER & UTILITIES
+    // =========================================================================
+    function toClassicalPhonetics(latinLine) {
+      // Classical pronunciation uses a hard C (K), hard G, V as W
+      return latinLine
+        .replace(/C/g, "K")
+        .replace(/c/g, "k")
+        .replace(/V/g, "W")
+        .replace(/v/g, "w");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function loadPreset(key) {
+      stopSimulationTimer();
+      simIndex = -1;
+      const preset = PRESETS[key];
+      if (!preset) return;
+
+      document.getElementById("lcx-editor").value = preset.content;
+      document.getElementById("active-file-tag").textContent = preset.filename;
+
+      document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+      const mapBtn = {
+        "cursus-operis": "preset-cursus",
+        "research-chain": "preset-research",
+        "delegation": "preset-delegation",
+        "conditional-retry": "preset-retry"
+      };
+      if (mapBtn[key]) {
+        document.getElementById(mapBtn[key]).classList.add("active");
+      }
+      renderAll();
+    }
+
+    function insertTemplateStep() {
+      const editor = document.getElementById("lcx-editor");
+      const snippet = `\n\nExplorator, per Interrete, fontes colligit.\nNOTE: The researcher gathers sources, using the web tool.`;
+      editor.value = editor.value.trimEnd() + snippet;
+      renderAll();
+    }
+
+    function downloadLcxFile() {
+      const content = document.getElementById("lcx-editor").value;
+      const filename = document.getElementById("active-file-tag").textContent || "workflow.lcx";
+      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function renderPunctuationGallery() {
+      const grid = document.getElementById("punct-grid");
+      grid.innerHTML = RARE_PUNCTUATION.map((p, idx) => `
+        <div class="punct-card" onclick="insertPunctuationMark('${p.glyph.replace(/'/g, "\\'")}')" style="cursor:pointer;" title="Click to append ${escapeHtml(p.name)} (${escapeHtml(p.glyph)}) to editor">
+          <div class="punct-glyph-circle">${escapeHtml(p.glyph)}</div>
+          <div class="punct-info">
+            <h4>
+              <span>${escapeHtml(p.name)}</span>
+              <span style="font-size:0.72rem; color:var(--accent-gold);">+ Insert</span>
+            </h4>
+            <div class="punct-origin">${escapeHtml(p.origin)}</div>
+            <p>${escapeHtml(p.meaning)}</p>
+            <div class="codex-usage"><strong>Lingua Codex Role:</strong> ${escapeHtml(p.codexRole)}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function insertPunctuationMark(glyph) {
+      const editor = document.getElementById("lcx-editor");
+      editor.value = editor.value.trimEnd() + " " + glyph;
+      switchTab("studio");
+      renderAll();
+    }
+
+    function switchTab(tabName) {
+      ["studio", "tooling", "lexicon", "punctuation"].forEach(t => {
+        const view = document.getElementById(`view-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (view) view.classList.toggle("active", t === tabName);
+        if (btn) btn.classList.toggle("active", t === tabName);
+      });
+      if (tabName === "tooling") {
+        runFlectorUI();
+        runInterpresUI();
+      }
+    }
+
+    const FLECTOR_TABLE = {
+      "liber|noun": { decl: "2nd Declension Masculine (-er)", forms: { "nominative|singular": ["liber", "-er (Nom. Sg.)"], "accusative|singular": ["librum", "-um (Acc. Sg.)"], "accusative|plural": ["libros", "-os (Acc. Pl.)"], "dative|singular": ["libro", "-o (Dat. Sg.)"], "ablative|singular": ["libro", "-o (Abl. Sg.)"], "genitive|singular": ["libri", "-i (Gen. Sg.)"] } },
+      "verbum|noun": { decl: "2nd Declension Neuter (-um)", forms: { "nominative|singular": ["verbum", "-um (Nom. Sg.)"], "accusative|singular": ["verbum", "-um (Acc. Sg.)"], "accusative|plural": ["verba", "-a (Acc. Pl.)"], "dative|singular": ["verbo", "-o (Dat. Sg.)"], "ablative|singular": ["verbo", "-o (Abl. Sg.)"], "genitive|singular": ["verbi", "-i (Gen. Sg.)"] } },
+      "numerus|noun": { decl: "2nd Declension Masculine (-us)", forms: { "nominative|singular": ["numerus", "-us (Nom. Sg.)"], "accusative|singular": ["numerum", "-um (Acc. Sg.)"], "accusative|plural": ["numeros", "-os (Acc. Pl.)"], "dative|singular": ["numero", "-o (Dat. Sg.)"], "ablative|singular": ["numero", "-o (Abl. Sg.)"], "genitive|singular": ["numeri", "-i (Gen. Sg.)"] } },
+      "servus|noun": { decl: "2nd Declension Masculine (-us)", forms: { "nominative|singular": ["servus", "-us (Nom. Sg.)"], "accusative|singular": ["servum", "-um (Acc. Sg.)"], "accusative|plural": ["servos", "-os (Acc. Pl.)"], "dative|singular": ["servo", "-o (Dat. Sg.)"], "ablative|singular": ["servo", "-o (Abl. Sg.)"], "genitive|singular": ["servi", "-i (Gen. Sg.)"] } },
+      "arca|noun": { decl: "1st Declension Feminine (-a)", forms: { "nominative|singular": ["arca", "-a (Nom. Sg.)"], "accusative|singular": ["arcam", "-am (Acc. Sg.)"], "accusative|plural": ["arcas", "-as (Acc. Pl.)"], "dative|singular": ["arcae", "-ae (Dat. Sg.)"], "ablative|singular": ["arca", "-a (Abl. Sg.)"], "genitive|singular": ["arcae", "-ae (Gen. Sg.)"] } },
+      "via|noun": { decl: "1st Declension Feminine (-a)", forms: { "nominative|singular": ["via", "-a (Nom. Sg.)"], "accusative|singular": ["viam", "-am (Acc. Sg.)"], "accusative|plural": ["vias", "-as (Acc. Pl.)"], "dative|singular": ["viae", "-ae (Dat. Sg.)"], "ablative|singular": ["via", "-a (Abl. Sg.)"], "genitive|singular": ["viae", "-ae (Gen. Sg.)"] } },
+      "lex|noun": { decl: "3rd Declension Feminine (stem leg-)", forms: { "nominative|singular": ["lex", "-s (Nom. Sg.)"], "accusative|singular": ["legem", "-em (Acc. Sg.)"], "accusative|plural": ["leges", "-es (Acc. Pl.)"], "dative|singular": ["legi", "-i (Dat. Sg.)"], "ablative|singular": ["lege", "-e (Abl. Sg.)"], "genitive|singular": ["legis", "-is (Gen. Sg.)"] } },
+      "nomen|noun": { decl: "3rd Declension Neuter (stem nomin-)", forms: { "nominative|singular": ["nomen", "-en (Nom. Sg.)"], "accusative|singular": ["nomen", "-en (Acc. Sg.)"], "accusative|plural": ["nomina", "-a (Acc. Pl.)"], "dative|singular": ["nomini", "-i (Dat. Sg.)"], "ablative|singular": ["nomine", "-e (Abl. Sg.)"], "genitive|singular": ["nominis", "-is (Gen. Sg.)"] } },
+      "cursus|noun": { decl: "4th Declension Masculine (-us)", forms: { "nominative|singular": ["cursus", "-us (Nom. Sg.)"], "accusative|singular": ["cursum", "-um (Acc. Sg.)"], "accusative|plural": ["cursus", "-us (Acc. Pl.)"], "dative|singular": ["cursui", "-ui (Dat. Sg.)"], "ablative|singular": ["cursu", "-u (Abl. Sg.)"], "genitive|singular": ["cursus", "-us (Gen. Sg.)"] } },
+      "res|noun": { decl: "5th Declension Feminine (-es)", forms: { "nominative|singular": ["res", "-es (Nom. Sg.)"], "accusative|singular": ["rem", "-em (Acc. Sg.)"], "accusative|plural": ["res", "-es (Acc. Pl.)"], "dative|singular": ["rei", "-ei (Dat. Sg.)"], "ablative|singular": ["re", "-e (Abl. Sg.)"], "genitive|singular": ["rei", "-ei (Gen. Sg.)"] } },
+      "scribere|verb": { decl: "3rd Conjugation (scrib-, scrips-)", forms: { "imperative|singular": ["scribe", "-e (2sg Pres. Imp.)"], "indicative|singular": ["scribit", "-it (3sg Pres. Ind.)"], "subjunctive|singular": ["scribat", "-at (3sg Pres. Subj.)"], "perfect|singular": ["scripsit", "-it (3sg Perf. Ind.)"] } },
+      "legere|verb": { decl: "3rd Conjugation (leg-, leg-)", forms: { "imperative|singular": ["lege", "-e (2sg Pres. Imp.)"], "indicative|singular": ["legit", "-it (3sg Pres. Ind.)"], "subjunctive|singular": ["legat", "-at (3sg Pres. Subj.)"], "perfect|singular": ["legit", "-it (3sg Perf. Ind.)"] } },
+      "mittere|verb": { decl: "3rd Conjugation (mitt-, mis-)", forms: { "imperative|singular": ["mitte", "-e (2sg Pres. Imp.)"], "indicative|singular": ["mittit", "-it (3sg Pres. Ind.)"], "subjunctive|singular": ["mittat", "-at (3sg Pres. Subj.)"], "perfect|singular": ["misit", "-it (3sg Perf. Ind.)"] } },
+      "creare|verb": { decl: "1st Conjugation (cre-, creav-)", forms: { "imperative|singular": ["crea", "-a (2sg Pres. Imp.)"], "indicative|singular": ["creat", "-at (3sg Pres. Ind.)"], "subjunctive|singular": ["creet", "-et (3sg Pres. Subj.)"], "perfect|singular": ["creavit", "-avit (3sg Perf. Ind.)"] } },
+      "vocare|verb": { decl: "1st Conjugation (voc-, vocav-)", forms: { "imperative|singular": ["voca", "-a (2sg Pres. Imp.)"], "indicative|singular": ["vocat", "-at (3sg Pres. Ind.)"], "subjunctive|singular": ["vocet", "-et (3sg Pres. Subj.)"], "perfect|singular": ["vocavit", "-avit (3sg Perf. Ind.)"] } },
+      "servare|verb": { decl: "1st Conjugation (serv-, servav-)", forms: { "imperative|singular": ["serva", "-a (2sg Pres. Imp.)"], "indicative|singular": ["servat", "-at (3sg Pres. Ind.)"], "subjunctive|singular": ["servet", "-et (3sg Pres. Subj.)"], "perfect|singular": ["servavit", "-avit (3sg Perf. Ind.)"] } },
+      "numerare|verb": { decl: "1st Conjugation (numer-, numerav-)", forms: { "imperative|singular": ["numera", "-a (2sg Pres. Imp.)"], "indicative|singular": ["numerat", "-at (3sg Pres. Ind.)"], "subjunctive|singular": ["numeret", "-et (3sg Pres. Subj.)"], "perfect|singular": ["numeravit", "-avit (3sg Perf. Ind.)"] } },
+      "iudicare|verb": { decl: "1st Conjugation (iudic-, iudicav-)", forms: { "imperative|singular": ["iudica", "-a (2sg Pres. Imp.)"], "indicative|singular": ["iudicat", "-at (3sg Pres. Ind.)"], "subjunctive|singular": ["iudicet", "-et (3sg Pres. Subj.)"], "perfect|singular": ["iudicavit", "-avit (3sg Perf. Ind.)"] } },
+      "videre|verb": { decl: "2nd Conjugation (vid-, vid-)", forms: { "imperative|singular": ["vide", "-e (2sg Pres. Imp.)"], "indicative|singular": ["videt", "-et (3sg Pres. Ind.)"], "subjunctive|singular": ["videat", "-eat (3sg Pres. Subj.)"], "perfect|singular": ["vidit", "-it (3sg Perf. Ind.)"] } },
+      "delere|verb": { decl: "2nd Conjugation (del-, delev-)", forms: { "imperative|singular": ["dele", "-e (2sg Pres. Imp.)"], "indicative|singular": ["delet", "-et (3sg Pres. Ind.)"], "subjunctive|singular": ["deleat", "-eat (3sg Pres. Subj.)"], "perfect|singular": ["delevit", "-evit (3sg Perf. Ind.)"] } },
+      "accipere|verb": { decl: "3rd -io Conjugation (accip-, accep-)", forms: { "imperative|singular": ["accipe", "-e (2sg Pres. Imp.)"], "indicative|singular": ["accipit", "-it (3sg Pres. Ind.)"], "subjunctive|singular": ["accipiat", "-iat (3sg Pres. Subj.)"], "perfect|singular": ["accepit", "-it (3sg Perf. Ind.)"] } },
+      "venire|verb": { decl: "4th Conjugation (ven-, ven-)", forms: { "imperative|singular": ["veni", "-i (2sg Pres. Imp.)"], "indicative|singular": ["venit", "-it (3sg Pres. Ind.)"], "subjunctive|singular": ["veniat", "-iat (3sg Pres. Subj.)"], "perfect|singular": ["venit", "-it (3sg Perf. Ind.)"] } },
+      "esse|verb": { decl: "Irregular Verb (esse / fieri)", forms: { "imperative|singular": ["es / fiat", "Irregular Imp./Jussive"], "indicative|singular": ["est", "3sg Pres. Ind."], "subjunctive|singular": ["sit / esset", "3sg Pres./Impf. Subj."], "perfect|singular": ["fuit / factum est", "3sg Perf. Ind."] } },
+      "redire|verb": { decl: "Irregular Compound (red- + ire)", forms: { "imperative|singular": ["redi", "-i (2sg Pres. Imp.)"], "indicative|singular": ["redit", "-it (3sg Pres. Ind.)"], "subjunctive|singular": ["redeat", "-eat (3sg Pres. Subj.)"], "perfect|singular": ["rediit", "-iit (3sg Perf. Ind.)"] } }
+    };
+
+    async function runFlectorUI() {
+      const lemmaSel = document.getElementById("flector-lemma");
+      const roleSel = document.getElementById("flector-role");
+      const out = document.getElementById("flector-output");
+      if (!lemmaSel || !roleSel || !out) return;
+      const roleKey = roleSel.value;
+      const [roleOrCase, num] = roleKey.split("|");
+      const [lemma, category] = lemmaSel.value.split("|");
+
+      // Try live Python backend first (when running via `python lcx.py serve`)
+      if (window.location.protocol.startsWith("http")) {
+        try {
+          const payload = category === "noun"
+            ? { lemma, case: roleOrCase, number: num }
+            : {
+                lemma,
+                mood: roleOrCase === "perfect" ? "indicative" : roleOrCase,
+                tense: roleOrCase === "perfect" ? "perfect" : "present",
+                person: roleOrCase === "imperative" ? 2 : 3,
+                number: num
+              };
+          const resp = await fetch("/api/flector", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          if (resp.ok) {
+            const data = await resp.json();
+            out.innerHTML = `
+              <div><strong>Engine:</strong> <span class="legend-badge role-verb-ind">Live Python Flector (/api/flector)</span></div>
+              <div style="margin-top:0.35rem;"><strong>Lemma:</strong> <span style="color:var(--accent-gold);">${escapeHtml(data.lemma)}</span></div>
+              <div style="margin-top:0.35rem;"><strong>Inflected Form:</strong> <span style="font-size:1.15rem; color:var(--mood-ind-fg); font-weight:700;">${escapeHtml(data.form)}</span> &mdash; <em>Rule: ${escapeHtml(data.rule)}</em></div>
+            `;
+            return;
+          }
+        } catch (_) {
+          // Fall back to offline browser preview table below
+        }
+      }
+
+      const entry = FLECTOR_TABLE[lemmaSel.value];
+      if (!entry) return;
+      const match = entry.forms[roleKey] || Object.values(entry.forms)[0];
+      const allFormsHtml = Object.entries(entry.forms)
+        .map(([k, v]) => `<span class="legend-badge" style="margin-right:0.35rem; margin-top:0.3rem; display:inline-block;">${escapeHtml(k)}: <strong>${escapeHtml(v[0])}</strong> (${escapeHtml(v[1])})</span>`)
+        .join("");
+      out.innerHTML = `
+        <div><strong>Engine:</strong> <span class="legend-badge">Offline Browser Preview (24-lemma table &mdash; run <code>python lcx.py serve</code> for full Python Flector)</span></div>
+        <div style="margin-top:0.35rem;"><strong>Lemma:</strong> <span style="color:var(--accent-gold);">${escapeHtml(lemma)}</span> (${escapeHtml(entry.decl)})</div>
+        <div style="margin-top:0.35rem;"><strong>Inflected Form:</strong> <span style="font-size:1.15rem; color:var(--mood-ind-fg); font-weight:700;">${escapeHtml(match[0])}</span> &mdash; <em>Rule: ${escapeHtml(match[1])}</em></div>
+        <div style="margin-top:0.55rem; border-top:1px solid var(--border-color); padding-top:0.45rem;">${allFormsHtml}</div>
+      `;
+    }
+
+    async function runInterpresUI() {
+      const out = document.getElementById("interpres-output");
+      if (!out) return;
+      const sourceText = document.getElementById("lcx-editor").value;
+
+      // Try live Python backend first (when running via `python lcx.py serve`)
+      if (window.location.protocol.startsWith("http")) {
+        try {
+          const resp = await fetch("/api/interpres", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ source: sourceText })
+          });
+          if (resp.ok) {
+            const rt = await resp.json();
+            const statusStr = rt.equivalent
+              ? "EQUIVALENT (verified by lingua_codex.interpres.round_trip_test)"
+              : "MISMATCH (round-trip differed)";
+            out.textContent =
+              `# Engine: Live Python Interpres (/api/interpres)\n` +
+              `# Round-Trip Check: ${statusStr}\n\n` +
+              rt.intermediate_python;
+            return;
+          }
+        } catch (_) {
+          // Fall back to offline browser preview below
+        }
+      }
+
+      const steps = parseWorkflow(sourceText);
+      const pyLines = [
+        "# [Offline Browser Preview — one-way JS sketch; run `python lcx.py serve` or `python lcx.py interpres <file> --roundtrip` for true round-trip verification]",
+        "def run_lingua_codex_workflow(ctx):"
+      ];
+      steps.forEach((s) => {
+        if (s.note) pyLines.push(`    # NOTE: ${s.note}`);
+        const act = s.nom || "Magister";
+        const obj = s.acc || s.chainedIn || "state";
+        const tool = s.abl || "default_tool";
+        const verb = s.verb || "step";
+        if (s.isCond) {
+          pyLines.push(`    if not ctx.check("${verb}"):`);
+          pyLines.push(`        ctx.handle_branch(actor="${act}", target="${s.dat || 'Magister'}", payload="${obj}")`);
+        } else if (s.dat) {
+          pyLines.push(`    ${obj} = ctx.dispatch(sender="${act}", recipient="${s.dat}", tool="${tool}", action="${verb}", input_data="${s.chainedIn || obj}")`);
+        } else {
+          pyLines.push(`    ${obj} = ctx.execute(actor="${act}", tool="${tool}", action="${verb}", payload="${obj}")`);
+        }
+      });
+      pyLines.push("    return ctx.audit_log");
+      out.textContent = pyLines.join("\n");
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const current = html.getAttribute("data-theme");
+      const next = current === "parchment" ? "codex-dark" : "parchment";
+      html.setAttribute("data-theme", next);
+      document.getElementById("theme-label").textContent =
+        next === "parchment" ? "Dark Codex Mode" : "Parchment Mode";
+    }
+
+    // Initialize Studio on load
+    document.addEventListener("DOMContentLoaded", () => {
+      const editor = document.getElementById("lcx-editor");
+      editor.addEventListener("input", () => {
+        renderAll();
+      });
+      renderPunctuationGallery();
+      loadPreset("cursus-operis");
+    });
+  </script>
+</body>
+</html>

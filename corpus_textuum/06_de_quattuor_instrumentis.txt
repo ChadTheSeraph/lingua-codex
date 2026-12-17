@@ -1,0 +1,6 @@
+De Quattuor Instrumentis Linguae Codicis
+Quattuor instrumenta fidem et firmitatem programmatum Linguae Codicis praestant:
+Primum, Flector declinationes quinque et coniugationes quattuor flectit.
+Secundum, Lintor programmata examinat et per Flectorem emendationes certas proponit.
+Tertium, Interpres programmata inter Linguam Codicem et Pythonem in utramque partem convertit.
+Quartum, Probator bibliothecam exemplorum exsequitur et omnia verificat.

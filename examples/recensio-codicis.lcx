@@ -1,0 +1,26 @@
+In principio, Magister Exploratori, per Memoriam suam, libros mittat.
+NOTE: In the beginning, the supervisor dispatches the source files to the researcher using memory. Subjunctive marks a delegated request.
+
+Explorator, per Synthesin, libros in summam redigit.
+NOTE: The researcher condenses the source files into a review summary using the summarizer tool. Indicative logs completion.
+
+Si res non succedat, tunc Explorator iterum conetur, sin autem errorem Magistro nuntiet.
+NOTE: If the review step does not succeed, the researcher retries or escalates the error to the supervisor.
+
+Hoc facto, Explorator summam Probatori tradit.
+NOTE: This having been done, the researcher hands the summary over to the tester for verification.
+
+Magister Probatori, per Probationem, summam et legem iudicet.
+NOTE: The supervisor asks the tester to audit the summary against the specification (legem), using the verification tool.
+
+Si probatio cadat, Probator errorem Magistro nuntiet.
+NOTE: If any check fails, the tester reports the error to the supervisor.
+
+Et vidit Probator quod esset bonum.
+NOTE: And the tester saw that it was good (verification gate confirming all checks pass).
+
+Probator probationem Magistro reddit.
+NOTE: The tester returns the verification report to the supervisor.
+
+Magister opus probat, Amen.
+NOTE: The supervisor approves the reviewed work and closes the workflow block with Amen.

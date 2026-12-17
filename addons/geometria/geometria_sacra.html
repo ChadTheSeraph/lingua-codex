@@ -1,0 +1,2784 @@
+<!DOCTYPE html>
+<html lang="la">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>❦ Pictor Geometriae Sacrae — Lingua Codex Multi-Layer Studio</title>
+  <style>
+    :root {
+      --bg-obsidian: #090b10;
+      --bg-panel: #111520;
+      --bg-elevated: #181e2c;
+      --bg-input: #0d111a;
+      --border-subtle: #252e42;
+      --border-gold: rgba(212, 175, 55, 0.45);
+      --gold: #d4af37;
+      --gold-bright: #f5d76e;
+      --cyan: #38bdf8;
+      --purple: #a855f7;
+      --emerald: #10b981;
+      --crimson: #f43f5e;
+      --amber: #f59e0b;
+      --text-main: #e2e8f0;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --font-serif: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", "Fira Code", "Cascadia Code", Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+    }
+
+    /* TOP MENU / COMMAND BAR */
+    .topbar {
+      height: 48px;
+      background: linear-gradient(180deg, #161b28 0%, #0f131d 100%);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      gap: 12px;
+      flex-shrink: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-emblem {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      background: radial-gradient(circle at 30% 30%, rgba(212, 175, 55, 0.28), rgba(168, 85, 247, 0.18));
+      border: 1px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-bright);
+      font-size: 17px;
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.2);
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      letter-spacing: 0.4px;
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 0.3px;
+    }
+
+    .topbar-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .topbar-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    select, input[type="text"], input[type="number"] {
+      background: var(--bg-input);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 4px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-family: var(--font-sans);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    select:focus, input:focus {
+      border-color: var(--gold);
+    }
+
+    .btn {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 4px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #232b3e;
+      border-color: #3b4866;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(212, 175, 55, 0.08));
+      border-color: var(--border-gold);
+      color: var(--gold-bright);
+    }
+
+    .btn-gold:hover {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.35), rgba(212, 175, 55, 0.16));
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.25);
+    }
+
+    .btn-cyan {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.4);
+      color: var(--cyan);
+    }
+
+    .btn-cyan:hover {
+      background: rgba(56, 189, 248, 0.24);
+      border-color: var(--cyan);
+    }
+
+    .btn-emerald {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: var(--emerald);
+    }
+
+    .btn-emerald:hover {
+      background: rgba(16, 185, 129, 0.25);
+      border-color: var(--emerald);
+    }
+
+    .btn-danger {
+      background: rgba(244, 63, 94, 0.12);
+      border-color: rgba(244, 63, 94, 0.35);
+      color: var(--crimson);
+    }
+
+    .btn-danger:hover {
+      background: rgba(244, 63, 94, 0.24);
+      border-color: var(--crimson);
+    }
+
+    .btn.active {
+      background: rgba(212, 175, 55, 0.26);
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+      box-shadow: 0 0 8px rgba(212, 175, 55, 0.25);
+    }
+
+    /* MAIN 3-COLUMN GIMP STUDIO WORKSPACE */
+    .workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 310px 1fr 440px;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .dock {
+      background: var(--bg-panel);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .dock-left {
+      border-right: 1px solid var(--border-subtle);
+    }
+
+    .dock-right {
+      border-left: 1px solid var(--border-subtle);
+    }
+
+    .panel-header {
+      padding: 8px 12px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border-subtle);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      flex-shrink: 0;
+    }
+
+    .panel-header:first-child {
+      border-top: none;
+    }
+
+    .panel-header-sub {
+      font-size: 10px;
+      color: var(--text-muted);
+      font-weight: 500;
+      text-transform: none;
+    }
+
+    .panel-body {
+      padding: 10px 12px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    /* GIMP TOOLBOX */
+    .toolbox-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    .tool-btn {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 5px;
+      padding: 7px 8px;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 600;
+      transition: all 0.14s ease;
+    }
+
+    .tool-btn:hover {
+      border-color: #3e4c6d;
+      background: #151b29;
+    }
+
+    .tool-btn.active {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(56, 189, 248, 0.12));
+      border-color: var(--gold);
+      color: var(--gold-bright);
+      box-shadow: inset 0 0 8px rgba(212, 175, 55, 0.18);
+    }
+
+    .tool-icon {
+      font-size: 14px;
+      width: 18px;
+      text-align: center;
+    }
+
+    /* SACRED SHAPE PALETTE */
+    .shape-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+
+    .shape-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 5px;
+      padding: 6px 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: all 0.14s ease;
+    }
+
+    .shape-card:hover {
+      border-color: #435274;
+      background: #151c2c;
+    }
+
+    .shape-card.active {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.14);
+    }
+
+    .shape-card-latin {
+      font-weight: 700;
+      font-size: 11px;
+      color: var(--gold-bright);
+    }
+
+    .shape-card-en {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    /* CONTROLS & SLIDERS */
+    .control-group {
+      margin-bottom: 10px;
+    }
+
+    .control-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+      font-size: 11px;
+    }
+
+    .control-label {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .control-latin {
+      color: var(--cyan);
+      font-family: var(--font-mono);
+      font-size: 10px;
+    }
+
+    .control-value {
+      color: var(--gold-bright);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--gold);
+      height: 5px;
+      background: var(--bg-input);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .color-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .color-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 5px;
+      padding: 5px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    input[type="color"] {
+      width: 24px;
+      height: 22px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .swatch-strip {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .swatch {
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+      transition: transform 0.12s;
+    }
+
+    .swatch:hover {
+      transform: scale(1.15);
+      border-color: #fff;
+    }
+
+    /* CENTER CANVAS VIEWPORT */
+    .viewport-container {
+      display: flex;
+      flex-direction: column;
+      background: #06080c;
+      position: relative;
+      min-width: 0;
+      min-height: 0;
+    }
+
+    .ruler-top {
+      height: 20px;
+      background: #0d1119;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-left: 20px;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .viewport-middle {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+      position: relative;
+    }
+
+    .ruler-left {
+      width: 20px;
+      background: #0d1119;
+      border-right: 1px solid var(--border-subtle);
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .canvas-stage {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-image:
+        radial-gradient(circle at center, rgba(212, 175, 55, 0.05) 0%, transparent 70%),
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px, 24px 24px;
+    }
+
+    canvas#sacredCanvas {
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.85), 0 0 2px rgba(212, 175, 55, 0.35);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      cursor: crosshair;
+    }
+
+    .viewport-hud {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(13, 17, 26, 0.84);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 6px 10px;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+    }
+
+    .hud-title {
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+
+    .hud-detail {
+      color: var(--text-muted);
+    }
+
+    .viewport-controls {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      display: flex;
+      gap: 6px;
+      background: rgba(13, 17, 26, 0.88);
+      border: 1px solid var(--border-subtle);
+      padding: 5px 8px;
+      border-radius: 6px;
+      align-items: center;
+    }
+
+    .statusbar {
+      height: 26px;
+      background: #0d1119;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 6px var(--emerald);
+    }
+
+    /* RIGHT DOCK: GIMP LAYER STACK (STRATA) & LINGUA CODEX EDITOR */
+    .strata-toolbar {
+      display: flex;
+      gap: 5px;
+      padding: 7px 10px;
+      background: var(--bg-input);
+      border-bottom: 1px solid var(--border-subtle);
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .strata-list {
+      max-height: 225px;
+      overflow-y: auto;
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      border-bottom: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    .stratum-item {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 5px;
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+
+    .stratum-item:hover {
+      border-color: #3b4866;
+      background: #141a28;
+    }
+
+    .stratum-item.active {
+      border-color: var(--gold);
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.16), rgba(24, 30, 44, 0.9));
+      box-shadow: inset 2px 0 0 var(--gold-bright);
+    }
+
+    .stratum-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .eye-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      cursor: pointer;
+      font-size: 13px;
+      opacity: 0.85;
+      width: 20px;
+      text-align: center;
+    }
+
+    .eye-btn.hidden-layer {
+      opacity: 0.28;
+    }
+
+    .stratum-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      flex-shrink: 0;
+    }
+
+    .stratum-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .stratum-name {
+      font-weight: 700;
+      font-size: 11px;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stratum-meta {
+      font-size: 10px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    /* LINGUA CODEX (.LCX) LIVE EDITOR */
+    .lcx-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .lcx-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px;
+      background: var(--bg-input);
+      border-bottom: 1px solid var(--border-subtle);
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .lint-badge {
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .lint-valid {
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--emerald);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .lint-error {
+      background: rgba(244, 63, 94, 0.18);
+      color: var(--crimson);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+    }
+
+    textarea#lcxEditor {
+      flex: 1;
+      width: 100%;
+      background: #080b10;
+      color: #e2e8f0;
+      border: none;
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.5;
+      resize: none;
+      outline: none;
+      user-select: text;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .audit-panel {
+      height: 145px;
+      background: #0b0e15;
+      overflow-y: auto;
+      padding: 8px 10px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      flex-shrink: 0;
+    }
+
+    .audit-step {
+      padding: 3px 0;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .audit-agent {
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+
+    .audit-acc {
+      color: var(--cyan);
+    }
+
+    .audit-tool {
+      color: var(--purple);
+    }
+
+    .audit-mood {
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: 9px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--cyan);
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP COMMAND BAR -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-emblem">❦</div>
+      <div>
+        <div class="brand-title">Pictor Geometriae Sacrae</div>
+        <div class="brand-sub">Lingua Codex (.lcx) Multi-Layer Sacred Geometry Studio</div>
+      </div>
+    </div>
+
+    <div class="topbar-group">
+      <span class="topbar-label">Exemplar (.lcx):</span>
+      <select id="presetSelect" title="Select Pure Case-Ending Binding Sacred Geometry Program">
+        <option value="prog1">Programma I: Flos Vitae Aureus &amp; Semen Smaragdinum (flos-vitae-aureus.lcx)</option>
+        <option value="prog2">Programma II: Cubus Metatronis, Stella &amp; Arbor Vitae (cubus-metatronis-sacer.lcx)</option>
+        <option value="prog3">Programma III: Mandala Sri Yantra &amp; Torus Cosmicus (mandala-torus-cosmicus.lcx)</option>
+        <option value="cosmos">IV. Cosmos Aureus (4 Strata — Torus + Cubus + Flos + Semen)</option>
+        <option value="harmonia">V. Harmonia Sectionis Aureae Φ (3 Strata — Torus + Flos Maior + Flos Minor)</option>
+      </select>
+    </div>
+
+    <div class="topbar-group">
+      <span class="topbar-label">Fundus:</span>
+      <input type="color" id="bgColorInput" value="#090b10" title="Canvas Background Color (fundus)" />
+      <button class="btn active" id="btnGridToggle" title="Toggle Sacred Coordinate Grid (craticula)">⊞ Craticula</button>
+      <button class="btn active" id="btnPhiToggle" title="Toggle Golden Ratio Φ = 1.618 Compass Overlay">Φ Sectio Aurea</button>
+      <button class="btn" id="btnAnimateToggle" title="Toggle Harmonic Counter-Rotation Animation (Motus Perpetuus)">⟳ Motus Perpetuus</button>
+    </div>
+
+    <div class="topbar-group">
+      <button class="btn btn-gold" id="btnExportPNG" title="Download High-DPI Multi-Layer PNG">⬇ Exportare PNG</button>
+      <button class="btn btn-cyan" id="btnExportSVG" title="Download Clean Vector SVG">⬇ Exportare SVG</button>
+      <button class="btn btn-emerald" id="btnExportLCX" title="Download Lingua Codex (.lcx) Program">⬇ Exportare .lcx</button>
+    </div>
+  </header>
+
+  <!-- MAIN 3-COLUMN GIMP STUDIO WORKSPACE -->
+  <main class="workspace">
+    <!-- LEFT DOCK: GIMP TOOLBOX & ACTIVE LAYER VARIABLE INSPECTOR -->
+    <aside class="dock dock-left">
+      <div class="panel-header">
+        <span>Instrumenta (GIMP Toolbox)</span>
+        <span class="panel-header-sub" id="activeToolLabel">Movere</span>
+      </div>
+      <div class="toolbox-grid">
+        <button class="tool-btn active" data-tool="move" title="Drag on canvas to move active layer (offsetX, offsetY)">
+          <span class="tool-icon">✥</span><span>Movere (Move)</span>
+        </button>
+        <button class="tool-btn" data-tool="transform" title="Drag on canvas to rotate and scale active layer">
+          <span class="tool-icon">↻</span><span>Rotare &amp; Scalare</span>
+        </button>
+        <button class="tool-btn" data-tool="pan" title="Drag on canvas to pan viewport; scroll wheel to zoom">
+          <span class="tool-icon">✋</span><span>Prospectus (Pan)</span>
+        </button>
+        <button class="tool-btn" data-tool="measure" title="Inspect Golden Ratio Φ harmonic radii on canvas">
+          <span class="tool-icon">Φ</span><span>Mensura Aurea</span>
+        </button>
+      </div>
+
+      <div class="panel-header">
+        <span>Forma Sacra (8 Archetypes)</span>
+        <span class="panel-header-sub" id="activeShapeBadge">FlosVitae</span>
+      </div>
+      <div class="panel-body">
+        <div class="shape-grid" id="shapeCardsContainer"></div>
+
+        <!-- COLOR & BLEND CONTROLS -->
+        <div class="color-row">
+          <div class="color-box">
+            <div>
+              <div class="control-label">Color Lineae</div>
+              <div class="control-latin">color</div>
+            </div>
+            <input type="color" id="strokeColorInput" value="#d4af37" />
+          </div>
+          <div class="color-box">
+            <div>
+              <div class="control-label">Color Impleri</div>
+              <div class="control-latin">implere</div>
+            </div>
+            <input type="color" id="fillColorInput" value="#38bdf8" />
+          </div>
+        </div>
+
+        <div class="swatch-strip" id="colorSwatches"></div>
+
+        <!-- MAGNITUDO (SIZE) -->
+        <div class="control-group">
+          <div class="control-header">
+            <span class="control-label">Magnitudo (Radius) <span class="control-latin">magnitudo</span></span>
+            <span class="control-value" id="valSize">220 px</span>
+          </div>
+          <input type="range" id="sliderSize" min="40" max="420" step="1" value="220" />
+        </div>
+
+        <!-- ORDO (COMPLEXITY ORDER) -->
+        <div class="control-group">
+          <div class="control-header">
+            <span class="control-label">Ordo (Harmonic Order) <span class="control-latin">ordo</span></span>
+            <span class="control-value" id="valOrder">3</span>
+          </div>
+          <input type="range" id="sliderOrder" min="1" max="6" step="1" value="3" />
+        </div>
+
+        <!-- CRASSITUDO (STROKE WIDTH) -->
+        <div class="control-group">
+          <div class="control-header">
+            <span class="control-label">Crassitudo (Stroke) <span class="control-latin">crassitudo</span></span>
+            <span class="control-value" id="valStroke">1.6 px</span>
+          </div>
+          <input type="range" id="sliderStroke" min="0.4" max="10" step="0.2" value="1.6" />
+        </div>
+
+        <!-- ROTATIO (ROTATION) -->
+        <div class="control-group">
+          <div class="control-header">
+            <span class="control-label">Rotatio (Angle) <span class="control-latin">rotatio</span></span>
+            <span class="control-value" id="valRotation">0°</span>
+          </div>
+          <input type="range" id="sliderRotation" min="0" max="360" step="1" value="0" />
+        </div>
+
+        <!-- OPACITAS (OPACITY) -->
+        <div class="control-group">
+          <div class="control-header">
+            <span class="control-label">Opacitas (Layer Alpha) <span class="control-latin">opacitas</span></span>
+            <span class="control-value" id="valOpacity">92%</span>
+          </div>
+          <input type="range" id="sliderOpacity" min="5" max="100" step="1" value="92" />
+        </div>
+
+        <!-- FILL ALPHA -->
+        <div class="control-group">
+          <div class="control-header">
+            <span class="control-label">Opacitas Impleri (Fill) <span class="control-latin">interior</span></span>
+            <span class="control-value" id="valFillAlpha">8%</span>
+          </div>
+          <input type="range" id="sliderFillAlpha" min="0" max="80" step="1" value="8" />
+        </div>
+
+        <!-- FULGOR (GLOW) -->
+        <div class="control-group">
+          <div class="control-header">
+            <span class="control-label">Fulgor (Sacred Glow) <span class="control-latin">fulgor</span></span>
+            <span class="control-value" id="valGlow">14 px</span>
+          </div>
+          <input type="range" id="sliderGlow" min="0" max="40" step="1" value="14" />
+        </div>
+
+        <!-- MIXTURA (BLEND MODE) & DASH PATTERN -->
+        <div class="color-row">
+          <div>
+            <div class="control-header">
+              <span class="control-label">Mixtura (Blend)</span>
+            </div>
+            <select id="selectBlendMode" style="width: 100%;">
+              <option value="Normalis">Normalis (Normal)</option>
+              <option value="Additivus">Additivus (Lighter / Glow)</option>
+              <option value="Tegumentum">Tegumentum (Screen)</option>
+              <option value="Multiplicatus">Multiplicatus (Multiply)</option>
+              <option value="Superpositus">Superpositus (Overlay)</option>
+              <option value="Differentia">Differentia (Difference)</option>
+            </select>
+          </div>
+          <div>
+            <div class="control-header">
+              <span class="control-label">Linea (Dash)</span>
+            </div>
+            <select id="selectDash" style="width: 100%;">
+              <option value="Solida">Solida (Continuous)</option>
+              <option value="Puncta">Puncta (Sacred Dots)</option>
+              <option value="SectioAurea">Sectio Aurea (Φ Dash)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- ANIMATION SPEED -->
+        <div class="control-group" style="margin-top: 8px;">
+          <div class="control-header">
+            <span class="control-label">Celeritas Motus <span class="control-latin">celeritas</span></span>
+            <span class="control-value" id="valAnimSpeed">1.0x</span>
+          </div>
+          <input type="range" id="sliderAnimSpeed" min="0.2" max="4.0" step="0.2" value="1.0" />
+        </div>
+      </div>
+    </aside>
+
+    <!-- CENTER VIEWPORT: RULERS, INTERACTIVE MULTI-LAYER CANVAS, HUD -->
+    <section class="viewport-container">
+      <div class="ruler-top" id="rulerTop"></div>
+      <div class="viewport-middle">
+        <div class="ruler-left" id="rulerLeft"></div>
+        <div class="canvas-stage" id="canvasStage">
+          <canvas id="sacredCanvas" width="760" height="760"></canvas>
+
+          <div class="viewport-hud">
+            <div class="hud-title" id="hudActiveStratum">Stratum I: Flos Vitae</div>
+            <div class="hud-detail" id="hudGeometryStats">Strata: 4 | Vectores: 142 | Φ = 1.6180339887</div>
+          </div>
+
+          <div class="viewport-controls">
+            <button class="btn" id="btnCenterLayer" title="Reset active layer offset to (0,0)">⌖ Centrare Stratum</button>
+            <button class="btn" id="btnZoomOut" title="Zoom Out">−</button>
+            <span id="zoomLabel" style="font-family: var(--font-mono); width: 44px; text-align: center;">100%</span>
+            <button class="btn" id="btnZoomIn" title="Zoom In">+</button>
+            <button class="btn" id="btnZoomReset" title="Reset Zoom & Pan">1:1</button>
+          </div>
+        </div>
+      </div>
+      <footer class="statusbar">
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span id="statusWorkflow">Catena Accusativa: Magister → Faber → Probator → Scriba (Paratus)</span>
+        </div>
+        <div id="statusCoords">X: 0 | Y: 0 | r: 0.0 | θ: 0.0°</div>
+      </footer>
+    </section>
+
+    <!-- RIGHT DOCK: GIMP LAYER STACK (STRATA) & LIVE BIDIRECTIONAL LINGUA CODEX (.LCX) -->
+    <aside class="dock dock-right">
+      <div class="panel-header">
+        <span>Strata (GIMP Layer Stack)</span>
+        <span class="panel-header-sub" id="strataCountBadge">4 Strata</span>
+      </div>
+      <div class="strata-toolbar">
+        <button class="btn btn-gold" id="btnAddLayer" title="Add a new Sacred Geometry layer">+ Addere Stratum</button>
+        <button class="btn" id="btnDupLayer" title="Duplicate active layer">⧉ Duplicare</button>
+        <button class="btn" id="btnLayerUp" title="Move active layer up">↑ Surgere</button>
+        <button class="btn" id="btnLayerDown" title="Move active layer down">↓ Cadere</button>
+        <button class="btn" id="btnSoloLayer" title="Solo active layer / Show all">👁 Solum</button>
+        <button class="btn btn-danger" id="btnDelLayer" title="Delete active layer">✕ Delere</button>
+      </div>
+      <div class="strata-list" id="strataList"></div>
+
+      <!-- BIDIRECTIONAL LINGUA CODEX (.LCX) CODE EDITOR & HUMAN AUDIT LINTER -->
+      <div class="panel-header">
+        <span>Codex Vivus (.lcx Bidirectional Studio)</span>
+        <span class="lint-badge lint-valid" id="lintBadge">†. VALID — 0 Errors</span>
+      </div>
+      <div class="lcx-container">
+        <div class="lcx-toolbar">
+          <button class="btn btn-gold" id="btnRunLCX" title="Parse and execute .lcx code into GIMP layers and canvas">
+            ▶ Exsequi Codicem (.lcx → Pictura)
+          </button>
+          <button class="btn btn-cyan" id="btnSyncFromUI" title="Regenerate .lcx code from current GIMP layers">
+            ↻ Renovare ex Stratis (UI → .lcx)
+          </button>
+        </div>
+        <textarea id="lcxEditor" spellcheck="false"></textarea>
+        <div class="panel-header">
+          <span>Catena Accusativa &amp; Audit Log</span>
+          <span class="panel-header-sub" id="auditCountLabel">Human Audit Rule: Verified</span>
+        </div>
+        <div class="audit-panel" id="auditPanel"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    /***************************************************************************
+     * PICTOR GEOMETRIAE SACRAE — LINGUA CODEX (.LCX) MULTI-LAYER GIMP STUDIO
+     * Zero-dependency HTML5 Canvas 2D + Vector SVG + Bidirectional .lcx Engine
+     ***************************************************************************/
+
+    const PHI = (1 + Math.sqrt(5)) / 2; // 1.618033988749895
+    const SQRT3 = Math.sqrt(3);
+
+    const SACRED_SHAPES = {
+      FlosVitae: {
+        latin: "Flos Vitae",
+        english: "Flower of Life Lattice",
+        desc: "Hexagonal circle lattice of order 1..6 enclosed by twin sanctuary rings."
+      },
+      SemenVitae: {
+        latin: "Semen Vitae",
+        english: "Seed of Life (7 Circles)",
+        desc: "Seven genesis circles with inscribed hexagram and inner petals."
+      },
+      CubusMetatronis: {
+        latin: "Cubus Metatronis",
+        english: "Metatron's Cube (78 Chords)",
+        desc: "13 Fruit of Life centers joined by all 78 Platonic solid projection chords."
+      },
+      SriYantra: {
+        latin: "Sri Yantra",
+        english: "Sri Yantra Cosmos",
+        desc: "Bhupura outer sanctuary gates, 16 & 8 lotus petals, 9 interlocking triangles, Bindu."
+      },
+      StellaOctangula: {
+        latin: "Stella Octangula",
+        english: "Merkaba Star Tetrahedron",
+        desc: "Counter-rotating 3D-projected Masculine & Feminine tetrahedra in harmonic sphere."
+      },
+      ArborVitae: {
+        latin: "Arbor Vitae",
+        english: "Tree of Life (10 Sephirot)",
+        desc: "10 Sephirot spheres + hidden Daath joined by all 22 sacred pathways."
+      },
+      TorusSacer: {
+        latin: "Torus Sacer",
+        english: "Sacred Vortex Tube Torus",
+        desc: "Phase-rotated toroidal wave circles generating a harmonic interference field."
+      },
+      VesicaPiscis: {
+        latin: "Vesica Piscis",
+        english: "Vesica Piscis & Φ Mandorla",
+        desc: "Twin overlapping circles, √3 root rhombus, central mandorla, and Φ harmonic rings."
+      }
+    };
+
+    const BLEND_MAP = {
+      Normalis: "source-over",
+      Additivus: "lighter",
+      Tegumentum: "screen",
+      Multiplicatus: "multiply",
+      Superpositus: "overlay",
+      Differentia: "difference"
+    };
+
+    const SWATCH_COLORS = [
+      "#d4af37", "#f5d76e", "#38bdf8", "#a855f7", "#10b981",
+      "#f43f5e", "#f97316", "#eab308", "#ec4899", "#e2e8f0"
+    ];
+
+    const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
+
+    // Studio State
+    const state = {
+      bgColor: "#090b10",
+      showGrid: true,
+      showPhiCompass: true,
+      animate: false,
+      animSpeed: 1.0,
+      animPhase: 0,
+      zoom: 1.0,
+      panX: 0,
+      panY: 0,
+      activeTool: "move",
+      activeLayerId: 1,
+      nextLayerId: 10,
+      soloMode: false,
+      layers: [],
+      lastVectorCount: 0
+    };
+
+    // Built-in Multi-Layer Sacred Geometry Presets (Pure Case-Ending Binding Programs)
+    const PRESETS = {
+      prog1: {
+        bgColor: "#090b10",
+        layers: [
+          {
+            id: 1, name: "Stratum I: Flos Vitae", shape: "FlosVitae",
+            color: "#d4af37", fillColor: "#d4af37", fillAlpha: 8,
+            size: 255, strokeWidth: 2.0, order: 3, rotation: 0, opacity: 100,
+            blendMode: "Normalis", dashPattern: "Solida", glow: 16,
+            offsetX: 0, offsetY: 0, visible: true
+          },
+          {
+            id: 2, name: "Stratum II: Semen Vitae", shape: "SemenVitae",
+            color: "#10b981", fillColor: "#10b981", fillAlpha: 10,
+            size: 205, strokeWidth: 1.4, order: 2, rotation: 30, opacity: 90,
+            blendMode: "Additivus", dashPattern: "SectioAurea", glow: 18,
+            offsetX: 0, offsetY: 0, visible: true
+          },
+          {
+            id: 3, name: "Stratum III: Vesica Piscis", shape: "VesicaPiscis",
+            color: "#38bdf8", fillColor: "#38bdf8", fillAlpha: 6,
+            size: 145, strokeWidth: 0.9, order: 4, rotation: 0, opacity: 72,
+            blendMode: "Tegumentum", dashPattern: "Solida", glow: 14,
+            offsetX: 0, offsetY: 0, visible: true
+          }
+        ]
+      },
+      prog2: {
+        bgColor: "#090b10",
+        layers: [
+          {
+            id: 1, name: "Stratum I: Cubus Metatronis", shape: "CubusMetatronis",
+            color: "#38bdf8", fillColor: "#38bdf8", fillAlpha: 6,
+            size: 310, strokeWidth: 1.4, order: 4, rotation: 0, opacity: 90,
+            blendMode: "Normalis", dashPattern: "Solida", glow: 18,
+            offsetX: 0, offsetY: 0, visible: true
+          },
+          {
+            id: 2, name: "Stratum II: Stella Octangula", shape: "StellaOctangula",
+            color: "#a855f7", fillColor: "#a855f7", fillAlpha: 12,
+            size: 255, strokeWidth: 2.0, order: 3, rotation: 15, opacity: 100,
+            blendMode: "Additivus", dashPattern: "Solida", glow: 20,
+            offsetX: 0, offsetY: 0, visible: true
+          },
+          {
+            id: 3, name: "Stratum III: Arbor Vitae", shape: "ArborVitae",
+            color: "#d4af37", fillColor: "#d4af37", fillAlpha: 14,
+            size: 205, strokeWidth: 3.2, order: 3, rotation: 0, opacity: 100,
+            blendMode: "Additivus", dashPattern: "Solida", glow: 16,
+            offsetX: 0, offsetY: 0, visible: true
+          },
+          {
+            id: 4, name: "Stratum IV: Semen Vitae", shape: "SemenVitae",
+            color: "#e2e8f0", fillColor: "#e2e8f0", fillAlpha: 8,
+            size: 95, strokeWidth: 0.9, order: 2, rotation: 60, opacity: 72,
+            blendMode: "Tegumentum", dashPattern: "SectioAurea", glow: 12,
+            offsetX: 0, offsetY: 0, visible: true
+          }
+        ]
+      },
+      prog3: {
+        bgColor: "#090b10",
+        layers: [
+          {
+            id: 1, name: "Stratum I: Torus Sacer", shape: "TorusSacer",
+            color: "#a855f7", fillColor: "#a855f7", fillAlpha: 4,
+            size: 310, strokeWidth: 0.9, order: 5, rotation: 0, opacity: 72,
+            blendMode: "Additivus", dashPattern: "Solida", glow: 15,
+            offsetX: 0, offsetY: 0, visible: true
+          },
+          {
+            id: 2, name: "Stratum II: Flos Vitae", shape: "FlosVitae",
+            color: "#38bdf8", fillColor: "#38bdf8", fillAlpha: 5,
+            size: 255, strokeWidth: 1.4, order: 2, rotation: 45, opacity: 72,
+            blendMode: "Tegumentum", dashPattern: "Puncta", glow: 12,
+            offsetX: 0, offsetY: 0, visible: true
+          },
+          {
+            id: 3, name: "Stratum III: Sri Yantra", shape: "SriYantra",
+            color: "#d4af37", fillColor: "#f43f5e", fillAlpha: 10,
+            size: 255, strokeWidth: 2.0, order: 4, rotation: 0, opacity: 100,
+            blendMode: "Normalis", dashPattern: "Solida", glow: 20,
+            offsetX: 0, offsetY: 0, visible: true
+          },
+          {
+            id: 4, name: "Stratum IV: Vesica Piscis", shape: "VesicaPiscis",
+            color: "#f43f5e", fillColor: "#f43f5e", fillAlpha: 9,
+            size: 95, strokeWidth: 1.4, order: 3, rotation: 90, opacity: 90,
+            blendMode: "Additivus", dashPattern: "Solida", glow: 16,
+            offsetX: 0, offsetY: 0, visible: true
+          }
+        ]
+      },
+      cosmos: {
+        bgColor: "#090b10",
+        layers: [
+          {
+            id: 1, name: "Stratum I: Torus Sacer", shape: "TorusSacer",
+            color: "#a855f7", fillColor: "#a855f7", fillAlpha: 3,
+            size: 310, strokeWidth: 0.9, order: 3, rotation: 0, opacity: 50,
+            blendMode: "Additivus", dashPattern: "Solida", glow: 12,
+            offsetX: 0, offsetY: 0, visible: true
+          },
+          {
+            id: 2, name: "Stratum II: Cubus Metatronis", shape: "CubusMetatronis",
+            color: "#38bdf8", fillColor: "#38bdf8", fillAlpha: 5,
+            size: 255, strokeWidth: 1.4, order: 3, rotation: 30, opacity: 72,
+            blendMode: "Additivus", dashPattern: "Solida", glow: 14,
+            offsetX: 0, offsetY: 0, visible: true
+          },
+          {
+            id: 3, name: "Stratum III: Flos Vitae", shape: "FlosVitae",
+            color: "#d4af37", fillColor: "#d4af37", fillAlpha: 7,
+            size: 205, strokeWidth: 2.0, order: 3, rotation: 0, opacity: 100,
+            blendMode: "Normalis", dashPattern: "Solida", glow: 16,
+            offsetX: 0, offsetY: 0, visible: true
+          },
+          {
+            id: 4, name: "Stratum IV: Semen Vitae", shape: "SemenVitae",
+            color: "#10b981", fillColor: "#10b981", fillAlpha: 10,
+            size: 145, strokeWidth: 2.0, order: 2, rotation: 0, opacity: 90,
+            blendMode: "Additivus", dashPattern: "SectioAurea", glow: 18,
+            offsetX: 0, offsetY: 0, visible: true
+          }
+        ]
+      },
+      harmonia: {
+        bgColor: "#090b10",
+        layers: [
+          {
+            id: 1, name: "Stratum I: Torus Sacer", shape: "TorusSacer",
+            color: "#38bdf8", fillColor: "#38bdf8", fillAlpha: 4,
+            size: 310, strokeWidth: 0.9, order: 4, rotation: 0, opacity: 72,
+            blendMode: "Additivus", dashPattern: "Solida", glow: 15,
+            offsetX: 0, offsetY: 0, visible: true
+          },
+          {
+            id: 2, name: "Stratum II: Flos Vitae", shape: "FlosVitae",
+            color: "#d4af37", fillColor: "#d4af37", fillAlpha: 8,
+            size: 255, strokeWidth: 2.0, order: 4, rotation: 0, opacity: 100,
+            blendMode: "Normalis", dashPattern: "Solida", glow: 18,
+            offsetX: 0, offsetY: 0, visible: true
+          },
+          {
+            id: 3, name: "Stratum III: Flos Vitae", shape: "FlosVitae",
+            color: "#a855f7", fillColor: "#a855f7", fillAlpha: 10,
+            size: 145, strokeWidth: 1.4, order: 3, rotation: 30, opacity: 90,
+            blendMode: "Additivus", dashPattern: "SectioAurea", glow: 16,
+            offsetX: 0, offsetY: 0, visible: true
+          }
+        ]
+      }
+    };
+
+    const canvas = document.getElementById("sacredCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function getActiveLayer() {
+      return state.layers.find(l => l.id === state.activeLayerId) || state.layers[state.layers.length - 1];
+    }
+
+    function hexToRgba(hex, alphaPercent) {
+      const clean = (hex || "#d4af37").replace("#", "");
+      const num = parseInt(clean.length === 3
+        ? clean.split("").map(c => c + c).join("")
+        : clean, 16) || 0xd4af37;
+      const r = (num >> 16) & 255;
+      const g = (num >> 8) & 255;
+      const b = num & 255;
+      return `rgba(${r}, ${g}, ${b}, ${(alphaPercent / 100).toFixed(3)})`;
+    }
+
+    /***************************************************************************
+     * SACRED GEOMETRY MATHEMATICAL PRIMITIVE GENERATORS
+     * Returns an array of primitives:
+     *   { type: 'circle', x, y, r, fill: bool }
+     *   { type: 'line', x1, y1, x2, y2 }
+     *   { type: 'polygon', points: [[x,y], ...], fill: bool, close: true }
+     ***************************************************************************/
+    function generateSacredPrimitives(layer) {
+      const prims = [];
+      const R = Number(layer.size) || 220;
+      const order = Math.max(1, Math.min(6, Number(layer.order) || 3));
+      const shape = layer.shape || "FlosVitae";
+
+      if (shape === "FlosVitae") {
+        const step = R / (order + 0.5);
+        const centers = [];
+        for (let q = -order; q <= order; q++) {
+          for (let r = -order; r <= order; r++) {
+            const s = -q - r;
+            if (Math.max(Math.abs(q), Math.abs(r), Math.abs(s)) <= order) {
+              const cx = step * (q + r * 0.5);
+              const cy = step * (r * SQRT3 * 0.5);
+              centers.push([cx, cy]);
+            }
+          }
+        }
+        for (const [cx, cy] of centers) {
+          prims.push({ type: "circle", x: cx, y: cy, r: step, fill: true });
+        }
+        // Twin outer sanctuary rings
+        prims.push({ type: "circle", x: 0, y: 0, r: step * (order + 1), fill: false });
+        prims.push({ type: "circle", x: 0, y: 0, r: step * (order + 1.12), fill: false });
+      }
+
+      else if (shape === "SemenVitae") {
+        const r = R * 0.45;
+        prims.push({ type: "circle", x: 0, y: 0, r, fill: true });
+        const ringPts = [];
+        for (let i = 0; i < 6; i++) {
+          const a = (i * Math.PI) / 3;
+          const cx = r * Math.cos(a);
+          const cy = r * Math.sin(a);
+          ringPts.push([cx, cy]);
+          prims.push({ type: "circle", x: cx, y: cy, r, fill: true });
+        }
+        // Inscribed sacred hexagram
+        prims.push({
+          type: "polygon",
+          points: [ringPts[0], ringPts[2], ringPts[4]],
+          fill: false
+        });
+        prims.push({
+          type: "polygon",
+          points: [ringPts[1], ringPts[3], ringPts[5]],
+          fill: false
+        });
+        prims.push({ type: "circle", x: 0, y: 0, r: r * 2, fill: false });
+        prims.push({ type: "circle", x: 0, y: 0, r: r * 2.08, fill: false });
+      }
+
+      else if (shape === "CubusMetatronis") {
+        // 13 Fruit of Life centers: 1 center + 6 inner ring + 6 outer ring
+        const r = R / 5;
+        const centers = [[0, 0]];
+        for (let i = 0; i < 6; i++) {
+          const a = (i * Math.PI) / 3 - Math.PI / 2;
+          centers.push([2 * r * Math.cos(a), 2 * r * Math.sin(a)]);
+        }
+        for (let i = 0; i < 6; i++) {
+          const a = (i * Math.PI) / 3 - Math.PI / 2;
+          centers.push([4 * r * Math.cos(a), 4 * r * Math.sin(a)]);
+        }
+        // 13 feminine circles
+        for (const [cx, cy] of centers) {
+          prims.push({ type: "circle", x: cx, y: cy, r, fill: true });
+        }
+        // All 78 masculine connecting sacred chords (13 * 12 / 2 = 78)
+        for (let i = 0; i < centers.length; i++) {
+          for (let j = i + 1; j < centers.length; j++) {
+            prims.push({
+              type: "line",
+              x1: centers[i][0], y1: centers[i][1],
+              x2: centers[j][0], y2: centers[j][1]
+            });
+          }
+        }
+        prims.push({ type: "circle", x: 0, y: 0, r: 5 * r, fill: false });
+      }
+
+      else if (shape === "SriYantra") {
+        // Outer Bhupura Sanctuary Square + 4 T-Gates
+        const b = R * 0.96;
+        prims.push({
+          type: "polygon",
+          points: [[-b, -b], [b, -b], [b, b], [-b, b]],
+          fill: false
+        });
+        const b2 = R * 0.89;
+        prims.push({
+          type: "polygon",
+          points: [[-b2, -b2], [b2, -b2], [b2, b2], [-b2, b2]],
+          fill: false
+        });
+        // Concentric lotus enclosures
+        const rOuterLotus = R * 0.82;
+        const rMidLotus = R * 0.70;
+        const rInner = R * 0.58;
+        prims.push({ type: "circle", x: 0, y: 0, r: rOuterLotus, fill: false });
+        prims.push({ type: "circle", x: 0, y: 0, r: rMidLotus, fill: false });
+        prims.push({ type: "circle", x: 0, y: 0, r: rInner, fill: false });
+
+        // 16 outer lotus petals
+        for (let i = 0; i < 16; i++) {
+          const a1 = (i * 2 * Math.PI) / 16;
+          const aMid = ((i + 0.5) * 2 * Math.PI) / 16;
+          const a2 = ((i + 1) * 2 * Math.PI) / 16;
+          prims.push({
+            type: "polygon",
+            points: [
+              [rMidLotus * Math.cos(a1), rMidLotus * Math.sin(a1)],
+              [rOuterLotus * Math.cos(aMid), rOuterLotus * Math.sin(aMid)],
+              [rMidLotus * Math.cos(a2), rMidLotus * Math.sin(a2)]
+            ],
+            fill: true
+          });
+        }
+        // 8 inner lotus petals
+        for (let i = 0; i < 8; i++) {
+          const a1 = (i * 2 * Math.PI) / 8;
+          const aMid = ((i + 0.5) * 2 * Math.PI) / 8;
+          const a2 = ((i + 1) * 2 * Math.PI) / 8;
+          prims.push({
+            type: "polygon",
+            points: [
+              [rInner * Math.cos(a1), rInner * Math.sin(a1)],
+              [rMidLotus * Math.cos(aMid), rMidLotus * Math.sin(aMid)],
+              [rInner * Math.cos(a2), rInner * Math.sin(a2)]
+            ],
+            fill: true
+          });
+        }
+
+        // 9 Interlocking Shiva (4 upward) and Shakti (5 downward) triangles
+        const shivaScales = [0.56, 0.43, 0.31, 0.19];
+        for (const s of shivaScales) {
+          const h = rInner * s;
+          prims.push({
+            type: "polygon",
+            points: [
+              [0, -h * 1.65],
+              [-h * 1.45, h * 0.95],
+              [h * 1.45, h * 0.95]
+            ],
+            fill: true
+          });
+        }
+        const shaktiScales = [0.57, 0.46, 0.35, 0.24, 0.13];
+        for (const s of shaktiScales) {
+          const h = rInner * s;
+          prims.push({
+            type: "polygon",
+            points: [
+              [0, h * 1.68],
+              [-h * 1.42, -h * 0.92],
+              [h * 1.42, -h * 0.92]
+            ],
+            fill: true
+          });
+        }
+        // Central Bindu
+        prims.push({ type: "circle", x: 0, y: 0, r: R * 0.025, fill: true });
+      }
+
+      else if (shape === "StellaOctangula") {
+        // 3D-projected counter-rotating Masculine & Feminine Tetrahedra (Merkaba)
+        prims.push({ type: "circle", x: 0, y: 0, r: R, fill: false });
+        prims.push({ type: "circle", x: 0, y: 0, r: R / PHI, fill: false });
+
+        const apexUp = [0, -R];
+        const baseUp = [
+          [-R * SQRT3 * 0.5, R * 0.5],
+          [R * SQRT3 * 0.5, R * 0.5],
+          [0, R * 0.22]
+        ];
+        prims.push({ type: "polygon", points: [apexUp, baseUp[0], baseUp[1]], fill: true });
+        for (const b of baseUp) {
+          prims.push({ type: "line", x1: apexUp[0], y1: apexUp[1], x2: b[0], y2: b[1] });
+        }
+        prims.push({ type: "polygon", points: baseUp, fill: false });
+
+        const apexDown = [0, R];
+        const baseDown = [
+          [-R * SQRT3 * 0.5, -R * 0.5],
+          [R * SQRT3 * 0.5, -R * 0.5],
+          [0, -R * 0.22]
+        ];
+        prims.push({ type: "polygon", points: [apexDown, baseDown[0], baseDown[1]], fill: true });
+        for (const b of baseDown) {
+          prims.push({ type: "line", x1: apexDown[0], y1: apexDown[1], x2: b[0], y2: b[1] });
+        }
+        prims.push({ type: "polygon", points: baseDown, fill: false });
+
+        // Vertex energetic spheres
+        const nodes = [apexUp, apexDown, baseUp[0], baseUp[1], baseDown[0], baseDown[1], [0, 0]];
+        for (const [nx, ny] of nodes) {
+          prims.push({ type: "circle", x: nx, y: ny, r: R * 0.055, fill: true });
+        }
+      }
+
+      else if (shape === "ArborVitae") {
+        // 10 Sephirot + Daath along the 3 Pillars (Mercy, Equilibrium, Severity)
+        const w = R * 0.48;
+        const h = R * 0.86;
+        const rSeph = R * 0.115;
+        const sephirot = [
+          [0, -h],               // 0: Kether
+          [w, -h * 0.65],        // 1: Chokmah
+          [-w, -h * 0.65],       // 2: Binah
+          [w, -h * 0.18],        // 3: Chesed
+          [-w, -h * 0.18],       // 4: Geburah
+          [0, 0],                // 5: Tiphereth
+          [w, h * 0.32],         // 6: Netzach
+          [-w, h * 0.32],        // 7: Hod
+          [0, h * 0.58],         // 8: Yesod
+          [0, h]                 // 9: Malkuth
+        ];
+        const paths22 = [
+          [0, 1], [0, 2], [0, 5], [1, 2], [1, 3], [1, 5], [2, 4], [2, 5],
+          [3, 4], [3, 5], [3, 6], [4, 5], [4, 7], [5, 6], [5, 7], [5, 8],
+          [6, 7], [6, 8], [6, 9], [7, 8], [7, 9], [8, 9]
+        ];
+        for (const [a, b] of paths22) {
+          prims.push({
+            type: "line",
+            x1: sephirot[a][0], y1: sephirot[a][1],
+            x2: sephirot[b][0], y2: sephirot[b][1]
+          });
+        }
+        // Hidden Daath
+        prims.push({ type: "circle", x: 0, y: -h * 0.42, r: rSeph * 0.72, fill: false });
+        for (const [sx, sy] of sephirot) {
+          prims.push({ type: "circle", x: sx, y: sy, r: rSeph, fill: true });
+          prims.push({ type: "circle", x: sx, y: sy, r: rSeph * 0.62, fill: false });
+        }
+      }
+
+      else if (shape === "TorusSacer") {
+        // Tube Torus: N = order * 12 rotated circles around toroidal ring
+        const count = order * 12;
+        const rMajor = R * 0.44;
+        const rTube = R * 0.52;
+        for (let i = 0; i < count; i++) {
+          const a = (i * 2 * Math.PI) / count;
+          prims.push({
+            type: "circle",
+            x: rMajor * Math.cos(a),
+            y: rMajor * Math.sin(a),
+            r: rTube,
+            fill: false
+          });
+        }
+        prims.push({ type: "circle", x: 0, y: 0, r: rMajor + rTube, fill: false });
+        prims.push({ type: "circle", x: 0, y: 0, r: Math.abs(rTube - rMajor), fill: true });
+      }
+
+      else if (shape === "VesicaPiscis") {
+        // Twin circles of radius r separated by r
+        const r = R * 0.56;
+        const d = r * 0.5;
+        prims.push({ type: "circle", x: -d, y: 0, r, fill: true });
+        prims.push({ type: "circle", x: d, y: 0, r, fill: true });
+        // √3 root rhombus & axes
+        const h = r * SQRT3 * 0.5;
+        prims.push({
+          type: "polygon",
+          points: [[-d, 0], [0, -h], [d, 0], [0, h]],
+          fill: true
+        });
+        prims.push({ type: "line", x1: -d - r, y1: 0, x2: d + r, y2: 0 });
+        prims.push({ type: "line", x1: 0, y1: -h, x2: 0, y2: h });
+        // Harmonic Golden Ratio Φ circles
+        for (let k = 1; k <= order; k++) {
+          prims.push({ type: "circle", x: 0, y: 0, r: h / Math.pow(PHI, k - 1), fill: false });
+        }
+        prims.push({ type: "circle", x: 0, y: 0, r: d + r, fill: false });
+      }
+
+      return prims;
+    }
+
+    /***************************************************************************
+     * HIGH-DPI CANVAS 2D MULTI-LAYER RENDERER
+     ***************************************************************************/
+    function renderStudio() {
+      const W = canvas.width;
+      const H = canvas.height;
+      const cx = W / 2 + state.panX;
+      const cy = H / 2 + state.panY;
+
+      ctx.save();
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = state.bgColor;
+      ctx.fillRect(0, 0, W, H);
+
+      // Optional Sacred Polar & Cartesian Grid (craticula)
+      if (state.showGrid) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.scale(state.zoom, state.zoom);
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.11)";
+        ctx.lineWidth = 1 / state.zoom;
+        const step = 40;
+        for (let x = -360; x <= 360; x += step) {
+          ctx.beginPath();
+          ctx.moveTo(x, -360);
+          ctx.lineTo(x, 360);
+          ctx.stroke();
+        }
+        for (let y = -360; y <= 360; y += step) {
+          ctx.beginPath();
+          ctx.moveTo(-360, y);
+          ctx.lineTo(360, y);
+          ctx.stroke();
+        }
+        // Polar diagonals
+        for (let a = 0; a < 6; a++) {
+          const ang = (a * Math.PI) / 6;
+          ctx.beginPath();
+          ctx.moveTo(-360 * Math.cos(ang), -360 * Math.sin(ang));
+          ctx.lineTo(360 * Math.cos(ang), 360 * Math.sin(ang));
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Render every visible layer from bottom to top
+      let totalVectors = 0;
+      const activeId = state.activeLayerId;
+
+      state.layers.forEach((layer, idx) => {
+        if (!layer.visible) return;
+        if (state.soloMode && layer.id !== activeId) return;
+
+        const prims = generateSacredPrimitives(layer);
+        totalVectors += prims.length;
+
+        ctx.save();
+        ctx.translate(cx + (layer.offsetX || 0) * state.zoom, cy + (layer.offsetY || 0) * state.zoom);
+        ctx.scale(state.zoom, state.zoom);
+
+        const dir = idx % 2 === 0 ? 1 : -1;
+        const animOffset = state.animate ? state.animPhase * dir * (0.6 + idx * 0.25) : 0;
+        const angleRad = (((Number(layer.rotation) || 0) + animOffset) * Math.PI) / 180;
+        ctx.rotate(angleRad);
+
+        ctx.globalCompositeOperation = BLEND_MAP[layer.blendMode] || "source-over";
+        ctx.globalAlpha = Math.max(0, Math.min(1, (Number(layer.opacity) || 90) / 100));
+        ctx.strokeStyle = layer.color || "#d4af37";
+        ctx.fillStyle = hexToRgba(layer.fillColor || layer.color, Number(layer.fillAlpha) || 0);
+        ctx.lineWidth = Number(layer.strokeWidth) || 1.5;
+
+        if (layer.dashPattern === "Puncta") {
+          ctx.setLineDash([3, 6]);
+        } else if (layer.dashPattern === "SectioAurea") {
+          ctx.setLineDash([13, 8, 5, 8]);
+        } else {
+          ctx.setLineDash([]);
+        }
+
+        const glow = Number(layer.glow) || 0;
+        if (glow > 0) {
+          ctx.shadowColor = layer.color || "#d4af37";
+          ctx.shadowBlur = glow;
+        }
+
+        for (const p of prims) {
+          ctx.beginPath();
+          if (p.type === "circle") {
+            ctx.arc(p.x, p.y, Math.max(0.5, p.r), 0, Math.PI * 2);
+            if (p.fill && layer.fillAlpha > 0) ctx.fill();
+            ctx.stroke();
+          } else if (p.type === "line") {
+            ctx.moveTo(p.x1, p.y1);
+            ctx.lineTo(p.x2, p.y2);
+            ctx.stroke();
+          } else if (p.type === "polygon" && p.points.length > 1) {
+            ctx.moveTo(p.points[0][0], p.points[0][1]);
+            for (let i = 1; i < p.points.length; i++) {
+              ctx.lineTo(p.points[i][0], p.points[i][1]);
+            }
+            ctx.closePath();
+            if (p.fill && layer.fillAlpha > 0) ctx.fill();
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+      });
+
+      // Optional Golden Ratio Φ = 1.6180339887 Compass Overlay
+      if (state.showPhiCompass) {
+        const active = getActiveLayer();
+        const baseR = active ? Number(active.size) || 220 : 220;
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.scale(state.zoom, state.zoom);
+        ctx.strokeStyle = "rgba(212, 175, 55, 0.28)";
+        ctx.setLineDash([4, 4]);
+        ctx.lineWidth = 1 / state.zoom;
+
+        const phiRadii = [baseR * PHI, baseR, baseR / PHI, baseR / (PHI * PHI)];
+        phiRadii.forEach((r, i) => {
+          ctx.beginPath();
+          ctx.arc(0, 0, r, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.fillStyle = "rgba(245, 215, 110, 0.65)";
+          ctx.font = `${10 / state.zoom}px monospace`;
+          const labels = ["R·Φ", "R", "R/Φ", "R/Φ²"];
+          ctx.fillText(labels[i], 4, -r - 3);
+        });
+        ctx.restore();
+      }
+
+      ctx.restore();
+
+      state.lastVectorCount = totalVectors;
+      const active = getActiveLayer();
+      if (active) {
+        document.getElementById("hudActiveStratum").textContent =
+          `${active.name} [${active.shape}]`;
+      }
+      document.getElementById("hudGeometryStats").textContent =
+        `Strata: ${state.layers.length} | Vectores: ${totalVectors} | Φ = ${PHI.toFixed(7)}`;
+    }
+
+    /***************************************************************************
+     * VECTOR SVG EXPORT GENERATOR
+     ***************************************************************************/
+    function generateSVGString() {
+      const W = 800;
+      const H = 800;
+      const cx = W / 2;
+      const cy = H / 2;
+      const parts = [
+        `<?xml version="1.0" encoding="UTF-8"?>`,
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`,
+        `  <title>Pictor Geometriae Sacrae — Lingua Codex (.lcx)</title>`,
+        `  <rect width="100%" height="100%" fill="${state.bgColor}" />`
+      ];
+
+      state.layers.forEach(layer => {
+        if (!layer.visible) return;
+        const prims = generateSacredPrimitives(layer);
+        const tx = cx + (layer.offsetX || 0);
+        const ty = cy + (layer.offsetY || 0);
+        const rot = Number(layer.rotation) || 0;
+        const op = ((Number(layer.opacity) || 90) / 100).toFixed(2);
+        const fillOp = ((Number(layer.fillAlpha) || 0) / 100).toFixed(2);
+        const dashAttr = layer.dashPattern === "Puncta"
+          ? ` stroke-dasharray="3,6"`
+          : layer.dashPattern === "SectioAurea"
+          ? ` stroke-dasharray="13,8,5,8"`
+          : "";
+
+        parts.push(
+          `  <g id="stratum-${layer.id}" transform="translate(${tx},${ty}) rotate(${rot})" opacity="${op}" stroke="${layer.color}" stroke-width="${layer.strokeWidth}"${dashAttr}>`
+        );
+        for (const p of prims) {
+          const fillVal = p.fill && layer.fillAlpha > 0
+            ? `fill="${layer.fillColor || layer.color}" fill-opacity="${fillOp}"`
+            : `fill="none"`;
+          if (p.type === "circle") {
+            parts.push(`    <circle cx="${p.x.toFixed(2)}" cy="${p.y.toFixed(2)}" r="${p.r.toFixed(2)}" ${fillVal} />`);
+          } else if (p.type === "line") {
+            parts.push(`    <line x1="${p.x1.toFixed(2)}" y1="${p.y1.toFixed(2)}" x2="${p.x2.toFixed(2)}" y2="${p.y2.toFixed(2)}" />`);
+          } else if (p.type === "polygon") {
+            const pts = p.points.map(pt => `${pt[0].toFixed(2)},${pt[1].toFixed(2)}`).join(" ");
+            parts.push(`    <polygon points="${pts}" ${fillVal} />`);
+          }
+        }
+        parts.push(`  </g>`);
+      });
+
+      parts.push(`</svg>`);
+      return parts.join("\n");
+    }
+
+    /***************************************************************************
+     * PURE CASE-ENDING BINDING LINGUA CODEX (.LCX) COMPILER & HUMAN AUDIT LINTER
+     * - Zero Python semantics, zero string/number literals, zero assignment syntax.
+     * - Free word-order morphological binding across Nominative, Accusative,
+     *   Genitive, Dative, Ablative cases + Imperative/Subjunctive/Indicative moods.
+     ***************************************************************************/
+    const PYTHON_BARBARISMS = new Set([
+      "import", "from", "def", "class", "return", "yield", "lambda",
+      "if", "elif", "else", "for", "while", "break", "continue", "pass",
+      "try", "except", "finally", "raise", "with", "as", "assert",
+      "del", "global", "nonlocal", "True", "False", "None", "and", "or", "not", "is",
+      "async", "await", "print", "self", "dict", "list", "tuple", "str", "int", "float", "bool",
+      "eval", "exec", "compile", "getattr", "setattr", "__import__"
+    ]);
+
+    const NOMINATIVE_AGENTS = new Set([
+      "magister", "faber", "pictor", "explorator", "probator", "scriba",
+      "custos", "nuntius", "index", "iudex", "artifex", "architectus"
+    ]);
+
+    const ACCUSATIVE_SHAPE_MAP = {
+      florem: "FlosVitae",
+      semen: "SemenVitae",
+      cubum: "CubusMetatronis",
+      mandalam: "SriYantra",
+      yantram: "SriYantra",
+      stellam: "StellaOctangula",
+      merkabam: "StellaOctangula",
+      arborem: "ArborVitae",
+      torum: "TorusSacer",
+      vesicam: "VesicaPiscis"
+    };
+
+    const SHAPE_TO_ACCUSATIVE = {
+      FlosVitae: { noun: "florem", fem: false },
+      SemenVitae: { noun: "semen", fem: false },
+      CubusMetatronis: { noun: "cubum", fem: false },
+      SriYantra: { noun: "mandalam", fem: true },
+      StellaOctangula: { noun: "stellam", fem: true },
+      ArborVitae: { noun: "arborem", fem: true },
+      TorusSacer: { noun: "torum", fem: false },
+      VesicaPiscis: { noun: "vesicam", fem: true }
+    };
+
+    const NOMINATIVE_SHAPE_TRAPS = {
+      flos: "florem",
+      cubus: "cubum",
+      mandala: "mandalam",
+      yantra: "yantram",
+      stella: "stellam",
+      merkaba: "merkabam",
+      arbor: "arborem",
+      torus: "torum",
+      vesica: "vesicam"
+    };
+
+    const COLOR_TO_LATIN = [
+      { hex: "#d4af37", abl: "aureo", accM: "aureum", accF: "auream" },
+      { hex: "#f5d76e", abl: "aureo", accM: "aureum", accF: "auream" },
+      { hex: "#38bdf8", abl: "caeruleo", accM: "caeruleum", accF: "caeruleam" },
+      { hex: "#a855f7", abl: "purpureo", accM: "purpureum", accF: "purpuream" },
+      { hex: "#10b981", abl: "smaragdino", accM: "smaragdinum", accF: "smaragdinam" },
+      { hex: "#f43f5e", abl: "rubro", accM: "rubrum", accF: "rubram" },
+      { hex: "#ec4899", abl: "rubro", accM: "rubrum", accF: "rubram" },
+      { hex: "#e2e8f0", abl: "argenteo", accM: "argenteum", accF: "argenteam" },
+      { hex: "#f59e0b", abl: "cupreo", accM: "cupreum", accF: "cupream" },
+      { hex: "#f97316", abl: "cupreo", accM: "cupreum", accF: "cupream" },
+      { hex: "#eab308", abl: "aureo", accM: "aureum", accF: "auream" },
+      { hex: "#090b10", abl: "obscuro", accM: "obscurum", accF: "obscuram" }
+    ];
+
+    const ABL_COLOR_HEX = {
+      aureo: "#d4af37", aurea: "#d4af37", aureum: "#d4af37", auream: "#d4af37",
+      caeruleo: "#38bdf8", caerulea: "#38bdf8", caeruleum: "#38bdf8", caeruleam: "#38bdf8",
+      purpureo: "#a855f7", purpurea: "#a855f7", purpureum: "#a855f7", purpuream: "#a855f7",
+      smaragdino: "#10b981", smaragdina: "#10b981", smaragdinum: "#10b981", smaragdinam: "#10b981",
+      rubro: "#f43f5e", rubra: "#f43f5e", rubrum: "#f43f5e", rubram: "#f43f5e",
+      argenteo: "#e2e8f0", argentea: "#e2e8f0", argenteum: "#e2e8f0", argenteam: "#e2e8f0",
+      cupreo: "#f59e0b", cuprea: "#f59e0b", cupreum: "#f59e0b", cupream: "#f59e0b",
+      obscuro: "#090b10", obscura: "#090b10"
+    };
+
+    const ABL_SIZE_PX = {
+      maxima: 310, maximo: 310, maximum: 310, maximam: 310,
+      magna: 255, magno: 255, magnum: 255, magnam: 255,
+      media: 205, medio: 205, medium: 205, mediam: 205,
+      parva: 145, parvo: 145, parvum: 145, parvam: 145,
+      minima: 95, minimo: 95, minimum: 95, minimam: 95
+    };
+
+    const ABL_ORDER_NUM = {
+      primo: 1, prima: 1,
+      secundo: 2, secunda: 2,
+      tertio: 3, tertia: 3,
+      quarto: 4, quarta: 4,
+      quinto: 5, quinta: 5,
+      sexto: 6, sexta: 6
+    };
+
+    const ORDER_TO_ABL = ["primo", "primo", "secundo", "tertio", "quarto", "quinto", "sexto"];
+
+    const ABL_ANGLE_DEG = {
+      nullo: 0,
+      primo: 15,
+      secundo: 30,
+      tertio: 45,
+      quarto: 60,
+      quinto: 90,
+      sexto: 180
+    };
+
+    const ABL_STROKE_WIDTH = {
+      subtili: 0.9,
+      tenui: 1.4,
+      media: 2.0,
+      crassa: 3.2,
+      densa: 4.5
+    };
+
+    const ABL_OPACITY_VAL = {
+      pleno: 100,
+      claro: 90,
+      medio: 72,
+      tenui: 50,
+      occulto: 0
+    };
+
+    const DATIVE_ORDINALS = ["primo", "secundo", "tertio", "quarto", "quinto", "sexto"];
+
+    const VERB_MOODS = {
+      // Imperative
+      delinea: "Imperative", pinge: "Imperative", verte: "Imperative",
+      scala: "Imperative", orna: "Imperative", inscribe: "Imperative",
+      compone: "Imperative", purga: "Imperative", scribe: "Imperative",
+      proba: "Imperative", siste: "Imperative",
+      // Subjunctive
+      delineet: "Subjunctive", pingat: "Subjunctive", vertat: "Subjunctive",
+      scalet: "Subjunctive", ornet: "Subjunctive", inscribat: "Subjunctive",
+      componat: "Subjunctive", purget: "Subjunctive", scribat: "Subjunctive",
+      probet: "Subjunctive", conetur: "Subjunctive", nuntiet: "Subjunctive",
+      succedat: "Subjunctive", deficiat: "Subjunctive", cadat: "Subjunctive",
+      // Indicative
+      delineat: "Indicative", pingit: "Indicative", vertit: "Indicative",
+      scalat: "Indicative", ornat: "Indicative", inscribit: "Indicative",
+      componit: "Indicative", purgat: "Indicative", congregat: "Indicative",
+      scribit: "Indicative", probat: "Indicative", tradit: "Indicative",
+      reddit: "Indicative", dat: "Indicative"
+    };
+
+    function hexToLatinColorMeta(hex) {
+      const lower = (hex || "#d4af37").toLowerCase();
+      const exact = COLOR_TO_LATIN.find(c => c.hex === lower);
+      if (exact) return exact;
+      // Find nearest RGB match
+      const parseRgb = h => {
+        const clean = h.replace("#", "");
+        const n = parseInt(clean, 16) || 0xd4af37;
+        return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+      };
+      const [r1, g1, b1] = parseRgb(lower);
+      let best = COLOR_TO_LATIN[0];
+      let bestDist = Infinity;
+      for (const c of COLOR_TO_LATIN) {
+        const [r2, g2, b2] = parseRgb(c.hex);
+        const d = (r1 - r2) ** 2 + (g1 - g2) ** 2 + (b1 - b2) ** 2;
+        if (d < bestDist) {
+          bestDist = d;
+          best = c;
+        }
+      }
+      return best;
+    }
+
+    function sizeToAblative(px) {
+      const s = Number(px) || 205;
+      if (s >= 285) return "maxima";
+      if (s >= 230) return "magna";
+      if (s >= 175) return "media";
+      if (s >= 120) return "parva";
+      return "minima";
+    }
+
+    function strokeToAblative(sw) {
+      const w = Number(sw) || 1.5;
+      if (w <= 1.1) return "subtili";
+      if (w <= 1.7) return "tenui";
+      if (w <= 2.6) return "media";
+      if (w <= 3.8) return "crassa";
+      return "densa";
+    }
+
+    function angleToAblative(deg) {
+      const d = ((Number(deg) || 0) % 360 + 360) % 360;
+      if (d < 8) return "nullo";
+      if (d < 23) return "primo";
+      if (d < 38) return "secundo";
+      if (d < 53) return "tertio";
+      if (d < 75) return "quarto";
+      if (d < 135) return "quinto";
+      return "sexto";
+    }
+
+    function opacityToAblative(op, visible) {
+      if (!visible || Number(op) <= 5) return "occulto";
+      const o = Number(op) || 90;
+      if (o >= 95) return "pleno";
+      if (o >= 80) return "claro";
+      if (o >= 60) return "medio";
+      return "tenui";
+    }
+
+    function blendToAblativeTool(blend) {
+      if (blend === "Additivus") return "per Fulgorem";
+      if (blend === "Tegumentum") return "per Tegumentum";
+      if (blend === "Multiplicatus") return "per Umbram";
+      if (blend === "Differentia") return "per Differentiam";
+      return "per Pennicillum";
+    }
+
+    function generateLCXFromState() {
+      const lines = [
+        `Principio,`,
+        `NOTE: Open the pure case-ending Lingua Codex sacred geometry studio session.`,
+        `Magister per Regulam Circinumque opus geometriae sacrae fundamento obscuro componit.`,
+        `NOTE: The supervisor agent composes the sacred geometry work onto the dark foundation using straightedge & compass.`
+      ];
+
+      state.layers.forEach((layer, idx) => {
+        const dativeOrd = DATIVE_ORDINALS[idx] || "sexto";
+        const shapeMeta = SHAPE_TO_ACCUSATIVE[layer.shape] || SHAPE_TO_ACCUSATIVE.FlosVitae;
+        const colorMeta = hexToLatinColorMeta(layer.color);
+        const accColor = shapeMeta.fem ? colorMeta.accF : colorMeta.accM;
+        const ablSize = sizeToAblative(layer.size);
+        const ablOrder = ORDER_TO_ABL[Math.max(1, Math.min(6, Math.round(layer.order)))] || "tertio";
+        const ablStroke = strokeToAblative(layer.strokeWidth);
+        const ablAngle = angleToAblative(layer.rotation);
+        const ablOpacity = opacityToAblative(layer.opacity, layer.visible);
+        const ablBlendTool = blendToAblativeTool(layer.blendMode);
+
+        // Sentence 1: Faber draws the accusative shape onto the dative layer with ablative compass, size, order, stroke
+        lines.push(
+          `Faber strato ${dativeOrd} ${shapeMeta.noun} ${accColor} per Circinum magnitudine ${ablSize} ordine ${ablOrder} linea ${ablStroke} delineat.`,
+          `NOTE: The artisan agent draws the ${shapeMeta.noun} onto layer ${dativeOrd} via compass at ${ablSize} scale, harmonic order ${ablOrder}, & ${ablStroke} line weight.`
+        );
+
+        // Sentence 2: Pictor chains the accusative shape implicitly and applies ablative pigment, blend mode, rotation, opacity
+        lines.push(
+          `Pictor strato ${dativeOrd} ${ablBlendTool} colore ${colorMeta.abl} angulo ${ablAngle} lumine ${ablOpacity} pingit.`,
+          `NOTE: The painter agent receives the chained accusative shape onto layer ${dativeOrd}, colouring it via ${ablBlendTool} at angle ${ablAngle} & ${ablOpacity} luminance.`
+        );
+      });
+
+      lines.push(
+        `Si opusgeometriae deficiat, Probator Magistro errorem per Probationem nuntiet.`,
+        `NOTE: Conditional subjunctive check: should the geometry work fail, the verifier reports the error unto the supervisor.`,
+        `Probator harmoniam sectionis aureae per Probationem ab erroribus purgat.`,
+        `NOTE: The verifier agent purifies the Golden Ratio harmonic proportions of any geometric errors.`,
+        `Scriba tabulam compositam Magistro per Tabulam tradit.`,
+        `NOTE: The scribe agent delivers the completed multi-layer canvas composition unto the supervisor.`,
+        `Amen.`,
+        `NOTE: Conclude the pure case-ending Lingua Codex sacred geometry workflow.`
+      );
+
+      return lines.join("\n");
+    }
+
+    function parseAndExecuteLCX(codeText, updateLayersFromCode = true) {
+      const rawLines = codeText.split(/\r?\n/);
+      const nonEmpty = [];
+      rawLines.forEach((text, idx) => {
+        const trimmed = text.trim();
+        if (trimmed.length > 0) {
+          nonEmpty.push({ lineNo: idx + 1, text: trimmed });
+        }
+      });
+
+      const errors = [];
+      const auditSteps = [];
+      const parsedLayersByOrdinal = {};
+      let chainedShapeKey = "FlosVitae";
+      let chainedAccNoun = "florem";
+      let activeOrdinalIdx = 0;
+
+      let i = 0;
+      while (i < nonEmpty.length) {
+        const curr = nonEmpty[i];
+
+        if (/^NOTE:/i.test(curr.text)) {
+          errors.push(
+            `Error Regulae Auditus (Versus ${curr.lineNo}): Nota 'NOTE:' sine sententia Latina praecedenti reperta est. [Gloss: Human Audit Rule Error (Line ${curr.lineNo}): Orphan 'NOTE:' line without a preceding Latin statement.]`
+          );
+          i++;
+          continue;
+        }
+
+        const next = nonEmpty[i + 1];
+        if (!next || !/^NOTE:\s*(.+)/i.test(next.text)) {
+          errors.push(
+            `Error Regulae Auditus (Versus ${curr.lineNo}): Sententia Latina '${curr.text}' sine nota explicativa 'NOTE:' scripta est. [Gloss: Human Audit Rule Error (Line ${curr.lineNo}): Latin statement '${curr.text}' is missing its mandatory 'NOTE:' explanation line.]`
+          );
+        }
+
+        const latin = curr.text;
+        const noteText = (next && /^NOTE:\s*(.+)/i.test(next.text))
+          ? next.text.replace(/^NOTE:\s*/i, "")
+          : "(Missing NOTE)";
+
+        // 1. Check for Raw Expression / Literal Escape Hatches (quotes, hex literals, digits, =,Crea/Fac)
+        const rawLiteralMatch = latin.match(/("[^"]*"|'[^']*'|#[0-9a-fA-F]{3,8}|\b\d+\b|[=+{}\[\]])/);
+        if (rawLiteralMatch) {
+          const tok = rawLiteralMatch[1];
+          errors.push(
+            `Error Syntaxis Alienae (Versus ${curr.lineNo}): Expressio cruda aut nota aliena '${tok}' vetita est; omnes operationes per casus Latinos declarari debent. [Gloss: Foreign Syntax Error (Line ${curr.lineNo}): Raw expression or literal '${tok}' is forbidden; all operations must be expressed through Latin case endings.]`
+          );
+        }
+
+        const rawWords = latin
+          .replace(/[.,;:!?]/g, " ")
+          .trim()
+          .split(/\s+/)
+          .filter(Boolean);
+
+        // 2. Check for Python Keyword Barbarisms
+        for (const w of rawWords) {
+          if (PYTHON_BARBARISMS.has(w) || PYTHON_BARBARISMS.has(w.toLowerCase())) {
+            errors.push(
+              `Error Barbarismi (Versus ${curr.lineNo}): Vocabulum alienum '${w}' interdictum est; Lingua Codex pura sine verbis Pythonicis requiritur. [Gloss: Barbarism Error (Line ${curr.lineNo}): Foreign keyword '${w}' is forbidden; pure Lingua Codex without Python keywords is required.]`
+            );
+          }
+          if (/^(crea|fac|serva)$/i.test(w)) {
+            errors.push(
+              `Error Syntaxis Alienae (Versus ${curr.lineNo}): Assignatio variabilis '${w}' interdicta est; utere casibus Latinis (Nominativo, Accusativo, Dativo, Ablativo). [Gloss: Foreign Syntax Error (Line ${curr.lineNo}): Variable assignment '${w}' is forbidden; use Latin case endings instead.]`
+            );
+          }
+        }
+
+        // Skip framing headers `Principio` and `Amen`
+        const lowerLatin = latin.replace(/[.,]/g, "").trim().toLowerCase();
+        if (lowerLatin !== "principio" && lowerLatin !== "in principio" && lowerLatin !== "amen") {
+          const isConditional = rawWords.length > 0 && rawWords[0].toLowerCase() === "si";
+          let nomAgent = null;
+          let accShape = null;
+          let accNoun = null;
+          let datLayerIdx = null;
+          let datLabel = null;
+          const ablTools = [];
+          let verbWord = null;
+          let verbMood = null;
+
+          // Morphological Properties bound via Ablative / Accusative
+          let boundColor = null;
+          let boundSize = null;
+          let boundOrder = null;
+          let boundAngle = null;
+          let boundStroke = null;
+          let boundOpacity = null;
+          let boundBlend = null;
+
+          for (let wIdx = 0; wIdx < rawWords.length; wIdx++) {
+            const w = rawWords[wIdx];
+            const lw = w.toLowerCase();
+            const prevLw = wIdx > 0 ? rawWords[wIdx - 1].toLowerCase() : "";
+
+            // Case-ending validation traps: Nominative shape used as direct object
+            if (NOMINATIVE_SHAPE_TRAPS[lw] && wIdx > 0) {
+              const fix = NOMINATIVE_SHAPE_TRAPS[lw];
+              errors.push(
+                `Error Casus (Versus ${curr.lineNo}): Vocabulum '${w}' in casu nominativo positum est, sed casus accusativus '${fix}' requiritur. [Gloss: Case Error (Line ${curr.lineNo}): Word '${w}' is in the nominative case, but accusative case '${fix}' is required.]`
+              );
+            }
+
+            // Case-ending validation trap: Accusative 'stratum' used instead of Dative 'strato'
+            if (lw === "stratum") {
+              errors.push(
+                `Error Casus (Versus ${curr.lineNo}): Vocabulum '${w}' in casu accusativo positum est, sed casus dativus 'strato' requiritur. [Gloss: Case Error (Line ${curr.lineNo}): Word '${w}' is in the accusative case, but dative case 'strato' is required.]`
+              );
+            }
+
+            // Nominative Agent
+            if (NOMINATIVE_AGENTS.has(lw) && !nomAgent) {
+              nomAgent = w;
+            }
+
+            // Accusative Shape
+            if (ACCUSATIVE_SHAPE_MAP[lw]) {
+              accShape = ACCUSATIVE_SHAPE_MAP[lw];
+              accNoun = lw;
+            }
+
+            // Dative Layer (`strato primo..sexto`)
+            if (lw === "strato") {
+              const nextWord = (rawWords[wIdx + 1] || "").toLowerCase();
+              const ordIdx = DATIVE_ORDINALS.indexOf(nextWord);
+              if (ordIdx >= 0) {
+                datLayerIdx = ordIdx;
+                datLabel = `strato ${nextWord}`;
+              } else {
+                datLayerIdx = activeOrdinalIdx;
+                datLabel = "strato";
+              }
+            } else if (lw === "fundamento") {
+              datLabel = "fundamento";
+              const nextWord = (rawWords[wIdx + 1] || "").toLowerCase();
+              if (ABL_COLOR_HEX[nextWord]) {
+                state.bgColor = ABL_COLOR_HEX[nextWord];
+                document.getElementById("bgColorInput").value = state.bgColor;
+              }
+            }
+
+            // Ablative Instrument / Blend Mode (`per ...` or bare ablative `Circino`, `Regula`, `Pennicillo`, `Fulgore`, `Tegumento`, `Umbra`, `Differentia`, `Probatione`, `Tabula`)
+            if (prevLw === "per") {
+              ablTools.push(`per ${w}`);
+              if (lw === "fulgorem") boundBlend = "Additivus";
+              else if (lw === "tegumentum") boundBlend = "Tegumentum";
+              else if (lw === "umbram") boundBlend = "Multiplicatus";
+              else if (lw === "differentiam") boundBlend = "Differentia";
+              else if (lw === "pennicillum") boundBlend = "Normalis";
+            } else if (["circino", "regula", "pennicillo", "sectione", "rotatione", "scala", "fulgore", "tegumento", "umbra", "differentia", "probatione", "tabula"].includes(lw)) {
+              ablTools.push(w);
+              if (lw === "fulgore") boundBlend = "Additivus";
+              else if (lw === "tegumento") boundBlend = "Tegumentum";
+              else if (lw === "umbra") boundBlend = "Multiplicatus";
+              else if (lw === "differentia") boundBlend = "Differentia";
+              else if (lw === "pennicillo") boundBlend = "Normalis";
+            }
+
+            // Ablative / Accusative Color (`colore aureo` or `florem aureum`)
+            if (ABL_COLOR_HEX[lw] && lw !== "obscuro") {
+              boundColor = ABL_COLOR_HEX[lw];
+            }
+
+            // Ablative / Accusative Size (`magnitudine magna` or `florem magnum`)
+            if (prevLw === "magnitudine" && ABL_SIZE_PX[lw]) {
+              boundSize = ABL_SIZE_PX[lw];
+              ablTools.push(`magnitudine ${lw}`);
+            } else if (ABL_SIZE_PX[lw] && (lw.endsWith("um") || lw.endsWith("am"))) {
+              boundSize = ABL_SIZE_PX[lw];
+            }
+
+            // Ablative Harmonic Order (`ordine tertio`)
+            if (prevLw === "ordine" && ABL_ORDER_NUM[lw] !== undefined) {
+              boundOrder = ABL_ORDER_NUM[lw];
+              ablTools.push(`ordine ${lw}`);
+            }
+
+            // Ablative Rotation Angle (`angulo secundo`)
+            if (prevLw === "angulo" && ABL_ANGLE_DEG[lw] !== undefined) {
+              boundAngle = ABL_ANGLE_DEG[lw];
+              ablTools.push(`angulo ${lw}`);
+            }
+
+            // Ablative Stroke Thickness (`linea media`)
+            if (prevLw === "linea" && ABL_STROKE_WIDTH[lw] !== undefined) {
+              boundStroke = ABL_STROKE_WIDTH[lw];
+              ablTools.push(`linea ${lw}`);
+            }
+
+            // Ablative Opacity / Visibility (`lumine pleno`)
+            if (prevLw === "lumine" && ABL_OPACITY_VAL[lw] !== undefined) {
+              boundOpacity = ABL_OPACITY_VAL[lw];
+              ablTools.push(`lumine ${lw}`);
+            }
+
+            // Verb & Mood Recognition
+            if (VERB_MOODS[lw]) {
+              verbWord = w;
+              verbMood = VERB_MOODS[lw];
+            }
+          }
+
+          // Mood validation for conditional `Si ...`
+          if (isConditional && verbMood === "Indicative") {
+            errors.push(
+              `Error Modi (Versus ${curr.lineNo}): Verbum '${verbWord}' in modo indicativo positum est, sed modus coniunctivus exspectabatur. [Gloss: Mood Error (Line ${curr.lineNo}): Verb '${verbWord}' is in the indicative mood, but subjunctive mood was expected.]`
+            );
+          }
+
+          // Implicit Accusative Chaining
+          if (accShape) {
+            chainedShapeKey = accShape;
+            chainedAccNoun = accNoun;
+          } else {
+            accShape = chainedShapeKey;
+            accNoun = `${chainedAccNoun} (catena)`;
+          }
+
+          // Apply bound morphological parameters to the target Dative Stratum
+          if (datLayerIdx !== null && !isConditional) {
+            activeOrdinalIdx = datLayerIdx;
+            if (!parsedLayersByOrdinal[datLayerIdx]) {
+              const existing = state.layers[datLayerIdx];
+              parsedLayersByOrdinal[datLayerIdx] = existing
+                ? JSON.parse(JSON.stringify(existing))
+                : {
+                    id: datLayerIdx + 1,
+                    name: `Stratum ${ROMAN[datLayerIdx] || datLayerIdx + 1}: ${SACRED_SHAPES[accShape].latin}`,
+                    shape: accShape,
+                    color: "#d4af37",
+                    fillColor: "#d4af37",
+                    fillAlpha: 8,
+                    size: 205,
+                    strokeWidth: 1.4,
+                    order: 3,
+                    rotation: 0,
+                    opacity: 90,
+                    blendMode: "Normalis",
+                    dashPattern: "Solida",
+                    glow: 15,
+                    offsetX: 0,
+                    offsetY: 0,
+                    visible: true
+                  };
+            }
+            const target = parsedLayersByOrdinal[datLayerIdx];
+            if (accShape) {
+              target.shape = accShape;
+              target.name = `Stratum ${ROMAN[datLayerIdx] || datLayerIdx + 1}: ${SACRED_SHAPES[accShape].latin}`;
+            }
+            if (boundColor) {
+              target.color = boundColor;
+              target.fillColor = boundColor;
+            }
+            if (boundSize !== null) target.size = boundSize;
+            if (boundOrder !== null) target.order = boundOrder;
+            if (boundAngle !== null) target.rotation = boundAngle;
+            if (boundStroke !== null) target.strokeWidth = boundStroke;
+            if (boundBlend !== null) target.blendMode = boundBlend;
+            if (boundOpacity !== null) {
+              if (boundOpacity === 0) {
+                target.visible = false;
+              } else {
+                target.visible = true;
+                target.opacity = boundOpacity;
+              }
+            }
+          }
+
+          auditSteps.push({
+            agent: nomAgent || "Tacitus",
+            tool: ablTools.length > 0 ? ablTools.join(", ") : "per Catena",
+            dative: datLabel || "strato",
+            accusative: accNoun,
+            verb: verbWord || "agit",
+            mood: verbMood || (isConditional ? "Subjunctive" : "Indicative"),
+            note: noteText
+          });
+        }
+
+        if (next && /^NOTE:/i.test(next.text)) {
+          i += 2;
+        } else {
+          i += 1;
+        }
+      }
+
+      // Update studio layers from parsed dative strata if valid and requested
+      const ordKeys = Object.keys(parsedLayersByOrdinal).map(Number).sort((a, b) => a - b);
+      if (updateLayersFromCode && errors.length === 0 && ordKeys.length > 0) {
+        const maxIdx = Math.max(...ordKeys);
+        const newLayers = [];
+        for (let k = 0; k <= maxIdx; k++) {
+          if (parsedLayersByOrdinal[k]) {
+            newLayers.push(parsedLayersByOrdinal[k]);
+          } else if (state.layers[k]) {
+            newLayers.push(state.layers[k]);
+          }
+        }
+        if (newLayers.length > 0) {
+          state.layers = newLayers;
+          if (!state.layers.some(l => l.id === state.activeLayerId)) {
+            state.activeLayerId = state.layers[state.layers.length - 1].id;
+          }
+        }
+      }
+
+      // Update Lint Badge & Audit Panel
+      const badge = document.getElementById("lintBadge");
+      const auditPanel = document.getElementById("auditPanel");
+      if (errors.length === 0) {
+        badge.className = "lint-badge lint-valid";
+        badge.textContent = "†. VALID — Pure Case-Ending Latin";
+        document.getElementById("auditCountLabel").textContent =
+          `Human Audit Rule: Verified (${auditSteps.length} Case-Bound Steps)`;
+      } else {
+        badge.className = "lint-badge lint-error";
+        badge.textContent = `‽ LINT ERROR (${errors.length})`;
+        document.getElementById("auditCountLabel").textContent = "Human Audit Rule: Attention Needed";
+      }
+
+      const htmlParts = [];
+      if (errors.length > 0) {
+        errors.forEach(err => {
+          htmlParts.push(`<div class="audit-step" style="color: var(--crimson); line-height: 1.4;">‽ ${err}</div>`);
+        });
+      }
+      auditSteps.forEach((step, idx) => {
+        htmlParts.push(
+          `<div class="audit-step">` +
+            `<span style="color: var(--text-dim);">${idx + 1}.</span>` +
+            `<span class="audit-agent" title="Nominative Agent">${step.agent}</span>` +
+            `<span style="color: var(--amber);" title="Dative Target">[${step.dative}]</span>` +
+            `<span class="audit-tool" title="Ablative Instrument/Modifiers">(${step.tool})</span>` +
+            `<span>→</span>` +
+            `<span class="audit-acc" title="Accusative Object">${step.accusative}</span>` +
+            `<span class="audit-mood" title="Verb Mood">${step.verb} • ${step.mood}</span>` +
+          `</div>`
+        );
+      });
+      auditPanel.innerHTML = htmlParts.join("");
+
+      syncUIFromActiveLayer();
+      renderStrataList();
+      renderStudio();
+    }
+
+    /***************************************************************************
+     * UI SYNCHRONIZATION & EVENT HANDLERS
+     ***************************************************************************/
+    function buildShapeCards() {
+      const container = document.getElementById("shapeCardsContainer");
+      container.innerHTML = "";
+      Object.entries(SACRED_SHAPES).forEach(([key, meta]) => {
+        const card = document.createElement("div");
+        card.className = "shape-card";
+        card.dataset.shape = key;
+        card.title = meta.desc;
+        card.innerHTML = `
+          <div class="shape-card-latin">${meta.latin}</div>
+          <div class="shape-card-en">${meta.english}</div>
+        `;
+        card.addEventListener("click", () => {
+          const active = getActiveLayer();
+          if (!active) return;
+          active.shape = key;
+          const idx = state.layers.indexOf(active);
+          active.name = `Stratum ${ROMAN[idx] || idx + 1}: ${meta.latin}`;
+          onUIChanged();
+        });
+        container.appendChild(card);
+      });
+    }
+
+    function buildSwatches() {
+      const container = document.getElementById("colorSwatches");
+      container.innerHTML = "";
+      SWATCH_COLORS.forEach(hex => {
+        const sw = document.createElement("div");
+        sw.className = "swatch";
+        sw.style.backgroundColor = hex;
+        sw.title = `Apply color ${hex}`;
+        sw.addEventListener("click", () => {
+          const active = getActiveLayer();
+          if (!active) return;
+          active.color = hex;
+          onUIChanged();
+        });
+        container.appendChild(sw);
+      });
+    }
+
+    function renderStrataList() {
+      const container = document.getElementById("strataList");
+      container.innerHTML = "";
+      document.getElementById("strataCountBadge").textContent = `${state.layers.length} Strata`;
+
+      // Render top-to-bottom like GIMP layer dock
+      [...state.layers].reverse().forEach(layer => {
+        const item = document.createElement("div");
+        item.className = "stratum-item" + (layer.id === state.activeLayerId ? " active" : "");
+        item.innerHTML = `
+          <div class="stratum-left">
+            <button class="eye-btn ${layer.visible ? "" : "hidden-layer"}" title="Toggle layer visibility (Veritas / Falsum)">
+              ${layer.visible ? "👁" : "⊘"}
+            </button>
+            <div class="stratum-swatch" style="background: ${layer.color};"></div>
+            <div class="stratum-info">
+              <div class="stratum-name">${layer.name}</div>
+              <div class="stratum-meta">${layer.shape} • R=${Math.round(layer.size)} • Ordo ${layer.order} • ${layer.blendMode}</div>
+            </div>
+          </div>
+        `;
+
+        const eyeBtn = item.querySelector(".eye-btn");
+        eyeBtn.addEventListener("click", e => {
+          e.stopPropagation();
+          layer.visible = !layer.visible;
+          onUIChanged();
+        });
+
+        item.addEventListener("click", () => {
+          state.activeLayerId = layer.id;
+          onUIChanged();
+        });
+
+        container.appendChild(item);
+      });
+    }
+
+    function syncUIFromActiveLayer() {
+      const active = getActiveLayer();
+      if (!active) return;
+
+      document.getElementById("activeShapeBadge").textContent = active.shape;
+      document.querySelectorAll(".shape-card").forEach(card => {
+        card.classList.toggle("active", card.dataset.shape === active.shape);
+      });
+
+      document.getElementById("strokeColorInput").value = active.color;
+      document.getElementById("fillColorInput").value = active.fillColor || active.color;
+
+      document.getElementById("sliderSize").value = active.size;
+      document.getElementById("valSize").textContent = `${Math.round(active.size)} px`;
+
+      document.getElementById("sliderOrder").value = active.order;
+      document.getElementById("valOrder").textContent = active.order;
+
+      document.getElementById("sliderStroke").value = active.strokeWidth;
+      document.getElementById("valStroke").textContent = `${Number(active.strokeWidth).toFixed(1)} px`;
+
+      document.getElementById("sliderRotation").value = active.rotation;
+      document.getElementById("valRotation").textContent = `${Math.round(active.rotation)}°`;
+
+      document.getElementById("sliderOpacity").value = active.opacity;
+      document.getElementById("valOpacity").textContent = `${Math.round(active.opacity)}%`;
+
+      document.getElementById("sliderFillAlpha").value = active.fillAlpha;
+      document.getElementById("valFillAlpha").textContent = `${Math.round(active.fillAlpha)}%`;
+
+      document.getElementById("sliderGlow").value = active.glow;
+      document.getElementById("valGlow").textContent = `${Math.round(active.glow)} px`;
+
+      document.getElementById("selectBlendMode").value = active.blendMode;
+      document.getElementById("selectDash").value = active.dashPattern;
+    }
+
+    function onUIChanged() {
+      syncUIFromActiveLayer();
+      renderStrataList();
+      renderStudio();
+      const lcx = generateLCXFromState();
+      document.getElementById("lcxEditor").value = lcx;
+      parseAndExecuteLCX(lcx, false);
+    }
+
+    function loadPreset(presetKey) {
+      const preset = PRESETS[presetKey] || PRESETS.cosmos;
+      state.bgColor = preset.bgColor;
+      document.getElementById("bgColorInput").value = state.bgColor;
+      state.layers = JSON.parse(JSON.stringify(preset.layers));
+      state.activeLayerId = state.layers[state.layers.length - 1].id;
+      onUIChanged();
+    }
+
+    // Bind Left Dock Variable Controls
+    function bindControls() {
+      document.getElementById("presetSelect").addEventListener("change", e => {
+        loadPreset(e.target.value);
+      });
+
+      document.getElementById("bgColorInput").addEventListener("input", e => {
+        state.bgColor = e.target.value;
+        onUIChanged();
+      });
+
+      document.getElementById("btnGridToggle").addEventListener("click", e => {
+        state.showGrid = !state.showGrid;
+        e.currentTarget.classList.toggle("active", state.showGrid);
+        onUIChanged();
+      });
+
+      document.getElementById("btnPhiToggle").addEventListener("click", e => {
+        state.showPhiCompass = !state.showPhiCompass;
+        e.currentTarget.classList.toggle("active", state.showPhiCompass);
+        renderStudio();
+      });
+
+      document.getElementById("btnAnimateToggle").addEventListener("click", e => {
+        state.animate = !state.animate;
+        e.currentTarget.classList.toggle("active", state.animate);
+      });
+
+      document.getElementById("strokeColorInput").addEventListener("input", e => {
+        const a = getActiveLayer();
+        if (a) { a.color = e.target.value; onUIChanged(); }
+      });
+
+      document.getElementById("fillColorInput").addEventListener("input", e => {
+        const a = getActiveLayer();
+        if (a) { a.fillColor = e.target.value; onUIChanged(); }
+      });
+
+      const bindSlider = (id, prop, isFloat = false) => {
+        document.getElementById(id).addEventListener("input", e => {
+          const a = getActiveLayer();
+          if (!a) return;
+          a[prop] = isFloat ? parseFloat(e.target.value) : parseInt(e.target.value, 10);
+          onUIChanged();
+        });
+      };
+
+      bindSlider("sliderSize", "size");
+      bindSlider("sliderOrder", "order");
+      bindSlider("sliderStroke", "strokeWidth", true);
+      bindSlider("sliderRotation", "rotation");
+      bindSlider("sliderOpacity", "opacity");
+      bindSlider("sliderFillAlpha", "fillAlpha");
+      bindSlider("sliderGlow", "glow");
+
+      document.getElementById("selectBlendMode").addEventListener("change", e => {
+        const a = getActiveLayer();
+        if (a) { a.blendMode = e.target.value; onUIChanged(); }
+      });
+
+      document.getElementById("selectDash").addEventListener("change", e => {
+        const a = getActiveLayer();
+        if (a) { a.dashPattern = e.target.value; onUIChanged(); }
+      });
+
+      document.getElementById("sliderAnimSpeed").addEventListener("input", e => {
+        state.animSpeed = parseFloat(e.target.value);
+        document.getElementById("valAnimSpeed").textContent = `${state.animSpeed.toFixed(1)}x`;
+      });
+
+      // GIMP Toolbox Buttons
+      document.querySelectorAll(".tool-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tool-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.activeTool = btn.dataset.tool;
+          document.getElementById("activeToolLabel").textContent = btn.textContent.trim();
+        });
+      });
+
+      // Layer Stack Management Buttons
+      document.getElementById("btnAddLayer").addEventListener("click", () => {
+        const idx = state.layers.length;
+        const shapes = Object.keys(SACRED_SHAPES);
+        const shape = shapes[idx % shapes.length];
+        const newLayer = {
+          id: state.nextLayerId++,
+          name: `Stratum ${ROMAN[idx] || idx + 1}: ${SACRED_SHAPES[shape].latin}`,
+          shape,
+          color: SWATCH_COLORS[idx % SWATCH_COLORS.length],
+          fillColor: SWATCH_COLORS[(idx + 3) % SWATCH_COLORS.length],
+          fillAlpha: 8,
+          size: 210,
+          strokeWidth: 1.5,
+          order: 3,
+          rotation: 0,
+          opacity: 90,
+          blendMode: "Additivus",
+          dashPattern: "Solida",
+          glow: 14,
+          offsetX: 0,
+          offsetY: 0,
+          visible: true
+        };
+        state.layers.push(newLayer);
+        state.activeLayerId = newLayer.id;
+        onUIChanged();
+      });
+
+      document.getElementById("btnDupLayer").addEventListener("click", () => {
+        const a = getActiveLayer();
+        if (!a) return;
+        const copy = JSON.parse(JSON.stringify(a));
+        copy.id = state.nextLayerId++;
+        copy.name = `${a.name} (Copia)`;
+        copy.rotation = (copy.rotation + 15) % 360;
+        state.layers.push(copy);
+        state.activeLayerId = copy.id;
+        onUIChanged();
+      });
+
+      document.getElementById("btnLayerUp").addEventListener("click", () => {
+        const idx = state.layers.findIndex(l => l.id === state.activeLayerId);
+        if (idx >= 0 && idx < state.layers.length - 1) {
+          const tmp = state.layers[idx];
+          state.layers[idx] = state.layers[idx + 1];
+          state.layers[idx + 1] = tmp;
+          onUIChanged();
+        }
+      });
+
+      document.getElementById("btnLayerDown").addEventListener("click", () => {
+        const idx = state.layers.findIndex(l => l.id === state.activeLayerId);
+        if (idx > 0) {
+          const tmp = state.layers[idx];
+          state.layers[idx] = state.layers[idx - 1];
+          state.layers[idx - 1] = tmp;
+          onUIChanged();
+        }
+      });
+
+      document.getElementById("btnSoloLayer").addEventListener("click", e => {
+        state.soloMode = !state.soloMode;
+        e.currentTarget.classList.toggle("active", state.soloMode);
+        renderStudio();
+      });
+
+      document.getElementById("btnDelLayer").addEventListener("click", () => {
+        if (state.layers.length <= 1) return;
+        state.layers = state.layers.filter(l => l.id !== state.activeLayerId);
+        state.activeLayerId = state.layers[state.layers.length - 1].id;
+        onUIChanged();
+      });
+
+      // Bidirectional .lcx Editor Buttons
+      document.getElementById("btnRunLCX").addEventListener("click", () => {
+        parseAndExecuteLCX(document.getElementById("lcxEditor").value);
+      });
+
+      document.getElementById("btnSyncFromUI").addEventListener("click", () => {
+        onUIChanged();
+      });
+
+      // Live typing in .lcx Editor
+      document.getElementById("lcxEditor").addEventListener("input", e => {
+        parseAndExecuteLCX(e.target.value);
+      });
+
+      // Viewport Zoom & Center Controls
+      const updateZoom = newZoom => {
+        state.zoom = Math.max(0.35, Math.min(3.0, newZoom));
+        document.getElementById("zoomLabel").textContent = `${Math.round(state.zoom * 100)}%`;
+        renderStudio();
+      };
+
+      document.getElementById("btnZoomIn").addEventListener("click", () => updateZoom(state.zoom + 0.15));
+      document.getElementById("btnZoomOut").addEventListener("click", () => updateZoom(state.zoom - 0.15));
+      document.getElementById("btnZoomReset").addEventListener("click", () => {
+        state.panX = 0;
+        state.panY = 0;
+        updateZoom(1.0);
+      });
+      document.getElementById("btnCenterLayer").addEventListener("click", () => {
+        const a = getActiveLayer();
+        if (a) { a.offsetX = 0; a.offsetY = 0; renderStudio(); }
+      });
+
+      // Interactive Canvas Mouse Drag (Move, Rotate & Scale, Pan)
+      let dragging = false;
+      let startX = 0;
+      let startY = 0;
+
+      canvas.addEventListener("mousedown", e => {
+        dragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+      });
+
+      window.addEventListener("mousemove", e => {
+        const rect = canvas.getBoundingClientRect();
+        const mx = (e.clientX - rect.left - canvas.width / 2 - state.panX) / state.zoom;
+        const my = (e.clientY - rect.top - canvas.height / 2 - state.panY) / state.zoom;
+        const r = Math.hypot(mx, my);
+        const theta = ((Math.atan2(my, mx) * 180) / Math.PI + 360) % 360;
+        document.getElementById("statusCoords").textContent =
+          `X: ${Math.round(mx)} | Y: ${Math.round(my)} | r: ${r.toFixed(1)} | θ: ${theta.toFixed(1)}° | r/Φ: ${(r / PHI).toFixed(1)}`;
+
+        if (!dragging) return;
+        const dx = (e.clientX - startX) / state.zoom;
+        const dy = (e.clientY - startY) / state.zoom;
+        startX = e.clientX;
+        startY = e.clientY;
+
+        const active = getActiveLayer();
+        if (state.activeTool === "move" && active) {
+          active.offsetX = (active.offsetX || 0) + dx;
+          active.offsetY = (active.offsetY || 0) + dy;
+          renderStudio();
+        } else if (state.activeTool === "transform" && active) {
+          active.rotation = (((active.rotation || 0) + dx * 0.6) % 360 + 360) % 360;
+          active.size = Math.max(40, Math.min(420, (active.size || 200) - dy * 0.6));
+          onUIChanged();
+        } else if (state.activeTool === "pan") {
+          state.panX += dx * state.zoom;
+          state.panY += dy * state.zoom;
+          renderStudio();
+        }
+      });
+
+      window.addEventListener("mouseup", () => {
+        dragging = false;
+      });
+
+      canvas.addEventListener("wheel", e => {
+        e.preventDefault();
+        const delta = e.deltaY < 0 ? 0.1 : -0.1;
+        updateZoom(state.zoom + delta);
+      }, { passive: false });
+
+      // Export PNG, SVG, and .lcx
+      document.getElementById("btnExportPNG").addEventListener("click", () => {
+        const link = document.createElement("a");
+        link.download = "geometria-sacra.png";
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+      });
+
+      document.getElementById("btnExportSVG").addEventListener("click", () => {
+        const svg = generateSVGString();
+        const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+        const link = document.createElement("a");
+        link.download = "geometria-sacra.svg";
+        link.href = URL.createObjectURL(blob);
+        link.click();
+      });
+
+      document.getElementById("btnExportLCX").addEventListener("click", () => {
+        const lcx = document.getElementById("lcxEditor").value;
+        const blob = new Blob([lcx], { type: "text/plain;charset=utf-8" });
+        const link = document.createElement("a");
+        link.download = "geometria-sacra.lcx";
+        link.href = URL.createObjectURL(blob);
+        link.click();
+      });
+    }
+
+    // Animation Loop (Motus Perpetuus)
+    function animationLoop() {
+      if (state.animate) {
+        state.animPhase = (state.animPhase + 0.35 * state.animSpeed) % 360;
+        renderStudio();
+      }
+      requestAnimationFrame(animationLoop);
+    }
+
+    // Initialize Studio
+    buildShapeCards();
+    buildSwatches();
+    bindControls();
+    loadPreset("prog1");
+    requestAnimationFrame(animationLoop);
+  </script>
+</body>
+</html>

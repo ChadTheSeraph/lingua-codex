@@ -1,0 +1,8 @@
+2026-11-27T09:10:00Z INFO  [ephemeral] Ephemeral log stream opened at sentinel_samples\vanishing.log
+2026-11-27T09:10:02Z INFO  [ephemeral] Watching active pipeline stage 1
+2026-11-27T09:10:04Z ERROR [ephemeral] Transient read stall on staging volume
+2026-11-27T09:10:06Z INFO  [ephemeral] Stage 1 recovered; continuing writes
+2026-11-27T09:10:08Z INFO  [ephemeral] Preparing file rotation — rename or move this file now to test Reditus -> Defectus
+2026-11-27T09:10:10Z INFO  [ephemeral] Heartbeat OK
+2026-11-27T09:10:12Z INFO  [ephemeral] Heartbeat OK
+2026-11-27T09:10:14Z INFO  [ephemeral] Ready for mid-watch removal test

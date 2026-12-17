@@ -1,0 +1,50 @@
+In principio, Magister Exploratori, per Memoriam suam, themata mittat.
+NOTE: In the beginning (grill-me phase), the supervisor dispatches the raw topics and design questions to the researcher, using the supervisor memory. Subjunctive marks a delegated request.
+
+Explorator, per Synthesin, themata in legem redigit.
+NOTE: After grilling and domain alignment, the researcher condenses the settled topics into a formal specification (legem), using the summarizer tool. Indicative logs completion.
+
+Si res non succedat, tunc Explorator iterum conetur, sin autem errorem Magistro nuntiet.
+NOTE: If design-tree alignment fails or ambiguity remains, the researcher retries interrogation or escalates the error to the supervisor.
+
+Hoc facto, Explorator legem Scribae tradit.
+NOTE: This having been done (to-spec handoff), the researcher hands the specification over to the writer.
+
+Magister Scribae, per Codicem, legem in opera dividat.
+NOTE: The supervisor asks the writer (to-tickets phase) to slice the specification into vertical-slice work items (opera), using the code tool (Codicem is coined).
+
+Scriba opera Probatori tradit.
+NOTE: The writer hands the vertical-slice work items over to the tester to begin Red-Green-Refactor TDD.
+
+Magister Probatori, per Probationem, opera in probationes convertat.
+NOTE: The supervisor asks the tester (tdd Red phase) to convert the vertical slices into failing tests (probationes), using the test runner tool.
+
+Probator probationes Fabro tradit.
+NOTE: The tester hands the failing test suite over to the builder for implementation.
+
+Magister Fabro, per Pythonem, probationes in machinam creet.
+NOTE: The supervisor asks the builder (implement Green phase) to build the minimal deep-module implementation satisfying the tests, using Python (Pythonem is coined).
+
+Si machina deficiat, Faber errorem Magistro nuntiet.
+NOTE: If the implementation fails the tests, the builder escalates the error to the supervisor.
+
+Faber machinam Probatori reddit.
+NOTE: The builder returns the completed implementation to the tester for two-axis review.
+
+Magister Probatori, per Probationem, machinam et legem iudicet.
+NOTE: The supervisor asks the tester (two-axis code-review) to audit the implementation independently against repository standards and the specification (legem), using the verification tool.
+
+Si probatio cadat, Probator errorem Magistro nuntiet.
+NOTE: If either the standards axis or the spec axis fails, the tester reports the failure to the supervisor.
+
+Et vidit Probator quod esset bonum.
+NOTE: And the tester saw that it was good (both review axes and all automated tests pass).
+
+Probator probationem Magistro reddit.
+NOTE: The tester returns the verification report to the supervisor.
+
+Scriba, per Memoriam suam, summam Magistro tradit.
+NOTE: The writer compacts the settled decisions and remaining slices into a session handoff summary (handoff phase) for the supervisor, using memory.
+
+Magister opus probat, Amen.
+NOTE: The supervisor approves the verified work and commits the workflow block with Amen.
