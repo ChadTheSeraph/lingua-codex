@@ -46,7 +46,7 @@ NOTE: The researcher hands the completed lexicon over to the supervisor.
 This entire project was built by a 5-agent Lingua Codex collective coordinated by **`Magister`** executing [`cursus-operis.lcx`](cursus-operis.lcx):
 
 1. **`Magister` (Supervisor Agent)**: Authored [`cursus-operis.lcx`](cursus-operis.lcx), delegated tasks to subagents in Lingua Codex, monitored failure paths, and logged final approval (`Magister opus probat.`).
-2. **`Explorator` (Researcher Agent)**: Gathered the grammar rules, starter vocabulary, worked examples, and the 16 historical punctuation marks from `pgr7p7aelb531.webp`, condensing them into [`lingua_codex/lexicon.py`](lingua_codex/lexicon.py).
+2. **`Explorator` (Researcher Agent)**: Gathered the grammar rules, starter vocabulary, worked examples, and the 16 historical punctuation marks from a chart by etymologynerd.com, condensing them into [`lingua_codex/lexicon.py`](lingua_codex/lexicon.py).
 3. **`Faber` (Builder Agent)**: Converted the chained lexicon into the morphological parser, style & human-audit linter, execution simulator, and CLI ([`lingua_codex/engine.py`](lingua_codex/engine.py), [`lingua_codex/__init__.py`](lingua_codex/__init__.py), [`lcx.py`](lcx.py)).
 4. **`Scriba` (Writer & Interface Agent)**: Wrapped the engine into the zero-dependency interactive Web Studio ([`studio.html`](studio.html)) and wrote this documentation ([`README.md`](README.md)).
 5. **`Probator` (Tester Agent)**: Verified the complete system and all example workflows via [`tests/test_lingua_codex.py`](tests/test_lingua_codex.py).
@@ -62,7 +62,6 @@ latin/
 ├── lcx.py                                         # Command-line interface (parse, lint, run, lexicon, compile)
 ├── studio.html                                    # Self-contained Interactive Web Studio & Auditorium
 ├── README.md                                      # Project documentation & usage guide
-├── pgr7p7aelb531.webp                             # Reference chart: 16 Rarely Used Punctuation Marks
 ├── Lingua Codex Tooling Plan.md                   # 4-Tool Architecture Plan (Flector, Lintor, Interpres, Probator)
 ├── Vulgate Reference for Lingua Codex.md          # Latin Vulgate corpus guide for verbs, nouns & syntax formulas
 ├── lingua_codex/
@@ -107,7 +106,7 @@ Open [`studio.html`](studio.html) directly in any modern browser (zero external 
 * **Catena Accusativa (Chaining Visualizer)**: Displays the variable-free data pipeline showing how each step's accusative output feeds the next step.
 * **Censura & Human Audit Linter**: Real-time verification of `NOTE:` pairing, sentence brevity, coined word attribution, and explicit `Si ...` subjunctive error paths.
 * **Theatrum Agentium (SVG Multi-Agent Simulator)**: Step through or auto-run workflows across `Magister`, `Explorator`, `Faber`, `Scriba`, and `Probator`, including a **`Simulare Defectum`** toggle to test `Si ...` retry and error-reporting branches.
-* **Nota Rara (16 Historical Punctuation Marks)**: Interactive gallery of all 16 rare punctuation marks from `pgr7p7aelb531.webp` (Hedera `❦`, Interrobang `‽`, Asterism `⁂`, Acclamation Point `∨!`, Authority Mark, Certitude Point, Doubt Point, Irony Mark, Love Point, Percontation Point `⸮`, Elrey, Question Comma, Exclamation Comma, SarcMark, Friendly Period, and Snark Mark `.~`).
+* **Nota Rara (16 Historical Punctuation Marks)**: Interactive gallery of all 16 rare punctuation marks from a chart by etymologynerd.com (Hedera `❦`, Interrobang `‽`, Asterism `⁂`, Acclamation Point `∨!`, Authority Mark, Certitude Point, Doubt Point, Irony Mark, Love Point, Percontation Point `⸮`, Elrey, Question Comma, Exclamation Comma, SarcMark, Friendly Period, and Snark Mark `.~`).
 
 ### 2. Command-Line Interface (`lcx.py`)
 Run the CLI using Python 3 (standard library only):

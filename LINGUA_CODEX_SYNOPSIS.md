@@ -92,7 +92,7 @@ Built in `lingua_codex/` and exposed through `lcx.py`:
 5. **Runtime Workflow Interpreter (`execute_workflow` & `summa_librorum.py`)**:
    - Parses `.lcx` workflows into `ParseStep` nodes, dispatches each step to registered `(actor, verb)` Python handlers, chains return values automatically along the accusative slot, executes `bis`/`ter` retry bounds on failure, and logs indicative steps.
 6. **Visual Studio & Historical Typography (`studio.html` & `lcx.py serve`)**:
-   - Interactive web IDE with live morphological highlighting, accusative chain tracking, SVG multi-agent simulator, live Python API mode (`python lcx.py serve`), and 16 historical punctuation ornaments from `pgr7p7aelb531.webp`.
+   - Interactive web IDE with live morphological highlighting, accusative chain tracking, SVG multi-agent simulator, live Python API mode (`python lcx.py serve`), and 16 historical punctuation ornaments from a chart by etymologynerd.com.
 
 ---
 
